@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-08T02:15:58.558292Z",
+  "run_time": "2026-12-08T06:47:38.561518Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 37,
   "successful_dates": [
@@ -53,7 +53,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -79,7 +79,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -105,7 +105,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -131,7 +131,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -157,7 +157,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -183,7 +183,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -209,7 +209,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -230,11 +230,12 @@
     {
       "id": "apollo",
       "name": "Apollo",
-      "ok": true,
-      "count": 51,
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 429: Too Many Requests",
+      "suspect": false,
       "last_success": "2026-12-08",
-      "warning": "Some location and description details were rate-limited",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -485,7 +486,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -511,7 +512,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -537,7 +538,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -563,7 +564,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -589,7 +590,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -690,7 +691,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -716,7 +717,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -737,11 +738,12 @@
     {
       "id": "wellington",
       "name": "Wellington Management",
-      "ok": true,
-      "count": 121,
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 429: Too Many Requests",
+      "suspect": false,
       "last_success": "2026-12-08",
-      "warning": "Some location and description details were rate-limited",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -762,11 +764,12 @@
     {
       "id": "russell",
       "name": "Russell Investments",
-      "ok": true,
-      "count": 34,
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 429: Too Many Requests",
+      "suspect": false,
       "last_success": "2026-12-08",
-      "warning": "Some location and description details were rate-limited",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -792,7 +795,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-05",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -818,7 +821,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -869,7 +872,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -895,7 +898,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -921,7 +924,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -942,11 +945,12 @@
     {
       "id": "cambridgeassociates",
       "name": "Cambridge Associates",
-      "ok": true,
-      "count": 47,
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 429: Too Many Requests",
+      "suspect": false,
       "last_success": "2026-12-08",
-      "warning": "Some location and description details were rate-limited",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -972,7 +976,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -998,7 +1002,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-02",
-      "consecutive_failures": 9,
+      "consecutive_failures": 10,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1024,7 +1028,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-07",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -1100,7 +1104,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -1549,7 +1553,7 @@
       "ok": true,
       "count": 13,
       "last_success": "2026-12-08",
-      "warning": "",
+      "warning": "Some location and description details were rate-limited",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-11-21",
@@ -1601,7 +1605,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
