@@ -1,7 +1,7 @@
 {
-  "run_time": "2026-12-10T08:54:52.715235Z",
+  "run_time": "2026-12-11T05:57:42.547542Z",
   "first_run_date": "2026-11-02",
-  "days_with_success": 39,
+  "days_with_success": 40,
   "successful_dates": [
     "2026-11-02",
     "2026-11-03",
@@ -41,11 +41,12 @@
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
-  "open": 7909,
-  "new_today": 16,
-  "removed_today": 13,
+  "open": 7904,
+  "new_today": 6,
+  "removed_today": 12,
   "sources": [
     {
       "id": "blackrock",
@@ -55,7 +56,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -81,7 +82,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -107,7 +108,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -133,7 +134,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-09",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -159,7 +160,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -185,7 +186,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -211,7 +212,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -237,7 +238,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-08",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -259,12 +260,11 @@
       "id": "point72",
       "name": "Point72",
       "ok": true,
-      "count": 200,
-      "last_success": "2026-12-10",
+      "count": 199,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -277,19 +277,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "bridgewater",
       "name": "Bridgewater Associates",
       "ok": true,
-      "count": 16,
-      "last_success": "2026-12-10",
+      "count": 18,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -302,7 +302,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -310,11 +311,10 @@
       "name": "Connor, Clark & Lunn",
       "ok": true,
       "count": 6,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -327,7 +327,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -335,11 +336,10 @@
       "name": "TPG",
       "ok": true,
       "count": 9,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -352,7 +352,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -360,11 +361,10 @@
       "name": "Jane Street",
       "ok": true,
       "count": 222,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -377,7 +377,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -385,11 +386,10 @@
       "name": "Betterment",
       "ok": true,
       "count": 19,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -402,19 +402,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "mangroup",
       "name": "Man Group",
       "ok": true,
-      "count": 57,
-      "last_success": "2026-12-10",
+      "count": 55,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -427,19 +427,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "aqr",
       "name": "AQR",
       "ok": true,
-      "count": 53,
-      "last_success": "2026-12-10",
+      "count": 55,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -452,7 +452,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -460,11 +461,10 @@
       "name": "WisdomTree UK",
       "ok": true,
       "count": 7,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -477,7 +477,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -488,7 +489,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -514,7 +515,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -540,7 +541,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -566,7 +567,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -592,7 +593,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -615,11 +616,10 @@
       "name": "GMO",
       "ok": true,
       "count": 6,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -632,7 +632,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -640,11 +641,10 @@
       "name": "Harris | Oakmark",
       "ok": true,
       "count": 2,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -657,20 +657,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "avantis",
       "name": "Avantis Investors",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-09",
-      "consecutive_failures": 2,
+      "ok": true,
+      "count": 2,
+      "last_success": "2026-12-11",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-24",
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
@@ -683,7 +682,8 @@
         "2026-12-05",
         "2026-12-06",
         "2026-12-08",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-11"
       ]
     },
     {
@@ -694,7 +694,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -720,7 +720,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -746,7 +746,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-08",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -772,7 +772,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-08",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -793,11 +793,12 @@
     {
       "id": "fiera",
       "name": "Fiera Capital",
-      "ok": true,
-      "count": 11,
+      "ok": false,
+      "count": 0,
+      "error": "HTTP Error 429: Too Many Requests",
+      "suspect": false,
       "last_success": "2026-12-10",
-      "warning": "Some location and description details were rate-limited",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -823,7 +824,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -846,11 +847,10 @@
       "name": "Texas Permanent School Fund",
       "ok": true,
       "count": 6,
-      "last_success": "2026-12-10",
-      "warning": "Some location and description details were rate-limited",
+      "last_success": "2026-12-11",
+      "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -863,7 +863,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -874,7 +875,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -900,7 +901,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -926,7 +927,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -952,7 +953,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-08",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -978,7 +979,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -1004,7 +1005,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-02",
-      "consecutive_failures": 14,
+      "consecutive_failures": 15,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1027,11 +1028,10 @@
       "name": "Jupiter Asset Management",
       "ok": true,
       "count": 12,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "Some location and description details were rate-limited",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-21",
         "2026-11-22",
         "2026-11-23",
         "2026-11-24",
@@ -1044,7 +1044,8 @@
         "2026-12-01",
         "2026-12-05",
         "2026-12-07",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1052,11 +1053,10 @@
       "name": "New York State Teachers Retirement System",
       "ok": true,
       "count": 1,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-17",
         "2026-11-18",
         "2026-11-19",
         "2026-11-20",
@@ -1069,7 +1069,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1077,11 +1078,10 @@
       "name": "CAAT Pension Plan",
       "ok": true,
       "count": 11,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1094,7 +1094,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1105,7 +1106,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
@@ -1128,11 +1129,10 @@
       "name": "ICONIQ",
       "ok": true,
       "count": 14,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1145,7 +1145,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1153,11 +1154,10 @@
       "name": "Forteus / Numeus",
       "ok": true,
       "count": 1,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1170,7 +1170,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1178,11 +1179,10 @@
       "name": "Choreo",
       "ok": true,
       "count": 2,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1195,7 +1195,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1203,11 +1204,10 @@
       "name": "Star Mountain Capital",
       "ok": true,
       "count": 9,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1220,7 +1220,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1228,11 +1229,10 @@
       "name": "CAIS",
       "ok": true,
       "count": 21,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1245,7 +1245,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1253,11 +1254,10 @@
       "name": "CC&L Quantitative",
       "ok": true,
       "count": 8,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1270,7 +1270,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1278,11 +1279,10 @@
       "name": "Galvanize",
       "ok": true,
       "count": 5,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1295,19 +1295,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "merceradvisors",
       "name": "Mercer Advisors",
       "ok": true,
-      "count": 102,
-      "last_success": "2026-12-10",
+      "count": 101,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1320,19 +1320,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "icapital",
       "name": "iCapital",
       "ok": true,
-      "count": 230,
-      "last_success": "2026-12-10",
+      "count": 227,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1345,7 +1345,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1353,11 +1354,10 @@
       "name": "WisdomTree US",
       "ok": true,
       "count": 6,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1370,7 +1370,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1378,11 +1379,10 @@
       "name": "EP Wealth Advisors",
       "ok": true,
       "count": 48,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1395,7 +1395,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1403,11 +1404,10 @@
       "name": "Wealthfront",
       "ok": true,
       "count": 16,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1420,7 +1420,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1428,11 +1429,10 @@
       "name": "Global X ETFs",
       "ok": true,
       "count": 3,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1445,19 +1445,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "range",
       "name": "Range",
       "ok": true,
-      "count": 54,
-      "last_success": "2026-12-10",
+      "count": 51,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1470,7 +1470,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1478,11 +1479,10 @@
       "name": "Compound Planning",
       "ok": true,
       "count": 4,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1495,19 +1495,19 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
       "id": "calamos",
       "name": "Calamos Investments",
       "ok": true,
-      "count": 36,
-      "last_success": "2026-12-10",
+      "count": 37,
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1520,7 +1520,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1528,11 +1529,10 @@
       "name": "VanEck",
       "ok": true,
       "count": 34,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1545,7 +1545,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1556,7 +1557,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-08",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -1579,11 +1580,10 @@
       "name": "Vise",
       "ok": true,
       "count": 13,
-      "last_success": "2026-12-10",
+      "last_success": "2026-12-11",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1596,7 +1596,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ]
     },
     {
@@ -1607,7 +1608,7 @@
       "error": "HTTP Error 429: Too Many Requests",
       "suspect": false,
       "last_success": "2026-12-01",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-18",
         "2026-11-19",
