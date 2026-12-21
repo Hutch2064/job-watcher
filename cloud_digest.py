@@ -130,7 +130,11 @@ def provider_payload(directory, recipient, sender):
         or selection.get("day") != pending["day"]
         or selection.get("edition", "daily") != pending.get("edition", "daily")
         or delivery.get("subject")
-        != digest.digest_subject(pending["day"], pending.get("edition", "daily"))
+        != digest.digest_subject(
+            pending["day"],
+            pending.get("edition", "daily"),
+            selection["jobs"] if selection.get("counted_subject") else None,
+        )
     ):
         raise ValueError(
             "Reserved content does not match the private delivery reservation"

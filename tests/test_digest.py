@@ -375,3 +375,95 @@ def test_new_roles_break_equal_score_ties_without_displacing_stronger_matches():
     )
     assert [row["posting_id"] for row in selected] == ["a:2", "a:1", "a:3"]
     assert selected[1]["previously_sent"]
+
+
+def test_email_compares_receipts_without_presenting_source_errors():
+    current = status()
+    current["sources"].append(
+        {"id": "b", "ok": False, "error": "HTTP Error 429: Too Many Requests"}
+    )
+    current["sources"].append({"id": "c", "ok": False, "inactive": True})
+    update = {
+        "status": current,
+        "rows": [
+            job(),
+            job(posting_id="b:1", source="b", title="Portfolio Research Intern"),
+            job(
+                posting_id="a:2",
+                status="removed",
+                removed_date=DAY,
+                title="Investment Analyst",
+            ),
+        ],
+    }
+    state = {"sent_dates": {"2026-11-06": {"job_ids": ["b:1", "a:2"]}}}
+    selected = digest.select_jobs(update["rows"], current)
+    context = digest.report_context(update, state, selected)
+    subject, html, plain = digest.email_content(
+        selected, DAY, current["run_time"], context=context
+    )
+    assert "1 new investment match" in subject
+    for body in (html, plain):
+        assert "1 of 2 active boards" in body
+        assert "429" not in body and "Too Many Requests" not in body
+        assert (
+            "Removed from the board on 2026-11-07 — Example Investments · Investment Analyst"
+            in body
+        )
+        assert (
+            "Could not verify this time — Example Investments · Portfolio Research Intern"
+            in body
+        )
+        assert "browse.html?job=a%3A1" in body
+        assert "Role 50/50" in body
+    selected[0]["previously_sent"] = True
+    assert "1 still open" in digest.digest_subject(DAY, jobs=selected)
+
+
+def test_public_briefing_and_email_share_evidence_with_no_private_history():
+    from matching import public_briefing
+
+    rows = [
+        job(evidence={"skills": "Python & SQL required.", "schedule": "Hybrid work."}),
+        job(
+            posting_id="a:2",
+            title="Researcher (Fixed Income)",
+            url="https://example.com/2",
+            evidence={"education": "PhD in economics required."},
+        ),
+        job(
+            posting_id="a:3",
+            location="Remote",
+            remote="true",
+            title="Investment Analyst",
+            url="https://example.com/3",
+            evidence={"schedule": "Hybrid work model."},
+        ),
+    ]
+    current = status()
+    current["briefing"] = public_briefing(rows, current)
+    assert [r["posting_id"] for r in current["briefing"]["matches"]] == ["a:1"]
+    assert "previously_sent" not in json.dumps(current)
+    without_evidence = [
+        {k: v for k, v in row.items() if k != "evidence"} for row in rows
+    ]
+    selected = digest.select_jobs(without_evidence, current)
+    assert len(selected) == 1
+    assert current["briefing"]["matches"][0]["score"] == selected[0]["score"]
+    _, html, plain = digest.email_content(selected, DAY, current["run_time"])
+    assert "Python &amp; SQL required." in html and "Python & SQL required." in plain
+
+
+def test_empty_briefing_shows_coverage_and_keeps_corrections_separate():
+    state = {
+        "sent_dates": {"2026-11-06": {"job_ids": []}},
+        "corrections": {"2026-11-06": {"job_ids": ["a:1"]}},
+    }
+    update = {"rows": [job(status="removed", removed_date=DAY)], "status": status()}
+    context = digest.report_context(update, state, [])
+    subject, html, plain = digest.email_content(
+        [], DAY, status()["run_time"], context=context
+    )
+    assert "No confirmed matches" in subject
+    for body in (html, plain):
+        assert "1 of 1 active boards" in body and "Removed from the board" in body

@@ -1,15 +1,15 @@
-const CACHE = "fieldnote-v19";
+const CACHE = "fieldnote-v20";
 const ASSETS = [
   "./",
   "index.html",
   "browse.html",
   "market.html",
   "methods.html",
-  "style.css?v=19",
-  "common.js?v=19",
-  "today.js?v=19",
-  "browse.js?v=19",
-  "market.js?v=19",
+  "style.css?v=20",
+  "common.js?v=20",
+  "today.js?v=20",
+  "browse.js?v=20",
+  "market.js?v=20",
   "manifest.webmanifest",
   "fonts/fonts.css",
   "fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
@@ -22,10 +22,10 @@ const ASSETS = [
   "fonts/xn7gYHE41ni1AdIRggqxSuXd.woff2",
 
   "icon.svg",
+  "hills.svg",
+  "fonts/newsreader.woff2",
   "icon-192.png",
   "icon-512.png",
-  "data/status.json",
-  "data/history.csv",
 ];
 self.addEventListener("install", (event) =>
   event.waitUntil(
@@ -68,7 +68,9 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() =>
         caches
-          .match(event.request)
+          .match(event.request, {
+            ignoreSearch: event.request.mode === "navigate",
+          })
           .then((cached) => cached || Response.error()),
       ),
   );

@@ -135,7 +135,7 @@ def main():
     )
     if alerts:
         health_body = "Sources requiring attention:\n\n" + "\n".join(
-            f"- **{safe_text(source['name'])}**: {safe_text(source.get('error', 'Unavailable'))}; last successful check: {source.get('last_success') or 'unknown'}."
+            f"- **{safe_text(source['name'])}** — {'Unexpected posting count' if source.get('suspect') else 'Check pending'} · last verified {source.get('last_success') or 'unknown'}."
             for source in alerts
         )
         try:

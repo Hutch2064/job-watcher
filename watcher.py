@@ -3,7 +3,9 @@
 import argparse
 import csv
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import gzip
+import hashlib
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -19,20 +21,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 
+from matching import EXCLUDE, INTERNSHIP, SENIOR, public_briefing
+
 ROOT = Path(__file__).resolve().parent
 SOURCES = json.loads((ROOT / "sources.json").read_text())
 FIELDS = "posting_id source source_id employer title location remote department posted_date url in_role first_run first_seen last_seen status removed_date experience experience_reason duty_excerpt cover_letter cover_letter_reason".split()
 ROLE = re.compile(
-    r"\b(portfolio|asset allocation|investment|investing|equity research|fixed.income|credit research|credit analyst|equity analyst|quantitative research|quantitative analyst|fund research|manager research|etf|wealth (?:management|advisor)|financial planning|investment consulting|ocio|multi.asset|systematic|risk analytics|risk analyst|risk analysis|risk reporting|performance analyst|performance analysis|performance attribution|performance reporting|due diligence|investment operations|trade operations|trading operations|operations analyst|operations associate|operations specialist|trade support|corporate actions|fund accounting|fund administration|asset management|research analyst|research associate)\b",
+    r"\b(portfolio|asset allocation|investment|investing|equity research|fixed.income|credit research|credit analyst|equity analyst|quantitative research(?:er)?|quantitative analyst|fund research|manager research|etf|wealth (?:management|advisor)|financial planning|investment consulting|ocio|multi.asset|systematic|risk analytics|risk analyst|risk analysis|risk reporting|performance analyst|performance analysis|performance attribution|performance reporting|due diligence|investment operations|trade operations|trading operations|operations analyst|operations associate|operations specialist|trade support|corporate actions|fund accounting|fund administration|asset management|research analyst|research associate)\b",
     re.I,
 )
-EXCLUDE = re.compile(
-    r"\b(sales|marketing|administrative assistant|recruiter|tax|auditor|software engineer|cybersecurity|legal counsel)\b",
-    re.I,
-)
-
-# Accept joined titles such as InvestmentIntern without matching Internal or International.
-INTERNSHIP = re.compile(r"intern(?!al|ation|et)(?:ship|s)?", re.I)
 PROGRAM = re.compile(r"program(?!m(?:ing|er)|matic)", re.I)
 SUMMER = re.compile(r"summer", re.I)
 
@@ -59,6 +56,7 @@ class DescriptionText(HTMLParser):
         self.parts.append(data)
 
 
+@lru_cache(maxsize=8192)
 def plain_text(value):
     parser = DescriptionText()
     parser.feed(unescape(value or ""))
@@ -67,7 +65,7 @@ def plain_text(value):
 
 # Select an actual responsibility sentence when available; a missing excerpt is not a negative fit judgment.
 DUTY_ACTION = re.compile(
-    r"\b(analy[sz]e|analys[ei]s|research|evaluat\w*|monitor\w*|assess\w*|attribut\w*|construct\w*|allocat\w*|optimi[sz]\w*|model\w*|rebalanc\w*|support\w*|perform\w*|conduct\w*|develop\w*|prepare\w*|review\w*|due diligence)\b",
+    r"\b(analy[sz]e|manages?|analys[ei]s|research|evaluat\w*|monitor\w*|assess\w*|attribut\w*|construct\w*|allocat\w*|optimi[sz]\w*|model\w*|rebalanc\w*|support\w*|perform\w*|conduct\w*|develop\w*|prepare\w*|review\w*|due diligence)\b",
     re.I,
 )
 DUTY_SUBJECT = re.compile(
@@ -84,9 +82,10 @@ DUTY_END = re.compile(
 )
 
 
+@lru_cache(maxsize=8192)
 def duty_excerpt(description):
     lines = [
-        re.sub(r"^[•\-*]\s*", "", " ".join(line.split()))
+        re.sub(r"^(?:[•\-*]|\d+[.)]\s)\s*", "", " ".join(line.split()))
         for line in plain_text(description).splitlines()
     ]
     active = False
@@ -105,10 +104,70 @@ def duty_excerpt(description):
             or not DUTY_SUBJECT.search(line)
         ):
             continue
+        # A section label such as "Investment Due Diligence & Portfolio
+        # Support" contains keywords but tells us nothing about the work.
+        if len(line.split()) < 9 and not re.match(
+            r"^(?:analy[sz]e|research|evaluate|monitor|assess|construct|support|perform|conduct|develop|prepare|review|assist|model|build)\b",
+            line,
+            re.I,
+        ):
+            continue
         # Limit the display to one excerpt rather than implying a full job assessment.
-        excerpt = line if len(line) <= 240 else line[:237].rstrip() + "…"
+        excerpt = (
+            line
+            if len(line) <= 240
+            else line[:238].rsplit(" ", 1)[0].rstrip(" ,") + "…"
+        )
         (preferred if active else fallback).append(excerpt)
     return next(iter(preferred or fallback), "")
+
+
+# Keep whole employer sentences, including "preferred" and other qualifiers.
+# Unclear, very long or missing statements are left for the employer posting.
+DETAIL_SIGNALS = {
+    "education": re.compile(
+        r"\b(?:bachelor[’'s]*|master[’'s]*|Ph\.?D\.?|MBA|undergraduate|college degree|university degree)\b",
+        re.I,
+    ),
+    "skills": re.compile(
+        r"\b(?:Python|SQL|VBA|Power BI|Bloomberg|FactSet|Tableau|Excel|financial model(?:ing|ling)|MATLAB|PitchBook)\b",
+        re.I,
+    ),
+    "schedule": re.compile(
+        r"\b(?:hybrid (?:office|work|schedule|model)|days? (?:per|a|each) week (?:in|at) (?:the |our )?office|fully remote|work from home)\b",
+        re.I,
+    ),
+    "authorization": re.compile(
+        r"\b(?:visa sponsorship|immigration sponsorship|sponsorship (?:for|of)|work authorization|authorized to work)\b",
+        re.I,
+    ),
+    "compensation": re.compile(r"\$\s?\d[\d,.]*[kK]?\s*(?:-|–|—|to)\s*\$\s?\d"),
+    "deadline": re.compile(
+        r"\b(?:application deadline|applications? (?:close|due)|apply by)\b.{0,60}\d",
+        re.I,
+    ),
+}
+
+
+@lru_cache(maxsize=4096)
+def detail_evidence(description):
+    result = {}
+    priority = re.compile(r"\b(must|required|minimum)\b", re.I)
+    for line in plain_text(description).splitlines():
+        line = " ".join(line.split()).lstrip("•-* ")
+        for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", line):
+            if not 10 <= len(sentence) <= 420:
+                continue
+            for key, pattern in DETAIL_SIGNALS.items():
+                if not pattern.search(sentence):
+                    continue
+                # An explicit requirement is more useful than a preference.
+                if key not in result or (
+                    priority.search(sentence) and not priority.search(result[key])
+                ):
+                    result[key] = sentence
+                    break
+    return result
 
 
 COVER_TERM = re.compile(
@@ -246,10 +305,6 @@ def cover_letter_assessment(description, form=None):
     return ("not_listed", "No cover-letter field found in the employer form")
 
 
-SENIOR = re.compile(
-    r"\b(senior|sr\.?|staff|lead|principal|director|vice president|avp|vp|svp|evp|head of|chief|partner|managing director)\b",
-    re.I,
-)
 YEARS = re.compile(
     r"\b(?P<min>\d{1,2}|zero|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:(?:-|–|—|to)\s*(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten))?\s*(?:\+|or more)?[\s-]*(?:years?|yrs?)\b",
     re.I,
@@ -269,6 +324,7 @@ NUMBERS = {
 }
 
 
+@lru_cache(maxsize=8192)
 def experience_level(title, description=""):
     if INTERNSHIP.search(title):
         return ("early", "Internship in title")
@@ -284,6 +340,24 @@ def experience_level(title, description=""):
         )
         line = re.sub(r"\b(experience)\.\s+(?=\d)", r"\1: ", line, flags=re.I)
         for sentence in re.split(r"(?<=[.!?])\s+", line):
+            # A multi-level listing can put a separate senior range in
+            # parentheses. Only split it when the first label matches the title.
+            levels = re.match(
+                r"(?P<role>[A-Za-z ]+):\s*(?P<junior>[^()]+)\(Senior (?P=role):\s*(?P<senior>[^()]+)\)",
+                sentence,
+                re.I,
+            )
+            if (
+                levels
+                and re.search(r"\b" + re.escape(levels["role"]) + r"\b", title, re.I)
+                and YEARS.search(levels["junior"])
+                and YEARS.search(levels["senior"])
+            ):
+                # Preserve the labels for readers but only evaluate the
+                # advertised level and any independent requirements.
+                sentence = sentence[: levels.end("junior")] + sentence[levels.end() :]
+            else:
+                levels = None
             for match in YEARS.finditer(sentence):
                 context = sentence[max(0, match.start() - 90) : match.end() + 110]
                 if not re.search(
@@ -308,7 +382,20 @@ def experience_level(title, description=""):
                 minimum = int(token) if token.isdigit() else NUMBERS[token]
                 if minimum > 40:
                     continue
-                observations.append((minimum, " ".join(match.group(0).split())))
+                phrase = " ".join(match.group(0).split())
+                ceiling = re.search(
+                    r"\b(up to|at most|no more than)\s*$",
+                    sentence[: match.start()].replace("\xa0", " "),
+                    re.I,
+                )
+                if ceiling:
+                    phrase = ceiling.group(1).capitalize() + " " + phrase
+                    # Prefer an explicit minimum over an early-career ceiling.
+                    if minimum <= 2:
+                        minimum = 0
+                if levels and match.start() < levels.end("junior"):
+                    phrase = levels.group(0).strip()
+                observations.append((minimum, phrase))
     if observations:
         minimum, phrase = max(observations, key=lambda x: x[0])
         if minimum >= 3:
@@ -354,8 +441,8 @@ def request(url, payload=None):
                     "Workday requested a retry delay longer than this run permits"
                 )
             time.sleep(wait)
-            interval = 0.6 if "ntrs.wd1.myworkdayjobs.com" in url.lower() else 0.35
-            _workday_next_request = time.monotonic() + interval
+            # Space listings and optional enrichment across all Workday boards.
+            _workday_next_request = time.monotonic() + 1.0
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(
         url,
@@ -376,6 +463,20 @@ def request(url, payload=None):
                     _workday_next_request, time.monotonic() + retry_after_seconds(error)
                 )
         raise
+
+
+def workday_page(url, payload):
+    """Retry the interrupted page once, without replaying prior requests.
+
+    request() enforces Workday's shared cooldown, including Retry-After.
+    A second refusal defers the board until the next scheduled collection.
+    """
+    try:
+        return request(url, payload)
+    except urllib.error.HTTPError as error:
+        if error.code != 429 or retry_after_seconds(error) > 120:
+            raise
+    return request(url, payload)
 
 
 def fetch(source):
@@ -480,7 +581,7 @@ def fetch(source):
     base = f"https://{source['host']}.myworkdayjobs.com/wday/cxs/{source['host'].split('.')[0]}/{board}/jobs"
     pages, offset, total = [], 0, None
     while total is None or offset < total:
-        page = request(
+        page = workday_page(
             base,
             {
                 "appliedFacets": {},
@@ -509,20 +610,26 @@ def fetch(source):
         offset += len(page["jobPostings"])
         if total == 0:
             break
+    # Validate the listing before spending any of the request budget on
+    # optional detail lookups. A moving page boundary can repeat a posting.
+    paths = [job.get("externalPath") for page in pages for job in page["jobPostings"]]
+    if offset != total or not all(paths):
+        raise ValueError("Incomplete Workday board")
+    if len({path.rsplit("_", 1)[-1] for path in paths}) != len(paths):
+        raise ValueError("Duplicate source IDs")
+    return enrich_workday(base, pages)
+
+
+def enrich_workday(base, pages):
     # Some Workday listings omit a title. Recover it from the public JSON detail,
     # retaining the original page unchanged; fail the board if recovery is impossible.
     recovered_titles = {}
+    recovered_info = {}
     for page in pages:
         for job in page["jobPostings"]:
-            if not job.get("externalPath"):
-                print(
-                    f"{source['name']}: skipping posting with no external path",
-                    file=sys.stderr,
-                )
-                continue
             if not job.get("title"):
                 path = job["externalPath"]
-                detail_url = f"https://{source['host']}.myworkdayjobs.com/wday/cxs/{source['host'].split('.')[0]}/{board}{path}"
+                detail_url = base.removesuffix("/jobs") + path
                 info = request(detail_url).get("jobPostingInfo", {})
                 title = info.get("title")
                 if not title:
@@ -530,48 +637,46 @@ def fetch(source):
                         f"Workday posting has no recoverable title: {path}"
                     )
                 recovered_titles[path] = title
-    # Detail lookups enrich relevant roles without jeopardizing the complete board snapshot.
+                recovered_info[path] = info
+    # Retain every listing. Spend optional detail requests on the search,
+    # including multi-location investment jobs, before unrelated material.
+    # Sequential requests avoid queuing a burst after a provider cooldown.
     postings = [
-        j
+        job
         for page in pages
-        for j in page["jobPostings"]
-        if j.get("externalPath")
-        and (
-            (
-                in_role(j.get("title") or recovered_titles.get(j["externalPath"], ""))
-                and not SENIOR.search(
-                    j.get("title") or recovered_titles.get(j["externalPath"], "")
-                )
-            )
-            or re.fullmatch(r"\d+\s+locations?", (j.get("locationsText") or ""), re.I)
-        )
+        for job in page["jobPostings"]
+        if job.get("externalPath")
+        and (title := job.get("title") or recovered_titles.get(job["externalPath"], ""))
+        and in_role(title)
+        and not SENIOR.search(title)
     ]
-
-    detail_rate_limited = threading.Event()
-
-    def detail(job):
-        if detail_rate_limited.is_set():
-            return job["externalPath"], ""
+    postings.sort(
+        key=lambda j: not re.search(
+            r"\b(tx|texas|austin|houston|dallas|fort worth|san antonio|remote|locations)\b",
+            j.get("locationsText") or "",
+            re.I,
+        )
+    )
+    details = {}
+    limited = False
+    for job in postings:
+        path = job["externalPath"]
         try:
-            url = f"https://{source['host']}.myworkdayjobs.com/wday/cxs/{source['host'].split('.')[0]}/{board}{job['externalPath']}"
-            info = request(url).get("jobPostingInfo", {})
-            return job["externalPath"], info
+            details[path] = recovered_info.get(path) or request(
+                base.removesuffix("/jobs") + path
+            ).get("jobPostingInfo", {})
         except urllib.error.HTTPError as error:
             if error.code == 429:
-                detail_rate_limited.set()
-            return job["externalPath"], ""
+                limited = True
+                break
         except Exception:
-            return job["externalPath"], ""
-
-    with ThreadPoolExecutor(
-        max_workers=1 if source["id"] == "northerntrust" else 4
-    ) as pool:
-        details = dict(pool.map(detail, postings))
+            continue
     return {
         "pages": pages,
         "details": details,
         "recovered_titles": recovered_titles,
-        "detail_rate_limited": detail_rate_limited.is_set(),
+        "detail_rate_limited": limited,
+        "details_missing": len(postings) - sum(bool(v) for v in details.values()),
     }
 
 
@@ -744,8 +849,12 @@ def normalize(source, data):
         level, reason = experience_level(title, description)
         form = data.get("form_details", {}).get(sid) if kind == "greenhouse" else None
         cover, cover_reason = cover_letter_assessment(description, form)
+        evidence = detail_evidence(description).copy() if in_role(title) else {}
+        if kind == "workday" and in_role(title) and j.get("remoteType"):
+            evidence.setdefault("schedule", j["remoteType"])
         rows.append(
             dict(
+                evidence=evidence,
                 experience=level,
                 experience_reason=reason,
                 duty_excerpt=duty_excerpt(description) if in_role(title) else "",
@@ -814,7 +923,11 @@ def build():
     with target.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(history[k] for k in sorted(history))
+        # Supporting excerpts go in the public briefing only. Keep the
+        # historical CSV schema stable for existing exports and integrations.
+        writer.writerows(
+            {field: history[k][field] for field in FIELDS} for k in sorted(history)
+        )
     return history, dates
 
 
@@ -844,6 +957,12 @@ def fetch_validated(source, attempts=3):
             data = fetch(source)
             return data, normalize(source, data)
         except Exception as exc:
+            if (
+                isinstance(exc, urllib.error.HTTPError)
+                and exc.code == 429
+                and source.get("type") == "workday"
+            ):
+                raise
             if attempt == attempts - 1:
                 raise
             delay = attempt + 1
@@ -869,7 +988,7 @@ def fetch_validated(source, attempts=3):
             time.sleep(delay)
 
 
-def write_feed(rows, run_time):
+def write_feed(rows, run_time, *, verified_sources=None):
     """Write a feed of recently observed matching positions, excluding baselines."""
     rss = Element("rss", version="2.0")
     channel = SubElement(rss, "channel")
@@ -883,7 +1002,16 @@ def write_feed(rows, run_time):
         (
             row
             for row in rows
-            if row["first_run"] == "false" and row["in_role"] == "true"
+            if row["first_run"] == "false"
+            and row["in_role"] == "true"
+            and row.get("status", "open") == "open"
+            and (
+                verified_sources is None
+                or (
+                    row["source"] in verified_sources
+                    and row["last_seen"] == run_time[:10]
+                )
+            )
         ),
         key=lambda row: (row["first_seen"], row["posting_id"]),
         reverse=True,
@@ -948,8 +1076,8 @@ def collect():
                 "count": len(rows),
                 "last_success": date,
                 "warning": (
-                    "Some location and description details were rate-limited"
-                    if isinstance(data, dict) and data.get("detail_rate_limited")
+                    "Some location or description details were unavailable"
+                    if isinstance(data, dict) and data.get("details_missing")
                     else ""
                 ),
             }
@@ -960,7 +1088,11 @@ def collect():
                 "name": s["name"],
                 "ok": False,
                 "count": 0,
-                "error": str(exc),
+                "error": (
+                    "Board check deferred"
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code == 429
+                    else str(exc)
+                ),
                 "suspect": str(exc).startswith("Suspect count:"),
                 "last_success": date if path.exists() else last_date,
             }
@@ -994,9 +1126,19 @@ def collect():
                 "error": "Inactive: public feed not verified",
             }
         )
+    publish_snapshot(now, results, previous_sources)
+
+
+def publish_snapshot(now, results, previous_sources):
+    """Rebuild the public data together using the collection's actual UTC date."""
+    date = now.date().isoformat()
+    if not any(item["ok"] for item in results):
+        raise RuntimeError("No successful board checks in this run")
     history, dates = build()
     rows = list(history.values())
-    write_feed(rows, now.isoformat())
+    write_feed(
+        rows, now.isoformat(), verified_sources={r["id"] for r in results if r["ok"]}
+    )
     for result in results:
         source_id = result.get("id")
         prior = previous_sources.get(source_id) or previous_sources.get(
@@ -1029,10 +1171,12 @@ def collect():
         ),
         "removed_today": sum(r["removed_date"] == date for r in rows),
         "sources": results,
+        "history_sha256": hashlib.sha256(
+            (ROOT / "data/history.csv").read_bytes()
+        ).hexdigest(),
     }
+    status["briefing"] = public_briefing(rows, status)
     (ROOT / "data/status.json").write_text(json.dumps(status, indent=2) + "\n")
-    if not dates:
-        raise RuntimeError("No source produced a raw file")
 
 
 if __name__ == "__main__":

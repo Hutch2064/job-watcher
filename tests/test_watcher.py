@@ -787,3 +787,124 @@ def test_workday_rate_limited_details_do_not_fail_complete_board(monkeypatch):
     data = watcher.fetch(source)
     assert data["detail_rate_limited"] is True
     assert len(watcher.normalize(source, data)) == 1
+
+
+def test_experience_ceiling_and_labeled_senior_levels():
+    assert watcher.experience_level(
+        "Investment Analyst", "Up\xa0to\xa0two years of experience"
+    ) == ("early", "Up to two years of experience mentioned")
+    text = (
+        "Researcher: 0-3 years (Senior Researcher: 3-7 years) of industry experience."
+    )
+    level, reason = watcher.experience_level("Researcher (Fixed Income)", text)
+    assert level == "early" and "0-3 years" in reason and "3-7 years" in reason
+    assert watcher.experience_level("Senior Researcher", text)[0] == "experienced"
+    assert (
+        watcher.experience_level(
+            "Researcher", text + " Minimum 4 years of experience."
+        )[0]
+        == "experienced"
+    )
+
+
+def test_evidence_uses_sentences_and_prefers_required_skills():
+    content = """
+    What you’ll do
+    Investment Due Diligence & Portfolio Support
+    Support due diligence on prospective investments and investment managers.
+    Requirements
+    Experience with SQL preferred. Python is required.
+    Bachelor's degree or equivalent.
+    Hybrid office/telework schedule.
+    Salary range of $65K - $70K base.
+    This role is not eligible for immigration sponsorship.
+    Application deadline March 10.
+    """
+    assert watcher.duty_excerpt(content).startswith("Support due diligence")
+    assert watcher.detail_evidence(content) == {
+        "skills": "Python is required.",
+        "education": "Bachelor's degree or equivalent.",
+        "schedule": "Hybrid office/telework schedule.",
+        "compensation": "Salary range of $65K - $70K base.",
+        "authorization": "This role is not eligible for immigration sponsorship.",
+        "deadline": "Application deadline March 10.",
+    }
+    assert watcher.detail_evidence("") == {}
+
+
+def test_workday_resumes_at_interrupted_page_and_skips_unrelated_details(monkeypatch):
+    import urllib.error
+    from email.message import Message
+
+    source = dict(type="workday", id="a", name="Example", host="a.wd5", board="board")
+    calls = []
+
+    def request(url, payload=None):
+        calls.append(payload["offset"])
+        if len(calls) == 2:
+            raise urllib.error.HTTPError(url, 429, "wait", Message(), None)
+        return {
+            "total": 2,
+            "jobPostings": [
+                {
+                    "externalPath": f"/job/id_{calls[-1]}",
+                    "title": "Engineer",
+                    "locationsText": "4 locations",
+                }
+            ],
+        }
+
+    monkeypatch.setattr(watcher, "request", request)
+    data, rows = watcher.fetch_validated(source)
+    assert calls == [0, 1, 1]
+    assert len(rows) == 2 and not data["details"]
+
+
+def test_workday_respects_long_retry_after_without_replaying_board(monkeypatch):
+    import urllib.error
+    import pytest
+    from email.message import Message
+
+    calls = []
+
+    def request(url, payload=None):
+        calls.append(url)
+        headers = Message()
+        headers["Retry-After"] = "600"
+        raise urllib.error.HTTPError(url, 429, "wait", headers, None)
+
+    monkeypatch.setattr(watcher, "request", request)
+    with pytest.raises(urllib.error.HTTPError):
+        watcher.fetch_validated(
+            dict(type="workday", id="a", host="a.wd5", board="board")
+        )
+    assert len(calls) == 1
+
+
+def test_duplicate_workday_page_rejected_before_enrichment(monkeypatch):
+    import pytest
+
+    calls = []
+
+    def request(url, payload=None):
+        calls.append(payload)
+        job = {"externalPath": "/job/Analyst_1", "title": "Portfolio Analyst"}
+        return {"total": 2, "jobPostings": [job, job]}
+
+    monkeypatch.setattr(watcher, "request", request)
+    with pytest.raises(ValueError, match="Duplicate source IDs"):
+        watcher.fetch(dict(type="workday", host="a.wd5", board="openings"))
+    assert len(calls) == 1
+
+
+def test_empty_collection_leaves_previous_snapshot_intact(tmp_path, monkeypatch):
+    import pytest
+
+    monkeypatch.setattr(watcher, "ROOT", tmp_path)
+    monkeypatch.setattr(watcher, "SOURCES", [])
+    (tmp_path / "data").mkdir()
+    prior = tmp_path / "data/status.json"
+    prior.write_text("{}")
+    with pytest.raises(RuntimeError, match="No successful"):
+        watcher.collect()
+    assert prior.read_text() == "{}"

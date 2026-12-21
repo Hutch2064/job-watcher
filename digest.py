@@ -18,387 +18,298 @@ from pathlib import Path
 import re
 import subprocess
 from datetime import datetime, timezone
-from urllib.parse import urlparse
+from urllib.parse import urlencode
 
-from watcher import EXCLUDE, INTERNSHIP, SENIOR
+from matching import (
+    MAXIMUM_JOBS,
+    location_eligibility,
+    rank_job,
+    select_jobs,
+    fresh_sources,
+)
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "Hutch2064/job-watcher"
 SITE = "https://hutch2064.github.io/job-watcher/"
 DEFAULT_STATE = ROOT / ".digest-local"
 VERSION = 4
-MAXIMUM_JOBS = 10
-MINIMUM_SCORE = 65
-ROUTES = [
-    (
-        50,
-        r"portfolio construction|asset allocation|portfolio optimi[sz]|multi[ -]?asset|model portfolio",
-        "Portfolio construction and allocation",
-    ),
-    (
-        47,
-        r"portfolio (?:research|analyst|analytics|management|solutions|consulting|advis(?:or|ory))|investment (?:analytics|engineering|solutions)",
-        "Portfolio research and analytics",
-    ),
-    (
-        45,
-        r"quantitative (?:investment|research|analyst)|systematic invest|investment (?:research|strategy)|(?:equity|credit|fixed.income) research|(?:fund|manager|etf) research|due diligence|responsible investing|research\b.*\b(?:fixed income|equity|credit|investments?|funds?|etfs?)\b",
-        "Investment research and selection",
-    ),
-    (
-        40,
-        r"investment (?:analyst|associate|intern)|investing intern|equity analyst|credit analyst|assistant portfolio manager",
-        "Investment decision support",
-    ),
-    (
-        34,
-        r"performance (?:analyst|attribution)|investment risk|risk analyst|risk analytics|(?:analyst|associate)\b.*\b(?:investment risk|performance)\b",
-        "Investment performance and risk",
-    ),
-    (
-        25,
-        r"investment operations|trade operations|trading operations|operations (?:analyst|associate)|fund accounting|fund administration",
-        "Analytical investment operations",
-    ),
-]
-INVESTMENT = re.compile(
-    r"\b(portfolios?|investments?|asset allocation|asset pricing|securities|equities|fixed.income|credit research|funds?|etfs?|managers?|benchmarks?|attribution|trading)\b",
-    re.I,
-)
-ANALYTICAL = re.compile(
-    r"\b(analy[sz]\w*|research\w*|construct\w*|allocat\w*|optimi[sz]\w*|model\w*|evaluat\w*|assess\w*|backtest\w*|rebalanc\w*|attribut\w*|recommend\w*|implement\w*|due diligence)\b",
-    re.I,
-)
-DEGREE_TRACK = re.compile(r"\b(MBA|Ph\.?D\.?|doctoral|doctorate)\b", re.I)
-NON_INVESTMENT = re.compile(
-    r"\b(commercial lending|consumer lending|credit card|retail lending|mortgage underwriting)\b",
-    re.I,
-)
 
 
 def moment(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
-def safe_url(value):
-    parsed = urlparse(value or "")
-    return (
-        parsed.scheme == "https"
-        and bool(parsed.hostname)
-        and not parsed.username
-        and not parsed.password
-    )
-
-
-TEXAS_CITIES = {"austin", "dallas", "houston", "san antonio", "fort worth"}
-TEXAS_LOCATION = re.compile(r"\b(?:texas|tx)\b", re.I)
-TEXAS_EXCLUDED = re.compile(
-    r"\b(?:except|excluding|excludes|not available in|not eligible in|cannot work in)\s+(?:texas|tx)\b"
-    r"|\b(?:texas|tx)\s+(?:excluded|not eligible|not supported)\b",
-    re.I,
-)
-REMOTE_WORD = re.compile(
-    r"\b(?:remote|work[ -]from[ -]home|telework|telecommut(?:e|ing)|home[ -]based)\b",
-    re.I,
-)
-NOT_FULLY_REMOTE = re.compile(
-    r"\b(?:hybrid|on[ -]?site|in[ -]office|non[ -]?remote|not remote|no remote)\b|\bremote\s+(?:not available|not permitted)\b",
-    re.I,
-)
-BROAD_REMOTE_AREA = re.compile(
-    r"\b(?:united states(?: of america)?|u\.?s\.?a?\.?|nationwide|anywhere|worldwide|global|all states|fully|full[ -]time|work[ -]from[ -]home|telework|telecommut(?:e|ing)|home[ -]based|remote|location not specified)\b",
-    re.I,
-)
-
-
-def location_eligibility(row):
-    """Require Texas, or explicit remote work without an incompatible location.
-
-    A multi-location posting qualifies when Texas is one of the offered locations.
-    A generic remote label is accepted; remote jobs tied to a different state or
-    country, hybrid roles outside Texas and unclear locations are excluded.
-    """
-    location = " ".join(str(row.get("location") or "").split())
-    title = str(row.get("title") or "")
-    evidence = location + " " + title
-    if TEXAS_EXCLUDED.search(evidence):
-        return None
-    location_parts = re.split(r"\s*/\s*|;\s*|\s+\|\s+", location)
-    named_texas_city = any(
-        part.strip().casefold() in TEXAS_CITIES for part in location_parts
-    )
-    if TEXAS_LOCATION.search(location) or named_texas_city:
-        return {"kind": "texas", "label": "Texas location available"}
-    if NOT_FULLY_REMOTE.search(evidence):
-        return None
-    remote_flag = str(row.get("remote") or "").lower() == "true"
-    if not remote_flag and not REMOTE_WORD.search(evidence):
-        return None
-    # Named locations left after removing broad remote/US labels indicate a
-    # geographic restriction we cannot establish as compatible with Texas.
-    remainder = BROAD_REMOTE_AREA.sub("", location)
-    remainder = re.sub(r"[^\w]+", "", remainder)
-    if remainder:
-        return None
-    return {"kind": "remote", "label": "Remote"}
-
-
-def rank_job(row, day):
-    """100-point discovery score: role 50, experience 35, duties 10, recency 5."""
-    geography = location_eligibility(row)
-    if not geography:
-        return None
-    title = row.get("title", "")
-    internship_normalized = INTERNSHIP.sub(
-        lambda match: " " + match.group() + " ", title
-    )
-    # ATS titles vary in punctuation and word order: "Analyst/Associate,
-    # Research (Fixed Income)" and "Investment/Strategy Research" are valid.
-    normalized = re.sub(r"[^a-z0-9]+", " ", internship_normalized.casefold()).strip()
-    if row.get("status") != "open" or row.get("experience") != "early":
-        return None
-    if SENIOR.search(title) or EXCLUDE.search(title) or DEGREE_TRACK.search(title):
-        return None
-    if not safe_url(row.get("url")):
-        return None
-    route = next(
-        (
-            (points, name)
-            for points, pattern, name in ROUTES
-            if re.search(pattern, normalized, re.I)
-        ),
-        None,
-    )
-    if not route:
-        return None
-    role_points, route_name = route
-    technology_support = bool(
-        re.search(
-            r"infrastructure|platform enablement|systems? support|application support|software develop|software engineer",
-            title,
-            re.I,
-        )
-    )
-    if technology_support:
-        role_points, route_name = (
-            min(role_points, 25),
-            "Investment technology supporting portfolio teams",
-        )
-    duties = row.get("duty_excerpt", "")
-    if role_points <= 34 and not INVESTMENT.search(duties + " " + title):
-        return None
-    if NON_INVESTMENT.search(duties) and not re.search(
-        r"portfolio|investment|fund|CLO", duties, re.I
-    ):
-        return None
-    reason = row.get("experience_reason", "")
-    minimum_match = re.search(r"\b(0|zero|1|one|2|two)\b", reason, re.I)
-    if INTERNSHIP.search(title):
-        experience_points = 35
-        experience_label = "Internship"
-    elif minimum_match:
-        token = minimum_match.group(1).lower()
-        minimum = (
-            int(token) if token.isdigit() else {"zero": 0, "one": 1, "two": 2}[token]
-        )
-        experience_points = 35 if minimum <= 1 else 29
-        experience_label = (
-            f"Minimum mentioned: {minimum} {'year' if minimum == 1 else 'years'}"
-        )
-    else:
-        experience_points = 30
-        experience_label = "Early-career title signal"
-    support_duties = bool(
-        re.search(
-            r"business requirements|usability|system implementation|platform support",
-            duties,
-            re.I,
-        )
-    )
-    duty_points = (
-        10
-        if INVESTMENT.search(duties)
-        and ANALYTICAL.search(duties)
-        and not support_duties
-        else 3 if INVESTMENT.search(duties) else 0
-    )
-    first_seen = row.get("first_seen", "")
-    age = (
-        (datetime.fromisoformat(day) - datetime.fromisoformat(first_seen)).days
-        if first_seen
-        else 999
-    )
-    if age < 0:
-        return None
-    freshness_points = 5 if age <= 1 else 3 if age <= 7 else 1
-    score = role_points + experience_points + duty_points + freshness_points
-    if score < MINIMUM_SCORE:
-        return None
-    return {
-        **row,
-        "score": score,
-        "geography": geography,
-        "route": route_name,
-        "experience_label": experience_label,
-        "breakdown": {
-            "role": role_points,
-            "experience": experience_points,
-            "duties": duty_points,
-            "recency": freshness_points,
-        },
-    }
-
-
-def select_jobs(rows, status, sent_ids=(), *, include_previous=False):
-    day = status["run_time"][:10]
-    fresh_sources = {
-        item["id"]
-        for item in status["sources"]
-        if item.get("id")
-        and item.get("ok")
-        and not item.get("inactive")
-        and item.get("last_success", day) == day
-    }
-    excluded = set(sent_ids)
-    ranked = []
-    for row in rows:
-        if (
-            row.get("source") not in fresh_sources
-            or row.get("last_seen") != day
-            or (row.get("posting_id") in excluded and not include_previous)
-        ):
-            continue
-        result = rank_job(row, day)
-        if result:
-            result["previously_sent"] = row.get("posting_id") in excluded
-            ranked.append(result)
-    ranked.sort(
-        key=lambda row: (
-            -row["score"],
-            -row["breakdown"]["role"],
-            row["previously_sent"],
-            -datetime.fromisoformat(row["first_seen"]).timestamp(),
-            row["posting_id"],
-        )
-    )
-    chosen, identities, urls = [], set(), set()
-    for row in ranked:
-        identity = (
-            row["employer"].casefold(),
-            " ".join(row["title"].casefold().split()),
-        )
-        if identity in identities or row["url"] in urls:
-            continue
-        chosen.append(row)
-        identities.add(identity)
-        urls.add(row["url"])
-        if len(chosen) == MAXIMUM_JOBS:
-            break
-    return chosen
-
-
-def digest_subject(day, edition="daily"):
+def digest_subject(day, edition="daily", jobs=None):
     if edition not in {"daily", "correction"}:
         raise ValueError("Unknown digest edition")
-    label = (
-        "Corrected investment shortlist"
-        if edition == "correction"
-        else "Investment shortlist"
+    if edition == "correction":
+        return f"Fieldnote | Corrected investment shortlist - {day}"
+    if jobs is None:  # An outbox reserved before the subject upgrade.
+        return f"Fieldnote | Investment shortlist - {day}"
+    new = sum(not job.get("previously_sent") for job in jobs)
+    returning = len(jobs) - new
+    counts = []
+    if new:
+        counts.append(f"{new} new investment {'match' if new == 1 else 'matches'}")
+    if returning:
+        counts.append(f"{returning} still open")
+    summary = " · ".join(counts) or "No confirmed matches"
+    return f"Fieldnote | {summary} - {day}"
+
+
+def report_context(update, state, jobs):
+    """Compare with the last actual delivery. A missing check is not a removal."""
+    status = update["status"]
+    day = status["run_time"][:10]
+    fresh = fresh_sources(status)
+    active = [source for source in status["sources"] if not source.get("inactive")]
+    checked = len(fresh)
+    coverage = f"{checked} of {len(active)} active boards checked successfully."
+    if checked < len(active):
+        coverage += " Results exclude unconfirmed boards."
+    incomplete = [
+        s.get("name", s["id"])
+        for s in active
+        if s.get("id") in fresh and s.get("warning")
+    ]
+    if incomplete:
+        affected = (
+            ", ".join(incomplete)
+            if len(incomplete) <= 2
+            else f"{len(incomplete)} boards"
+        )
+        coverage += f" Some job details were unavailable at {affected}."
+    ids = {job["posting_id"] for job in jobs}
+    receipts = {**state["sent_dates"], **state.get("corrections", {})}
+    previous = max((date for date in receipts if date < day), default=None)
+    prior_ids = receipts.get(previous, {}).get("job_ids", [])
+    by_id = {row["posting_id"]: row for row in update["rows"]}
+    changes = []
+    for key in prior_ids:
+        if key in ids:
+            continue
+        row = by_id.get(key)
+        if not row:
+            changes.append("One previous listing could not be verified.")
+            continue
+        if row.get("status") == "removed" and row.get("removed_date"):
+            change = f"Removed from the board on {row['removed_date']}"
+        elif row.get("source") not in fresh or row.get("last_seen") != day:
+            change = "Could not verify this time"
+        else:
+            change = "Still listed, outside this shortlist"
+        changes.append(f"{change} — {row['employer']} · {row['title']}")
+    recent = sum(
+        row.get("status") == "open"
+        and row.get("source") in fresh
+        and row.get("last_seen") == day
+        and row.get("first_run") == "false"
+        and row.get("in_role") == "true"
+        and row.get("experience") != "experienced"
+        and 0
+        <= (
+            datetime.fromisoformat(day) - datetime.fromisoformat(row["first_seen"])
+        ).days
+        < 7
+        for row in update["rows"]
     )
-    return f"Fieldnote | {label} - {day}"
-
-
-def email_content(jobs, day, source_time, *, edition="daily"):
-    date_label = datetime.fromisoformat(day).strftime("%B %-d, %Y")
-    count = len(jobs)
-    subject = digest_subject(day, edition)
-    number_words = {
-        1: "One",
-        2: "Two",
-        3: "Three",
-        4: "Four",
-        5: "Five",
-        6: "Six",
-        7: "Seven",
-        8: "Eight",
-        9: "Nine",
-        10: "Ten",
+    return {
+        "coverage": coverage,
+        "changes": changes,
+        "previous": previous,
+        "recent": recent,
     }
+
+
+def job_evidence(job, day):
+    """Build shared copy for the HTML and plain-text alternatives."""
+    first_seen = job["first_seen"]
+    age = (datetime.fromisoformat(day) - datetime.fromisoformat(first_seen)).days
+    age_label = "today" if not age else f"{age} {'day' if age == 1 else 'days'} ago"
+    dates = f"First seen {age_label} ({first_seen})"
+    if job.get("posted_date"):
+        dates += f" · Employer date {job['posted_date']}"
+    evidence = (job.get("experience_reason") or job["experience_label"]).rstrip(".")
+    evidence = evidence[:1].upper() + evidence[1:]
+    cover = {
+        "required": "Cover letter required",
+        "optional": "Cover letter optional",
+        "review": "Check cover letter instructions",
+        "not_listed": "No cover letter field found",
+    }.get(job.get("cover_letter"), "Check cover letter requirements")
+    if job["geography"]["kind"] == "remote":
+        cover += " · Confirm remote eligibility in Texas"
+    elif re.search(r"\s[|/]\s|;", job.get("location", "")):
+        cover += " · Confirm the Texas office is available"
+    breakdown = job["breakdown"]
+    points = f"Role {breakdown['role']}/50 · Experience {breakdown['experience']}/35 · Duties {breakdown['duties']}/10 · Recency {breakdown['recency']}/5"
+    return dates, evidence, cover, points
+
+
+def email_content(jobs, day, source_time, *, edition="daily", context=None):
+    e = escape
+    count = len(jobs)
+    subject = digest_subject(day, edition, jobs)
+    date_label = datetime.fromisoformat(day).strftime("%B %-d, %Y")
+    words = "Zero One Two Three Four Five Six Seven Eight Nine Ten".split()
     intro = (
-        f"{number_words[count]} {'role' if count == 1 else 'roles'} worth a closer look."
+        f"{words[count]} {'role' if count == 1 else 'roles'} worth a closer look."
         if count
-        else "No qualifying matches today."
+        else "No qualifying matches confirmed."
     )
-    preheader = (
-        " · ".join(f"{job['employer']}: {job['title']}" for job in jobs)
-        if jobs
-        else "The latest update has no current match above your threshold."
-    )
+    new = [job for job in jobs if not job.get("previously_sent")]
+    summary = f"{len(new)} new to your digest"
+    if count > len(new):
+        summary += f" · {count-len(new)} previously emailed and still open"
+    if not jobs:
+        summary = "No verified opening met the location, experience and role filters in this update."
+    spotlight = new or jobs
+    preheader = summary
+    if spotlight:
+        lead = spotlight[0]
+        preheader = (
+            f"{lead['employer']} · {lead['title']} · {lead['score']}/100 fit. {summary}"
+        )
+    notes = []
+    if edition == "correction":
+        notes.append("This replaces today's earlier empty shortlist.")
+    if context:
+        notes.append(context["coverage"])
+    text = [
+        f"FIELDNOTE / INVESTMENT BRIEFING\n{date_label} · Texas or remote · Early career\n\nAidan, {intro.lower()}\n{summary}",
+        *notes,
+    ]
     sections = []
-    text = [f"FIELDNOTE / DAILY SHORTLIST\n{date_label}\n\nAidan, {intro.lower()}"]
-    correction_note = (
-        "This replaces today's earlier empty shortlist."
-        if edition == "correction"
-        else ""
-    )
-    if correction_note:
-        text.append(correction_note)
-    if jobs:
-        new_count = sum(not job.get("previously_sent", False) for job in jobs)
-        text.append(
-            f"{new_count} new to your digest; {count - new_count} previously emailed and still open."
+    # Keep ranking intact while letting readers jump straight to unseen roles.
+    if new and len(new) < count:
+        text.append("\nNEW TO YOUR DIGEST")
+        highlights = []
+        for index, job in enumerate(jobs, 1):
+            if job.get("previously_sent"):
+                continue
+            label = f"{index:02d} · {job['employer']} — {job['title']}"
+            text.append(f"{label}\n{job['url']}")
+            highlights.append(
+                f'<a href="{e(job["url"],quote=True)}" style="display:block;font-size:14px;line-height:21px;margin:10px 0 0;color:#135d46;font-weight:bold">{e(label)}</a>'
+            )
+        sections.append(
+            f'<tr><td class="pad" bgcolor="#f2f7f1" style="padding:20px 32px;border-top:1px solid #dce5df"><strong style="color:#355347;font-size:12px;letter-spacing:1px">NEW TO YOUR DIGEST</strong>{"".join(highlights)}</td></tr>'
         )
     for index, job in enumerate(jobs, 1):
-        e = escape
-        cover = {
-            "required": "Cover letter required",
-            "optional": "Cover letter optional",
-        }.get(job.get("cover_letter"), "")
-        details = f"{job['experience_label']} · {job.get('location') or 'Location not specified'}"
+        dates, evidence, cover, points = job_evidence(job, day)
         freshness = (
             "Previously emailed · Still open"
             if job.get("previously_sent")
             else "New to your digest"
         )
-        breakdown = job["breakdown"]
-        why = [job["route"], job.get("experience_reason") or job["experience_label"]]
-        if job.get("duty_excerpt"):
-            why.append(job["duty_excerpt"])
+        location = job.get("location") or job["geography"]["label"]
+        duty = (
+            job.get("duty_excerpt")
+            or "Review the employer posting for responsibilities."
+        )
+        facts = [
+            (label, job["evidence"][field])
+            for field, label in (
+                ("deadline", "Apply by"),
+                ("education", "Education"),
+                ("skills", "Skills"),
+                ("schedule", "Schedule"),
+                ("authorization", "Work eligibility"),
+                ("compensation", "Pay"),
+            )
+            if job.get("evidence", {}).get(field)
+        ]
+        fact_text = "\n".join(f"{label} — {value}" for label, value in facts)
+        fact_html = "".join(
+            f'<p style="margin:5px 0 0;font-size:14px"><strong>{label}</strong> &nbsp;{e(value)}</p>'
+            for label, value in facts
+        )
+        tracking = SITE + "browse.html?" + urlencode({"job": job["posting_id"]})
+        url = e(job["url"], quote=True)
+        sections.append(f"""
+<tr><td class="pad" style="padding:26px 32px;border-top:1px solid #dce5df">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="font-size:13px;color:#116349;font-weight:bold;line-height:20px">{index:02d} &nbsp; {e(freshness)}</td>
+<td align="right" style="font-size:14px;color:#104c3b;white-space:nowrap;font-weight:bold">{job["score"]}/100 fit</td></tr></table>
+<p style="margin:19px 0 6px;color:#415c51;font-size:15px;font-weight:bold">{e(job["employer"])}</p>
+<h2 style="margin:0 0 6px;font-size:22px;line-height:28px"><a href="{url}" style="color:#142f26;text-decoration:none">{e(job["title"])}</a></h2>
+<p style="margin:0 0 5px;font-size:15px;color:#344f43;line-height:22px">{e(location)}</p>
+<p style="margin:0 0 18px;font-size:13px;line-height:20px;color:#5a6d64">{e(dates)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#f1f6f2" style="padding:16px;border-radius:9px;font-size:15px;line-height:23px;color:#304e41">
+<strong>{e(job["route"])}</strong><br>{e(duty)}
+<p style="margin:12px 0 0;font-size:14px"><strong>Experience</strong> &nbsp;{e(evidence)}</p>{fact_html}
+<p style="margin:5px 0 0;font-size:14px"><strong>Application</strong> &nbsp;{e(cover)}</p>
+</td></tr></table>
+<p style="margin:11px 0 20px;font-size:12px;line-height:18px;color:#53675e">{e(points)}</p>
+<a href="{url}" style="display:inline-block;background:#12553f;border-radius:7px;padding:13px 17px;font-size:14px;font-weight:bold;text-decoration:none;color:#ffffff">View role &amp; apply &rarr;</a>
+<a href="{e(tracking)}" style="display:inline-block;color:#14553f;padding:13px 10px;font-weight:bold;font-size:14px">Track in Fieldnote</a>
+</td></tr>""")
+        text.append(f"""
+{index}. {job['title']}
+{job['employer']} | {location}
+{freshness} · {job['score']}/100 fit
+{dates}
+
+{job['route']}
+{duty}
+Experience — {evidence}
+{fact_text}
+Application — {cover}
+{points}
+
+View role & apply: {job['url']}
+Track in Fieldnote: {tracking}""")
+    if context and context["changes"]:
+        heading = f"Changes since {context['previous']}"
+        text.extend(["\n" + heading, *context["changes"]])
         sections.append(
-            f"""<tr><td style="padding:26px 32px;border-top:1px solid #e1e7e3;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-size:12px;letter-spacing:1.1px;color:#596e63;font-weight:700;">{index:02d} &nbsp; {e(job['employer'])}</td><td align="right" style="font-size:13px;color:#315641;font-weight:700;white-space:nowrap;">{job['score']}/100 fit</td></tr></table>
-<p style="margin:10px 0 0;font-size:12px;line-height:18px;color:#506359;">{e(freshness)}</p>
-<h2 style="margin:12px 0 9px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:29px;font-weight:700;color:#142d22;"><a href="{e(job['url'],quote=True)}" style="color:#142d22;text-decoration:none;">{e(job['title'])}</a></h2>
-<p style="margin:0 0 18px;font-size:13px;line-height:20px;color:#5c6b63;">{e(details)}{('<br>'+e(cover)) if cover else ''}</p>
-<p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#263f31;">Why it made your shortlist</p>
-<p style="margin:0 0 6px;font-size:14px;line-height:22px;color:#40554a;">{e(job['route'])}. {e(job.get('experience_reason') or job['experience_label'])}.</p>
-{('<p style="margin:0 0 18px;font-size:14px;line-height:22px;color:#40554a;">'+e(job['duty_excerpt'])+'</p>') if job.get('duty_excerpt') else ''}
-<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#1e4934" style="border-radius:5px;"><a href="{e(job['url'],quote=True)}" style="display:inline-block;padding:12px 20px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">View role &amp; apply &rarr;</a></td></tr></table>
-<p style="margin:14px 0 0;font-size:11px;line-height:17px;color:#748078;">Role {breakdown['role']}/50 · Experience {breakdown['experience']}/35 · Duties {breakdown['duties']}/10 · Recency {breakdown['recency']}/5</p>
-</td></tr>"""
+            f"""<tr><td class="pad" style="padding:22px 32px;background:#fff9ed;border-top:1px solid #ede2ca;color:#554b36;font-size:14px;line-height:21px">
+<strong>{e(heading)}</strong>{''.join('<p style="margin:8px 0 0">'+e(item)+'</p>' for item in context['changes'])}</td></tr>"""
         )
-        text.append(
-            f"\n{index}. {job['title']}\n{job['employer']} | {details}\n{freshness}\nFit score: {job['score']}/100\nWhy: {'; '.join(why)}\n"
-            + (cover + "\n" if cover else "")
-            + f"View role & apply: {job['url']}\n"
-        )
-    if not jobs:
-        sections.append(
-            '<tr><td style="padding:26px 32px;border-top:1px solid #e1e7e3;font-size:15px;line-height:24px;color:#40554a;">The latest update has no current roles that clear your relevance, location and early-career filters. Your next digest will check again after the next daily update.</td></tr>'
-        )
-    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="fieldnote-job-count" content="{count}"><meta name="fieldnote-job-limit" content="{MAXIMUM_JOBS}"><title>{escape(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f2f5f2;font-family:Arial,Helvetica,sans-serif;color:#1c3327;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f2f5f2;">{escape(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f2;"><tr><td align="center" style="padding:28px 12px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #dce5de;border-radius:8px;">
-<tr><td bgcolor="#142d22" style="padding:24px 32px;border-radius:8px 8px 0 0;border-bottom:3px solid #c8a86b;"><p style="margin:0;font-size:13px;font-weight:700;letter-spacing:1.5px;color:#ffffff;">FIELDNOTE <span style="color:#b5c7bd;">/ DAILY SHORTLIST</span></p><p style="margin:8px 0 0;font-size:12px;color:#c0cec5;">{date_label}</p></td></tr>
-<tr><td style="padding:28px 32px 24px;"><p style="margin:0 0 9px;font-size:14px;color:#62746a;">Selected for Aidan</p><h1 style="margin:0 0 12px;font-size:28px;line-height:35px;font-weight:700;color:#142d22;">{intro}</h1><p style="margin:0;font-size:15px;line-height:24px;color:#506359;">Remote or Texas roles, ranked for portfolio construction, investment research and an early-career start.</p>{('<p style="margin:12px 0 0;font-size:14px;line-height:22px;color:#506359;">'+escape(correction_note)+'</p>') if correction_note else ''}</td></tr>
-{''.join(sections)}
-<tr><td style="padding:22px 32px;background:#f7f9f7;border-top:1px solid #e1e7e3;border-radius:0 0 8px 8px;"><p style="margin:0 0 10px;font-size:13px;line-height:21px;"><a href="{SITE}browse.html" style="color:#24553b;text-decoration:underline;">Explore all roles</a> &nbsp;·&nbsp; <a href="{SITE}methods.html" style="color:#24553b;text-decoration:underline;">How matching works</a></p><p style="margin:0;font-size:11px;line-height:18px;color:#748078;">Sources checked {escape(source_time[:10])} UTC. Scores are ranking signals, not hiring probabilities. Review location, work authorization, degree and application requirements with the employer. Location filter: remote or Texas. Remote work restrictions still need employer confirmation. Previously emailed roles can appear while still open and are labeled.</p></td></tr>
-</table></td></tr></table></body></html>"""
-    text.append(
-        f"\nExplore all roles: {SITE}browse.html\nScores rank relevance; they are not hiring probabilities. Check location, work authorization, degree and full requirements. Location filter: remote or Texas. Remote work restrictions still need employer confirmation. Previously emailed roles can appear while still open and are labeled.\nSources checked {source_time[:10]} UTC."
+    links = [
+        ("View current matches", "browse.html?mode=matches"),
+        ("Your shortlist", "browse.html?mode=shortlist"),
+    ]
+    if context:
+        n = context["recent"]
+        if n:
+            links.append(
+                (
+                    f"{n} recent investment {'role' if n==1 else 'roles'} worldwide · early career or needs review",
+                    "browse.html?days=7",
+                )
+            )
+    links.extend(
+        [
+            ("Board coverage", "index.html#coverage"),
+            ("Scoring guide", "methods.html#scoring"),
+        ]
     )
+    disclaimer = f"Checked {source_time[:10]} at {source_time[11:16]} UTC. Scores rank relevance only. Confirm eligibility, location and requirements with the employer."
+    text.extend(["", *[f"{label}: {SITE}{path}" for label, path in links], disclaimer])
+    html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="fieldnote-job-count" content="{count}"><meta name="fieldnote-job-limit" content="{MAXIMUM_JOBS}">
+<title>{e(subject)}</title>
+<style>@media(max-width:520px){{.pad{{padding:21px 17px!important}}.outer{{padding:8px!important}}h1{{font-size:27px!important;line-height:32px!important}}}}</style></head>
+<body style="margin:0;background:#f4f5f0;color:#162e25;font-family:Arial,Helvetica,sans-serif;overflow-wrap:anywhere">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{e(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f5f0"><tr><td class="outer" align="center" style="padding:28px 12px">
+<table role="presentation" width="620" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:100%;max-width:620px;border:1px solid #dbe2dc;border-radius:14px;table-layout:fixed">
+<tr><td class="pad" bgcolor="#113f33" style="padding:24px 32px;border-radius:14px 14px 0 0;border-bottom:3px solid #dfb471;color:white">
+<p style="margin:0;font:bold 27px Georgia,serif">Fieldnote<span style="color:#f1ca81">.</span></p>
+<p style="margin:8px 0 0;font-size:13px;line-height:19px;color:#d6e7d9">Investment briefing &nbsp; / &nbsp; {date_label}</p></td></tr>
+<tr><td class="pad" style="padding:27px 32px">
+<p style="margin:0 0 10px;color:#146349;font-size:12px;font-weight:bold;letter-spacing:1px">EARLY CAREER &nbsp; / &nbsp; TEXAS OR REMOTE</p>
+<h1 style="margin:0 0 10px;font:normal 32px/38px Georgia,serif;color:#163e32">{intro}</h1>
+<p style="margin:0;font-size:15px;line-height:23px;color:#234239;font-weight:bold">{e(summary)}</p>
+{''.join('<p style="margin:9px 0 0;font-size:14px;line-height:21px;color:#53675e">'+e(note)+'</p>' for note in notes)}
+</td></tr>
+{''.join(sections)}
+<tr><td class="pad" bgcolor="#f5f8f4" style="padding:20px 32px;border-radius:0 0 14px 14px;border-top:1px solid #dce5df">
+{''.join(f'<a style="display:inline-block;margin:0 16px 10px 0;font-size:14px;line-height:21px;color:#12553f" href="{SITE}{e(path)}">{e(label)}</a>' for label,path in links)}
+<p style="margin:6px 0 0;font-size:12px;line-height:18px;color:#52675e">{e(disclaimer)}</p>
+</td></tr></table></td></tr></table></body></html>"""
     return subject, html, "\n".join(text)
 
 
@@ -452,7 +363,13 @@ def remote_update(now=None, sent_dates=()):
         )
     if status["run_time"][:10] in sent_dates:
         return None, "This UTC update day has already been emailed"
-    rows = list(csv.DictReader(io.StringIO(contents("data/history.csv"))))
+    history = contents("data/history.csv")
+    if (
+        status.get("history_sha256")
+        and hashlib.sha256(history.encode()).hexdigest() != status["history_sha256"]
+    ):
+        return None, "Snapshot files do not match"
+    rows = list(csv.DictReader(io.StringIO(history)))
     return {
         "status": status,
         "rows": rows,
@@ -549,7 +466,13 @@ def prepare(directory, recipient, update, *, edition="daily"):
             "reason": "No qualifying jobs are available for a correction",
             "day": day,
         }
-    subject, html, plain = email_content(jobs, day, status["run_time"], edition=edition)
+    subject, html, plain = email_content(
+        jobs,
+        day,
+        status["run_time"],
+        edition=edition,
+        context=report_context(update, state, jobs),
+    )
     digest_id = hashlib.sha256(
         (
             day + str(update["workflow_run_id"]) + recipient + subject + html + plain
@@ -581,6 +504,7 @@ def prepare(directory, recipient, update, *, edition="daily"):
         json.dumps(
             {
                 "version": VERSION,
+                "counted_subject": True,
                 "edition": edition,
                 "day": day,
                 "digest_id": digest_id,

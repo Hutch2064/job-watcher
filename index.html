@@ -6,109 +6,110 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#101c19" />
-    <meta name="description" content="An investment career job watcher" />
+    <meta name="theme-color" content="#104c3e" />
+    <meta
+      name="description"
+      content="A daily briefing on early-career investment research, portfolio strategy and analytics openings from employer job boards."
+    />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
-    <link rel="stylesheet" href="style.css?v=19" />
+    <link
+      rel="preload"
+      href="fonts/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css?v=20" />
     <title>Today | Fieldnote Jobs</title>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header>
-      <nav>
-        <a class="brand" href="index.html"
-          ><img src="icon.svg" alt="" width="30" height="30" /> Fieldnote
-          Jobs</a
-        ><a href="index.html" aria-current="page">Today</a
-        ><a href="browse.html">Browse</a><a href="market.html">Market</a>
-      </nav>
-    </header>
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a href="index.html" aria-current="page"
-        ><svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <path d="M3 11.5 12 4l9 7.5V21H3z" />
-          <path d="M9 21v-7h6v7" /></svg
-        ><span>Today</span></a
-      ><a href="browse.html"
-        ><svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m16.5 16.5 4 4" /></svg
-        ><span>Browse</span></a
-      ><a href="market.html"
-        ><svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg
-        ><span>Market</span></a
-      >
-    </nav>
+    <header></header>
+    <nav class="mobile-nav" aria-label="Mobile navigation"></nav>
     <main id="content">
       <p id="offline" class="offline" hidden></p>
-      <div class="page-head">
-        <h1>Your daily briefing.</h1>
-        <p id="updated" class="muted">Loading latest run…</p>
-      </div>
-      <div id="stats" class="stats">
-        <div class="stat skeleton"></div>
-        <div class="stat skeleton"></div>
-        <div class="stat skeleton"></div>
-        <div class="stat skeleton"></div>
-      </div>
-      <section>
-        <div class="section-head">
-          <h2>New for your search</h2>
-          <a href="browse.html?mode=role">Browse all roles</a>
+
+      <section class="overview panel">
+        <div class="scenery">
+          <div class="eyebrow" id="dateline">Investment watch</div>
+          <h1>Daily briefing<span>.</span></h1>
+          <div id="updated">Loading latest update…</div>
         </div>
-        <p id="brief" class="muted"></p>
-        <div id="new" class="job-list">
-          <div class="skeleton placeholder"></div>
-        </div>
+        <div id="stats" class="stats"><div class="skeleton"></div></div>
       </section>
-      <section>
-        <div class="section-head">
-          <h2>Source health</h2>
-          <span id="health-summary"></span>
+      <div class="layout">
+        <div class="stack">
+          <section>
+            <div class="heading">
+              <h2>Top matches</h2>
+              <a id="view-matches" href="browse.html?mode=matches">View all</a>
+            </div>
+            <p class="caption" id="brief">
+              Early-career investment roles in Texas or remote
+            </p>
+            <div id="matches" class="job-list">
+              <div class="skeleton"></div>
+            </div>
+          </section>
+          <section id="more-local" hidden>
+            <div class="heading">
+              <h2>Also in your area</h2>
+              <a href="browse.html?area=local">Browse all</a>
+            </div>
+            <p class="caption">
+              More Texas or remote roles outside the digest criteria.
+            </p>
+            <div id="local" class="job-list"></div>
+          </section>
+          <section>
+            <div class="heading">
+              <h2>Recently added</h2>
+              <a href="browse.html?days=7">Browse all</a>
+            </div>
+            <p class="caption" id="recent-caption">
+              Investment roles worldwide · Last 7 days
+            </p>
+            <div id="new" class="job-list"></div>
+          </section>
         </div>
-        <p class="muted">Squares show recent saved snapshots; gray means no snapshot on record.</p>
-        <div id="sources" class="source-list"></div>
-      </section>
-      <details class="more-section">
-        <summary>All new and removed postings</summary>
-        <div class="grid">
-          <div>
-            <h2>New postings</h2>
-            <div id="all-new"></div>
-          </div>
-          <div>
-            <h2>Removed postings</h2>
-            <div id="removed"></div>
-          </div>
+        <aside class="stack">
+          <section class="panel box" id="pulse"></section>
+          <section class="panel box" id="saved"></section>
+          <section class="panel box" id="coverage">
+            <div class="heading"><h2>Source health</h2></div>
+            <p id="health-summary"></p>
+            <details id="boards">
+              <summary>View boards</summary>
+              <label
+                >Find a board<input
+                  type="search"
+                  id="find-source"
+                  placeholder="Employer name"
+              /></label>
+              <div id="sources"></div>
+            </details>
+          </section>
+        </aside>
+      </div>
+      <details class="panel box" id="changes">
+        <summary id="change-title">All new and removed postings</summary>
+        <div class="toggles">
+          <button id="added" aria-pressed="true">New</button
+          ><button id="removed" aria-pressed="false">Removed</button>
         </div>
+        <div class="job-list" id="change-list"></div>
+        <button id="change-more" hidden>Show more</button>
       </details>
-      <footer class="footer">
-        Fieldnote Jobs · Openings and title matches should be verified with the
-        employer. <a href="methods.html">Methods</a> ·
-        <a href="data/feed.xml">RSS</a>
-      </footer>
+
+      <footer class="footer"></footer>
     </main>
-    <script type="module" src="today.js?v=19"></script>
+    <div id="toast" role="status" hidden></div>
+    <noscript
+      >Turn on JavaScript to load the job data, or
+      <a href="data/feed.xml">open the RSS feed</a>.</noscript
+    >
+    <script type="module" src="today.js?v=20"></script>
   </body>
 </html>
