@@ -29,12 +29,23 @@ jobs:
           git pull --rebase origin main
           git push
       # Commits made with GITHUB_TOKEN do not trigger push workflows.
-      - run: gh workflow run test.yml --ref main
+      - name: Publish the snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: python issues.py
+        run: |
+          for delay in 0 10 30; do
+            sleep "$delay"
+            if gh workflow run pages.yml --ref main; then exit 0; fi
+          done
+          exit 1
+      - name: Trigger browser checks
+        continue-on-error: true
+        run: gh workflow run test.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: gh workflow run pages.yml --ref main
+      - name: Update the separate issue report
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python issues.py
         env:
           GH_TOKEN: ${{ github.token }}
