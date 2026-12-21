@@ -38,15 +38,15 @@ feature feedback, plus the personal email digest added afterward.
 | Removed saved jobs disappeared | Saved removed postings remain in the shortlist and are marked removed. |
 | No reset or active-filter summary | Clear all and individually removable filter chips. |
 | Search depended on word order | Each search word is matched independently. |
-| Cover-letter clutter | Required/optional badges appear only when there is evidence; no Unknown badge on every card. Three filter choices replace the overlapping set. |
+| Cover-letter clutter | Required/optional badges appear only when there is evidence; no Unknown badge on every card. The filter includes review and unknown statuses. |
 | Repeated history downloads | Status is checked first; history is reused when run_time has not changed. The every-minute full-download loop was removed. |
-| Market time charts | New and removed observations run left to right as columns. Role counts have their own labeled scale. |
-| Employer chart too long | Top 15 plus All others. |
+| Market time charts | New and removed observations share one scale and run left to right by date. |
+| Employer chart too long | Top ten employers link to matching openings. |
 | Empty seven-day bars and duration language | Seven-day bars are omitted until eligible history exists. Singular/plural handling and the short-history caveat are included. |
-| Market scope and accessibility | All postings / Your role scope switch; table views for the daily additions, removals, employer and location charts. Not every chart has a table yet. |
-| Keyboard/screen-reader feedback | Star focus is retained on toggle, mode buttons expose aria-pressed, labels update, result counts have a live region, a skip link is present and decorative external arrows are hidden. |
+| Market scope and accessibility | Switch between early career plus review, investment titles and all postings. Each market chart has a table view. |
+| Keyboard/screen-reader feedback | Bookmark focus is retained on toggle, mode buttons expose aria-pressed, labels update, result counts have a live region, a skip link is present and decorative external arrows are hidden. |
 | Control readability and touch use | Larger form fields, clearer control borders/focus states, inherited button fonts and responsive layouts. This is not a formal accessibility certification. |
-| Card density and saving feedback | Compact badges, expandable duties, star beside title, saved-card treatment, shortlist count and remove-with-Undo feedback. |
+| Card density and saving feedback | Compact badges, expandable duties, bookmark beside title, saved-card treatment, shortlist count and remove-with-Undo feedback. |
 | Motion and visual hierarchy | Hover/pressed/selected states, short transitions, reduced-motion support, distinct new/removed/warning/error/shortlist color roles and clearer surfaces/type. |
 | Header and phone navigation | Sticky header with active-page indicator; bottom navigation on phones with safe-area spacing. |
 | Loading/error/empty states | Fixed-size loading placeholders, common retry block, explanatory empty search/shortlist states. The placeholders are static rather than animated shimmer. |
@@ -94,7 +94,7 @@ feature feedback, plus the personal email digest added afterward.
   preventing a blind duplicate after the provider's 24-hour protection expires.
 - The ATS-specific Python module split remains unfinished.
 - Employer sparklines, historical source-failure markers on charts, slimmer
-  page-specific datasets, a light theme, animated number changes and manifest
+  page-specific datasets, animated number changes and manifest
   screenshots are not implemented.
 - Source-history squares represent saved observations, not a complete historical
   log of every failed attempt. The current error and repeated-failure count are available.

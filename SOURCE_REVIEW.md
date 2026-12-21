@@ -8,6 +8,10 @@ BlackRock covers iShares; Dimensional covers DFA; American Century and its Avant
 
 Global X's public Ashby endpoint responded during this review after a prior 403. The direct UKG JSON listing APIs for VanEck and Calamos responded; they provide brief descriptions but not full job descriptions in the JSON listing. Full job pages are linked for review and are not scraped. Some boards may occasionally reject requests or provide incomplete pages; source status and raw snapshots show whether the latest check succeeded.
 
+## Additional verified employer feeds
+
+The public Greenhouse feeds for Vestwell, Optiver, DRW, WorldQuant, Schonfeld, Squarepoint Capital, PDT Partners, General Atlantic and Capstone Investment Advisors were checked for employer identity and validated against full listing data. They cover retirement investments, portfolio operations, public and private markets and quantitative research. The existing title, early-career and geographic screens still apply. Each board starts with a baseline snapshot.
+
 ## Not yet included
 
 PNC's Workday endpoint reported an apparent 2,000-result cap, with a job-family facet exceeding that number. It is omitted until a complete, stable partition can be verified; a search-only subset is not represented as the complete board. A Sun Life board returned incomplete Workday postings during full-board validation and is not included. Franklin Templeton's public Workday endpoint returned an empty list despite advertised postings, so its completeness remains unverified. Eventide lists positions on its site, but an anonymous, complete ATS JSON board has not been established. Allspring has a careers page whose JSON feed has not been validated.

@@ -10,6 +10,14 @@ Delivery runs in GitHub's cloud while the computer and desktop app are closed.
 The former Codex/Gmail automation has been removed. Python performs selection,
 formatting, sending and receipt handling without an AI runtime.
 
+## Reading a report
+
+The subject distinguishes new matches, previously emailed roles still open, and an update with no confirmed matches. Mixed reports link to the new jobs first and keep the detailed cards in score order. Each role has an employer link and a Fieldnote link to review and bookmark the posting. Opening either link leaves the application stage unchanged.
+
+The report compares posting IDs against the previous private receipt, including any correction. It distinguishes removal on a successful snapshot from an unconfirmed board or a job that still exists outside the selected ten. It reports the number of successfully checked active boards. Optional detail gaps do not count as removals.
+
+The employer date can differ from the first observation or first email date. Education, skills, work schedule, work authorization, pay and deadlines appear only when a corresponding excerpt or structured field is available. These are selected employer statements and can be incomplete. Confirm details directly before applying.
+
 ## Ranking and location
 
 | Component | Maximum | Evidence |
@@ -20,7 +28,7 @@ formatting, sending and receipt handling without an AI runtime.
 | Recency | 5 | When the tracker first observed the opening. |
 
 Only open roles with an early-career signal qualify. The threshold is 65/100.
-Senior roles, MBA/PhD-specific title tracks, stale observations, inactive
+Senior roles, MBA/PhD-specific title tracks, recognized mandatory MBA/PhD qualifications, stale observations, inactive
 sources and invalid application links are excluded. Closely duplicated titles
 and application URLs appear once. Title punctuation and word order are normalized
 so roles such as Research (Fixed Income), Investment/Strategy Research and
@@ -122,7 +130,7 @@ gh workflow run digest.yml -f correct_empty_digest=true
 python3 -m pytest -q
 ```
 
-`digest.py` remains the deterministic ranking/template library and provides
+`matching.py` supplies the ranking and eligibility rules shared by Pages and email. `digest.py` renders the report and provides
 local preparation and receipt commands for maintenance. `cloud_digest.py`
 handles direct provider delivery and the private outbox. No model or connected
 Gmail tool participates in scheduled delivery.

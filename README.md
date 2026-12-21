@@ -14,6 +14,14 @@ Public ATS JSON → daily raw snapshots → deterministic history and status
 
 See the [Methods page](https://hutch2064.github.io/job-watcher/methods.html) for a plain-language explanation and subscribe to the [new-role RSS feed](https://hutch2064.github.io/job-watcher/data/feed.xml).
 
+## Using the briefing
+
+- [Today](https://hutch2064.github.io/job-watcher/) leads with the highest-scoring current matches. The broader local and worldwide sections are separate. Click a metric to open the corresponding search or board list.
+- [Digest matches](https://hutch2064.github.io/job-watcher/browse.html?mode=matches) uses the same selection rules as email. The public view includes all qualifying results. Delivery history can break ties in the private email.
+- [Browse](https://hutch2064.github.io/job-watcher/browse.html) defaults to verified investment titles with early-career or unclear experience. Filter by location, recent discoveries, employer, application requirements or board status. Filters are reflected in the URL.
+- [Shortlist](https://hutch2064.github.io/job-watcher/browse.html?mode=shortlist) stores bookmarks, application stages, notes and follow-up dates in this browser. CSV export includes all saved entries. A saved posting remains visible if a check fails or it leaves the board.
+- [Market](https://hutch2064.github.io/job-watcher/market.html) compares new and removed listings on one scale. Change the observation window or scope, inspect the tables and open a search for a particular location or firm.
+
 ## Sources
 
 `sources.json` is the authoritative configuration. The watchlist has the following public JSON boards; the status on Today shows the result of the latest check. BlackRock includes iShares; Dimensional includes DFA. WisdomTree UK is its UK Lever board, not a claim to cover every WisdomTree location. State Street's board includes the wider company alongside its investment business. The same applies to other diversified firms. An employer can legitimately have zero openings. No configured board is filtered by a search term. A board exceeding 5,000 postings fails validation rather than being truncated. Workday responses reporting exactly 2,000 are also rejected because that can be a capped result.
@@ -83,12 +91,25 @@ See the [Methods page](https://hutch2064.github.io/job-watcher/methods.html) for
 | Calamos Investments | UKG Pro Recruiting |
 | VanEck | UKG Pro Recruiting |
 | American Century Investments | Workday |
+| Vestwell | Greenhouse |
+| Optiver | Greenhouse |
+| DRW | Greenhouse |
+| WorldQuant | Greenhouse |
+| Schonfeld | Greenhouse |
+| Squarepoint Capital | Greenhouse |
+| PDT Partners | Greenhouse |
+| General Atlantic | Greenhouse |
+| Capstone Investment Advisors | Greenhouse |
 
 See [SOURCE_REVIEW.md](SOURCE_REVIEW.md) for requested brands mapped to the watchlist, investigated sources, and names still requiring individual verification. Those without an accessible, verified JSON board are not represented as watched. This is a practical coverage limit, not a conclusion that they have no openings; employer recruiting sites and access policies change. Some brands share a parent employer's board and cannot be isolated reliably from its other postings. No HTML scraping is used.
 
 ## How the pipeline works
 
-At 12:23 and 20:23 UTC daily, GitHub Actions requests every board independently, paginating Workday and UKG, validates completeness and unique IDs, retries failed or changing boards up to three times, writes each successful full JSON response to `data/raw/YYYY-MM-DD/<source>.json.gz`, and records each result. An incomplete, blocked or failed attempt writes no new raw file. On a same-day rerun, a successful raw file is replaced, while a failed retry preserves the earlier successful snapshot and reports the latest error. The program rebuilds `data/history.csv` entirely from raw files, in date order, then creates `data/status.json`. It commits the data and opens or updates the dated issue and closes older dated Job Watcher issues. The daily workflow explicitly dispatches the test workflow after its bot commit, because GitHub does not trigger push workflows for that commit. Initial observations per source are not counted as new. On successful later snapshots missing postings are marked removed; reappearing postings retain first seen and reopen. Each source's raw data is kept in the repository. Scheduled runs can be delayed by GitHub.
+At 12:23 and 20:23 UTC daily, GitHub Actions requests every board independently, paginating Workday and UKG, validates completeness and unique IDs, makes up to three attempts on changing boards, writes each successful full JSON response to `data/raw/YYYY-MM-DD/<source>.json.gz`, and records each result. An incomplete, blocked or failed attempt writes no new raw file. On a same-day rerun, a successful raw file is replaced, while a failed retry preserves the earlier successful snapshot and reports the latest error. The program rebuilds `data/history.csv` entirely from raw files, in date order, then creates `data/status.json`. It commits the data and opens or updates the dated issue and closes older dated Job Watcher issues. The daily workflow explicitly dispatches the test workflow after its bot commit, because GitHub does not trigger push workflows for that commit. Initial observations per source are not counted as new. On successful later snapshots missing postings are marked removed; reappearing postings retain first seen and reopen. Each source's raw data is kept in the repository. Scheduled runs can be delayed by GitHub.
+
+Workday requests are spaced at least a second apart across the watchlist. Throttled listing requests pause according to the provider cooldown and retry the interrupted page once. A second refusal defers that board. The collector validates listing counts and unique IDs before optional enrichment, prioritizes Texas, remote and multi-location investment titles for details and stops optional lookups on a refusal. It retains the complete listing even when details are missing. No successful board checks means no new public snapshot.
+
+Public status includes the history checksum and a briefing index keyed by employer posting IDs. The site checks the snapshot before replacing its offline copy. The default search, RSS feed and email exclude unverified sources. Historical rows remain available for review. Recovery can create a jump in first observations after a gap. A newly tracked board contributes no baseline listings to the new count.
 
 Run from the repository directory:
 
@@ -99,13 +120,13 @@ python watcher.py build   # reproduce history solely from committed raw files
 python watcher.py collect # fetch a new UTC-day snapshot and rebuild status/history
 ```
 
-The pipeline uses Python's standard library; pytest is the only test dependency. The Workday listing API reports relative posting ages rather than reliable absolute posted dates, so those dates remain blank. Days observed are measured from first sighting, not the employer's original posting date. The Market duration and seven-day share exclude initial-source snapshots; a first observation can still be later than the actual posting date. The removal chart reflects each currently removed posting's latest removal, as the specified one-row history does not retain earlier removal events after reopening. Browse refreshes its data when the page regains focus and every minute while visible, preserving the current filters. Data requests bypass the browser HTTP cache when online; offline access uses the last cached snapshot. The shortlist is local to the browser and device. The service worker caches the site and last loaded data, using the network first while online; visit the pages online before going offline.
+The pipeline uses Python's standard library; pytest is the only test dependency. Employer dates come from public feed fields such as the Workday detail start date when available. Reposts can change this date. Days observed are measured from first sighting, not the employer's original posting date. The Market duration and seven-day share exclude initial-source snapshots; a first observation can still be later than the actual posting date. The removal chart reflects each currently removed posting's latest removal, as the specified one-row history does not retain earlier removal events after reopening. The site checks for a newer snapshot on return, reconnection and every five minutes while visible. It offers a refresh without interrupting a note edit. Data requests bypass the browser HTTP cache when online; offline access uses the last cached snapshot. The shortlist is local to the browser and device. The service worker caches the site and last loaded data, using the network first while online; visit the pages online before going offline.
 
 ### Experience filter
 
 Browse defaults to early-career signals plus postings that need review. Titles containing intern or internship are early-career signals, including joined forms such as SummerIntern; internal and international are not treated as internships. Summer and program titles are also early-career signals unless the title is senior or the description mentions a minimum of three or more years. Other explicit senior titles and postings that mention a minimum of three or more years are set aside. Ranges starting below three years remain in the early-career group. Clearly preferred experience is not treated as a minimum. The rule is a heuristic: it can miss or misread requirements, alternate qualifications and seniority; open the original job description before making a decision. A title alone does not prove an analyst or associate position is entry level, so postings without a recognizable requirement are labeled “Needs review.” You can select a category or show every level.
 
-Greenhouse, Lever and Ashby descriptions come from their board JSON. UKG supplies only a brief description in its JSON listing; no HTML job descriptions are scraped. Browse displays a short source-derived duty excerpt when one is available, not an automated judgment that the job fits. If a Workday listing lacks a title, the collector recovers it from the public job-detail JSON; the unmodified listing and recovered title are both stored in the raw snapshot, and unrecoverable listings fail validation. For relevant Workday titles, the collector also requests the public job-detail JSON and stores the description alongside its board snapshot. A detail request that fails leaves the posting's experience unknown, without making the source fail or marking jobs removed. Historical raw snapshots created before this enrichment do not contain Workday details and remain reproducible. The latest available snapshot determines the assessment in the history; the raw data remains the source of truth.
+Greenhouse, Lever and Ashby descriptions come from their board JSON. UKG supplies only a brief description in its JSON listing; no HTML job descriptions are scraped. Browse displays a short source-derived duty excerpt when one is available, not an automated judgment that the job fits. If a Workday listing lacks a title, the collector recovers it from the public job-detail JSON; the unmodified listing and recovered title are both stored in the raw snapshot, and unrecoverable listings fail validation. For non-senior investment-related Workday titles, the collector also requests the public job-detail JSON and stores the description alongside its board snapshot. A detail request that fails leaves the posting's experience unknown, without making the source fail or marking jobs removed. Historical raw snapshots created before this enrichment do not contain Workday details and remain reproducible. The latest available snapshot determines the assessment in the history; the raw data remains the source of truth.
 
 ### Title rule
 
@@ -121,6 +142,7 @@ Lever's public postings API does not expose custom application questions; the pu
 
 | Path | Purpose |
 |---|---|
+| `matching.py` | Shared coverage, geography, ranking and public match evidence. |
 | `watcher.py` | Fetch, validate, normalize, rebuild history, write status. |
 | `sources.json` | Employer board configuration. |
 | `issues.py` | Create or update the daily change issue and close yesterday's issue. |
