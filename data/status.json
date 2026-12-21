@@ -1,7 +1,7 @@
 {
-  "run_time": "2026-12-20T23:42:19.822912Z",
+  "run_time": "2026-12-21T04:53:37.970511Z",
   "first_run_date": "2026-11-02",
-  "days_with_success": 49,
+  "days_with_success": 50,
   "successful_dates": [
     "2026-11-02",
     "2026-11-03",
@@ -51,23 +51,22 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-21"
   ],
-  "open": 7862,
-  "new_today": 0,
-  "removed_today": 0,
+  "open": 8597,
+  "new_today": 1945,
+  "removed_today": 2156,
   "sources": [
     {
       "id": "blackrock",
       "name": "BlackRock",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 250,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -80,20 +79,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "invesco",
       "name": "Invesco",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 210,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -106,20 +104,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "fidelity",
       "name": "Fidelity",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 868,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -132,20 +129,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "dimensional",
       "name": "Dimensional",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-15",
-      "consecutive_failures": 12,
+      "ok": true,
+      "count": 63,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-21",
         "2026-11-22",
         "2026-11-23",
         "2026-11-24",
@@ -158,97 +154,20 @@
         "2026-12-01",
         "2026-12-09",
         "2026-12-14",
-        "2026-12-15"
+        "2026-12-15",
+        "2026-12-21"
       ]
     },
     {
       "id": "troweprice",
       "name": "T. Rowe Price",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 134,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01"
-      ]
-    },
-    {
-      "id": "statestreet",
-      "name": "State Street",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
-      "observed_dates": [
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01"
-      ]
-    },
-    {
-      "id": "vanguard",
-      "name": "Vanguard",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
-      "observed_dates": [
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01"
-      ]
-    },
-    {
-      "id": "apollo",
-      "name": "Apollo",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-12",
-      "consecutive_failures": 18,
-      "observed_dates": [
         "2026-11-20",
         "2026-11-21",
         "2026-11-22",
@@ -261,8 +180,82 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "statestreet",
+      "name": "State Street",
+      "ok": true,
+      "count": 899,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "ok": true,
+      "count": 326,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "ok": true,
+      "count": 48,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
         "2026-12-08",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-21"
       ]
     },
     {
@@ -270,11 +263,10 @@
       "name": "Point72",
       "ok": true,
       "count": 200,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -287,7 +279,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -295,11 +288,10 @@
       "name": "Bridgewater Associates",
       "ok": true,
       "count": 14,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -312,7 +304,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -320,11 +313,10 @@
       "name": "Connor, Clark & Lunn",
       "ok": true,
       "count": 5,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -337,7 +329,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -345,11 +338,10 @@
       "name": "TPG",
       "ok": true,
       "count": 10,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -362,7 +354,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -370,11 +363,10 @@
       "name": "Jane Street",
       "ok": true,
       "count": 214,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -387,7 +379,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -395,11 +388,10 @@
       "name": "Betterment",
       "ok": true,
       "count": 17,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -412,7 +404,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -420,11 +413,10 @@
       "name": "Man Group",
       "ok": true,
       "count": 53,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -437,7 +429,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -445,11 +438,10 @@
       "name": "AQR",
       "ok": true,
       "count": 48,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -462,7 +454,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -470,11 +463,10 @@
       "name": "WisdomTree UK",
       "ok": true,
       "count": 4,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -487,20 +479,19 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "thrivent",
       "name": "Thrivent",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 308,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -513,20 +504,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "neuberger",
       "name": "Neuberger Berman",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 81,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -539,20 +529,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "alliancebernstein",
       "name": "AllianceBernstein",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 95,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -565,20 +554,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "hartford",
       "name": "Hartford",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 176,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -591,20 +579,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "tiaa",
       "name": "TIAA / Nuveen",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 161,
+      "last_success": "2026-12-21",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -617,7 +604,8 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
@@ -625,11 +613,10 @@
       "name": "GMO",
       "ok": true,
       "count": 5,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -642,7 +629,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -650,11 +638,10 @@
       "name": "Harris | Oakmark",
       "ok": true,
       "count": 6,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -667,20 +654,19 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "avantis",
       "name": "Avantis Investors",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-19",
-      "consecutive_failures": 3,
+      "ok": true,
+      "count": 3,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-05",
         "2026-12-06",
@@ -693,71 +679,20 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-21"
       ]
     },
     {
       "id": "capitalgroup",
       "name": "Capital Group",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 162,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01"
-      ]
-    },
-    {
-      "id": "pimco",
-      "name": "PIMCO",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
-      "observed_dates": [
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01"
-      ]
-    },
-    {
-      "id": "wellington",
-      "name": "Wellington Management",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-12",
-      "consecutive_failures": 18,
-      "observed_dates": [
         "2026-11-20",
         "2026-11-21",
         "2026-11-22",
@@ -770,21 +705,68 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "pimco",
+      "name": "PIMCO",
+      "ok": true,
+      "count": 134,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "wellington",
+      "name": "Wellington Management",
+      "ok": true,
+      "count": 119,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
         "2026-12-08",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-21"
       ]
     },
     {
       "id": "russell",
       "name": "Russell Investments",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-20",
-      "consecutive_failures": 1,
+      "ok": true,
+      "count": 33,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-23",
         "2026-11-24",
         "2026-11-25",
         "2026-11-26",
@@ -797,20 +779,19 @@
         "2026-12-12",
         "2026-12-15",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "fiera",
       "name": "Fiera Capital",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-19",
-      "consecutive_failures": 2,
+      "ok": true,
+      "count": 10,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-29",
         "2026-11-30",
         "2026-12-01",
         "2026-12-02",
@@ -823,20 +804,19 @@
         "2026-12-14",
         "2026-12-16",
         "2026-12-17",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-21"
       ]
     },
     {
       "id": "pgim",
       "name": "PGIM / Prudential",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 163,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -849,7 +829,8 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
@@ -857,11 +838,10 @@
       "name": "Texas Permanent School Fund",
       "ok": true,
       "count": 4,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -874,20 +854,19 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "ontarioteachers",
       "name": "Ontario Teachers Pension Plan",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-14",
-      "consecutive_failures": 14,
+      "ok": true,
+      "count": 26,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-20",
         "2026-11-21",
         "2026-11-22",
         "2026-11-23",
@@ -900,18 +879,43 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-12",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-21"
       ]
     },
     {
       "id": "ares",
       "name": "Ares Management",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-17",
-      "consecutive_failures": 8,
+      "ok": true,
+      "count": 230,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-17",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "manulife",
+      "name": "Manulife",
+      "ok": true,
+      "count": 571,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -926,33 +930,7 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-17"
-      ]
-    },
-    {
-      "id": "manulife",
-      "name": "Manulife",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
-      "observed_dates": [
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
-        "2026-11-24",
-        "2026-11-25",
-        "2026-11-26",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-11-29",
-        "2026-11-30",
-        "2026-12-01"
+        "2026-12-21"
       ]
     },
     {
@@ -960,11 +938,10 @@
       "name": "Cambridge Associates",
       "ok": true,
       "count": 40,
-      "last_success": "2026-12-20",
-      "warning": "Some location and description details were rate-limited",
+      "last_success": "2026-12-21",
+      "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-24",
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
@@ -977,20 +954,19 @@
         "2026-12-15",
         "2026-12-17",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "bmo",
       "name": "BMO",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 974,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -1003,20 +979,19 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
       "id": "athora",
       "name": "Athora",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-19",
-      "consecutive_failures": 2,
+      "ok": true,
+      "count": 8,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-26",
         "2026-11-27",
         "2026-11-28",
         "2026-11-29",
@@ -1029,7 +1004,8 @@
         "2026-12-15",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-21"
       ]
     },
     {
@@ -1037,11 +1013,10 @@
       "name": "Jupiter Asset Management",
       "ok": true,
       "count": 11,
-      "last_success": "2026-12-20",
-      "warning": "Some location and description details were rate-limited",
+      "last_success": "2026-12-21",
+      "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -1054,17 +1029,19 @@
         "2026-12-14",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "nystrs",
       "name": "New York State Teachers Retirement System",
-      "ok": true,
-      "count": 1,
+      "ok": false,
+      "count": 0,
+      "error": "Suspect count: 0 versus 1 on 2026-12-20",
+      "suspect": true,
       "last_success": "2026-12-20",
-      "warning": "",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1087,11 +1064,10 @@
       "name": "CAAT Pension Plan",
       "ok": true,
       "count": 12,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1104,20 +1080,19 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
       "id": "brookfield",
       "name": "Brookfield",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-12",
-      "consecutive_failures": 18,
+      "ok": true,
+      "count": 159,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-20",
         "2026-11-21",
         "2026-11-22",
         "2026-11-23",
@@ -1130,7 +1105,8 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-21"
       ]
     },
     {
@@ -1138,11 +1114,10 @@
       "name": "ICONIQ",
       "ok": true,
       "count": 14,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1155,7 +1130,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1163,11 +1139,10 @@
       "name": "Forteus / Numeus",
       "ok": true,
       "count": 1,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1180,7 +1155,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1188,11 +1164,10 @@
       "name": "Choreo",
       "ok": true,
       "count": 4,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1205,7 +1180,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1213,11 +1189,10 @@
       "name": "Star Mountain Capital",
       "ok": true,
       "count": 9,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1230,7 +1205,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1238,11 +1214,10 @@
       "name": "CAIS",
       "ok": true,
       "count": 18,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1255,7 +1230,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1263,11 +1239,10 @@
       "name": "CC&L Quantitative",
       "ok": true,
       "count": 8,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1280,7 +1255,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1288,11 +1264,10 @@
       "name": "Galvanize",
       "ok": true,
       "count": 4,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1305,7 +1280,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1313,11 +1289,10 @@
       "name": "Mercer Advisors",
       "ok": true,
       "count": 104,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1330,7 +1305,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1338,11 +1314,10 @@
       "name": "iCapital",
       "ok": true,
       "count": 219,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1355,7 +1330,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1363,11 +1339,10 @@
       "name": "WisdomTree US",
       "ok": true,
       "count": 5,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1380,7 +1355,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1388,11 +1364,10 @@
       "name": "EP Wealth Advisors",
       "ok": true,
       "count": 48,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1405,7 +1380,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1413,11 +1389,10 @@
       "name": "Wealthfront",
       "ok": true,
       "count": 12,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1430,7 +1405,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1438,11 +1414,10 @@
       "name": "Global X ETFs",
       "ok": true,
       "count": 2,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1455,7 +1430,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1463,11 +1439,10 @@
       "name": "Range",
       "ok": true,
       "count": 52,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1480,7 +1455,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1488,11 +1464,10 @@
       "name": "Compound Planning",
       "ok": true,
       "count": 4,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1505,7 +1480,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1513,11 +1489,10 @@
       "name": "Calamos Investments",
       "ok": true,
       "count": 38,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1530,7 +1505,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1538,11 +1514,10 @@
       "name": "VanEck",
       "ok": true,
       "count": 31,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1555,7 +1530,8 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1563,11 +1539,10 @@
       "name": "American Century Investments",
       "ok": true,
       "count": 16,
-      "last_success": "2026-12-20",
-      "warning": "Some location and description details were rate-limited",
+      "last_success": "2026-12-21",
+      "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-29",
         "2026-11-30",
         "2026-12-01",
         "2026-12-05",
@@ -1580,7 +1555,8 @@
         "2026-12-15",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ]
     },
     {
@@ -1588,11 +1564,10 @@
       "name": "Vise",
       "ok": true,
       "count": 14,
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-07",
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
@@ -1605,20 +1580,127 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "vestwell",
+      "name": "Vestwell",
+      "ok": true,
+      "count": 34,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "optiverus",
+      "name": "Optiver",
+      "ok": true,
+      "count": 131,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "drweng",
+      "name": "DRW",
+      "ok": true,
+      "count": 144,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "worldquant",
+      "name": "WorldQuant",
+      "ok": true,
+      "count": 79,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "schonfeld",
+      "name": "Schonfeld",
+      "ok": true,
+      "count": 63,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "squarepointcapital",
+      "name": "Squarepoint Capital",
+      "ok": true,
+      "count": 84,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "pdtpartners",
+      "name": "PDT Partners",
+      "ok": true,
+      "count": 16,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "generalatlantic",
+      "name": "General Atlantic",
+      "ok": true,
+      "count": 12,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
+      ]
+    },
+    {
+      "id": "capstoneinvestmentadvisors",
+      "name": "Capstone Investment Advisors",
+      "ok": true,
+      "count": 6,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
+      "observed_dates": [
+        "2026-12-21"
       ]
     },
     {
       "id": "northerntrust",
       "name": "Northern Trust",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP Error 429: Too Many Requests",
-      "suspect": false,
-      "last_success": "2026-12-01",
-      "consecutive_failures": 37,
+      "ok": true,
+      "count": 558,
+      "last_success": "2026-12-21",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-18",
         "2026-11-19",
         "2026-11-20",
         "2026-11-21",
@@ -1631,7 +1713,8 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-21"
       ]
     },
     {
@@ -1667,5 +1750,1919 @@
         "2026-11-06"
       ]
     }
-  ]
+  ],
+  "history_sha256": "cc2d504fcbb7b8bcb63e3eb0de20cc475b10dc09efc62004d881f580976efbab",
+  "briefing": {
+    "matches": [
+      {
+        "posting_id": "dimensional:2026-8760",
+        "score": 91,
+        "route": "Investment research and selection",
+        "breakdown": {
+          "role": 45,
+          "experience": 35,
+          "duties": 10,
+          "recency": 1
+        }
+      },
+      {
+        "posting_id": "texaspsf:JR100116",
+        "score": 86,
+        "route": "Investment decision support",
+        "breakdown": {
+          "role": 40,
+          "experience": 35,
+          "duties": 10,
+          "recency": 1
+        }
+      },
+      {
+        "posting_id": "squarepointcapital:8209423",
+        "score": 85,
+        "route": "Investment research and selection",
+        "breakdown": {
+          "role": 45,
+          "experience": 35,
+          "duties": 0,
+          "recency": 5
+        }
+      },
+      {
+        "posting_id": "northerntrust:R159227",
+        "score": 80,
+        "route": "Portfolio research and analytics",
+        "breakdown": {
+          "role": 47,
+          "experience": 29,
+          "duties": 3,
+          "recency": 1
+        }
+      },
+      {
+        "posting_id": "vestwell:8211079003",
+        "score": 75,
+        "route": "Analytical investment operations",
+        "breakdown": {
+          "role": 25,
+          "experience": 35,
+          "duties": 10,
+          "recency": 5
+        }
+      }
+    ],
+    "evidence": {
+      "alliancebernstein:R0020043-1": {
+        "skills": "Conversant in Python and SQL",
+        "education": "Bachelor\u2019s degree in STEM field from a top program"
+      },
+      "alliancebernstein:R0020031-1": {
+        "skills": "Proficient in Excel",
+        "education": "At least 2:1 undergraduate degree in a quantitative discipline (e.g."
+      },
+      "alliancebernstein:R0020008-2": {
+        "education": "A bachelor\u2019s degree with two to five years of industry-related experience.",
+        "skills": "Proficiency in Microsoft Excel."
+      },
+      "blackrock:R267005": {
+        "education": "Bachelor\u2019s degree or equivalent professional experience.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "blackrock:R266721": {
+        "skills": "Strong Microsoft Excel skills; familiarity with Workday is advantageous.",
+        "education": "Financial services experience, a bachelor\u2019s degree, and a recognized payroll qualification are preferred.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "blackrock:R266641-1": {
+        "skills": "Strong analytical, quantitative, and problem-solving skills with proficiency in Microsoft Excel and the ability to interpret data to support informed decision-making.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "blackrock:R266615": {
+        "education": "Bachelor\u2019s degree in finance, economics, or equivalent combination of education with 2-4 years of work experience, preferably in a multinational environment.",
+        "skills": "Proficient with Excel and other MS Office application, and ability to quickly learn proprietary systems.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "blackrock:R266471": {
+        "education": "Quantitative Master\u2019s Internship Program",
+        "skills": "Coding & programming skills (Python or similar)",
+        "compensation": "Investments:$6,500 \u2013 $8,500",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "bridgewater:8294673002": {
+        "education": "Bachelor\u2019s or Master\u2019s degree with a strong academic and extracurricular track record",
+        "authorization": "Please note that we do provide immigration sponsorship for this position.",
+        "compensation": "The wage range for this role is $130,000 \u2013 $260,000 inclusive of base salary and discretionary target bonus."
+      },
+      "bridgewater:8811654002": {
+        "education": "4-year degree from an accredited undergraduate institution with an anticipated graduation date in Spring/Summer 2027",
+        "authorization": "Please note that we do not provide immigration sponsorship for this position.",
+        "compensation": "The wage range for this role is $150,000 - $200,000inclusive of base salary and discretionary target bonus."
+      },
+      "dimensional:2026-8986-1": {
+        "education": "Bachelor\u2019s degree.",
+        "authorization": "This role is not eligible for immigration sponsorship."
+      },
+      "dimensional:2026-9077": {
+        "compensation": "$57,000 - $73,000",
+        "education": "Bachelor\u2019s degree, or equivalent, in a relevant discipline is preferred.",
+        "skills": "Strong computer skills (Excel and Access) with the ability to learn additional technical applications as needed"
+      },
+      "dimensional:2026-9078": {
+        "compensation": "$57,000 - $73,000",
+        "education": "Bachelor\u2019s degree, or equivalent, in a relevant discipline is preferred.",
+        "skills": "Strong computer skills (Excel and Access) with the ability to learn additional technical applications as needed"
+      },
+      "dimensional:2026-8760": {
+        "education": "Bachelor\u2019s degree in Finance/Economics, Mathematics, Statistics, Computer Science, Engineering, or a related field.",
+        "skills": "Proficiency in Python programming is required."
+      },
+      "dimensional:2026-9044": {
+        "education": "Our team is seeking an PhD Researcher in Austin, Texas to help deliver these key services.",
+        "skills": "Proficiency in Python programming is required."
+      },
+      "dimensional:2026-8865": {
+        "authorization": "This role is not eligible for immigration sponsorship."
+      },
+      "fidelity:2137058": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2137756": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2137324-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "skills": "Hands-on experience with Python, LLMs and agentic frameworks, and analytic tools",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $100,000 - $200,000 per year."
+      },
+      "fidelity:2135291-2": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "education": "Bachelor's degree (or above) in either Computer Science, Management Information Systems, Business Information Systems, Mathematics or Finance related fields",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2133937-2": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "education": "A Bachelor's with experience degree in Engineering, Computer Science, Applied Mathematics or other relevant quantitative discipline",
+        "skills": "Your technical knowledge in Python, KDB/Q, Snowflake, and AWS.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2135175": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "education": "College degree preferred or equivalent experience",
+        "skills": "Proficient in Excel",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2137384-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2137458": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2137144": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2136966-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2136461": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2132038": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2133199": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2136753-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2135746": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2129305-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2134659": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2133144-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2133853": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2131343": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2136109": {
+        "education": "1+ year of post-undergraduate experience in investment research (buy-side or sell-side), investment banking, private equity, or another related field"
+      },
+      "fidelity:2133842-1": {
+        "education": "Bachelor\u2019s Degree or equivalent work experience",
+        "schedule": "We are currently operating under a hybrid model, with some flexibility for remote working."
+      },
+      "gmo:e57ebe00-8bef-4d1b-a7c0-a78455ad7892": {
+        "authorization": "GMO will not offer visa sponsorship for this opportunity.",
+        "education": "Relevant college degree or commensurate industry experience required.",
+        "skills": "Proficiency with Microsoft Word and Excel is required, Microsoft Office programming skills are a plus"
+      },
+      "invesco:R-14430": {
+        "schedule": "Hybrid work schedule",
+        "skills": "Experience with one or more of the following systems desirable: BlackRock Aladdin, MSCI RiskMetrics, MSCI BarraOne, Bloomberg PORT",
+        "education": "\u00b7 Bachelors or Masters degree in a quantitative field such as quantitative finance, statistics, mathematics, operations research, engineering, or computer science"
+      },
+      "invesco:R-14838": {
+        "schedule": "Hybrid work schedule",
+        "education": "Undergraduate in business, finance or related discipline require; series 7 & 63 preferred; must obtain within 3 months of hire",
+        "compensation": "The salary range for this position is $80,000 - $100,000/ year."
+      },
+      "janestreet:8347286002": {
+        "skills": "Familiar with accounting, financial statement analysis, and financial modeling is a plus, but not required"
+      },
+      "janestreet:8360490002": {
+        "education": "Have a bachelor's degree and 2+ years of experience in operations, engineering, analytics, consulting, or a related field"
+      },
+      "janestreet:8754684002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python",
+        "education": "PhD or other research experience is a plus."
+      },
+      "janestreet:4808264002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python",
+        "education": "Having a PhD or other research experience is a plus."
+      },
+      "janestreet:6302325002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python",
+        "education": "Having a PhD or other research experience is a plus."
+      },
+      "janestreet:7514485002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python"
+      },
+      "janestreet:8474416002": {
+        "skills": "A strong programmer who's comfortable with Python",
+        "education": "Most interns are current undergraduate or graduate students, but we also welcome applicants who have already graduated and are considering a new career in finance."
+      },
+      "janestreet:8498547002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python",
+        "education": "Most interns are current undergraduate or graduate students, but we also welcome applicants who have already graduated and are considering a new career in finance."
+      },
+      "janestreet:8573726002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python",
+        "education": "PhD or other research experience is a plus."
+      },
+      "janestreet:8600948002": {
+        "skills": "A strong programmer who\u2019s comfortable with Python",
+        "education": "PhD or other research experience is a plus."
+      },
+      "janestreet:8623868002": {
+        "skills": "A strong programmer who's comfortable with Python",
+        "education": "Most interns are current undergraduate or graduate students, but we also welcome applicants who have already graduated and are considering a new career in finance."
+      },
+      "mangroup:4956063101": {
+        "skills": "Proficiency in computer programming (e.g., Python, Matlab, R) is desirable, but we welcome candidates who are eager to learn and develop their coding skills further."
+      },
+      "mangroup:5015809101": {
+        "skills": "Proficiency in Microsoft Office, particularly Excel"
+      },
+      "mangroup:4908078101": {
+        "skills": "Our systems are almost all running on Linux and most of our code is in Python, with the full scientific stack: NumPy, SciPy, Pandas, statsmodels, and scikit-learn to name a few of the libraries we use extensively."
+      },
+      "mangroup:4844843101": {
+        "skills": "Our systems are almost all running on Linux and most of our code is in Python, with the full scientific stack: numpy, scipy, pandas, scikit-learn to name a few of the open-source libraries we use extensively."
+      },
+      "mangroup:4982410101": {
+        "education": "Undergraduate and/or graduate coursework in accounting, finance, statistics, computer science, economics, or mathematics",
+        "skills": "Coding experience necessary, Python or SAS preferred but not required (we will teach you)"
+      },
+      "neuberger:R0012784": {
+        "education": "Bachelor\u2019s degree in business, finance, accounting, data analytics, economics, or a related field",
+        "skills": "Proficiency in Microsoft Excel and PPT; familiarity",
+        "compensation": "The salary range for this role is $90,000-$100,000."
+      },
+      "neuberger:R0012757": {
+        "education": "Excellent academic credentials (both undergraduate and graduate school candidates welcome)",
+        "skills": "Strong quantitative abilities, including experience in financial modeling and valuation",
+        "authorization": "Visa sponsorship may be available for qualified candidates.",
+        "compensation": "The salary range for this role is $150,000-$170,000."
+      },
+      "neuberger:R0012791": {
+        "compensation": "The salary range for this role is $125,000-$175,000."
+      },
+      "neuberger:R0012738": {
+        "education": "Bachelor\u2019s degree required.",
+        "authorization": "Visa sponsorship may be available for qualified candidates."
+      },
+      "neuberger:R0012725-1": {
+        "education": "Bachelor\u2019s degree in finance, Business, Science, Math preferred",
+        "skills": "Advanced Excel and PowerPoint skills required",
+        "compensation": "The salary range for this role is $65,000-$80,000."
+      },
+      "neuberger:R0012713": {
+        "education": "MBA or equivalent Master\u2019s candidate",
+        "skills": "Word, Excel, PowerPoint, and Outlook)",
+        "compensation": "The salary range for this role is $140,000-$140,000."
+      },
+      "neuberger:R0012254-1": {
+        "skills": "Maintain a high quality and consistent work product with respect to financial modeling, analysis of credit/ sector trends, written credit reports and credit review presentations to Portfolio Managers.",
+        "education": "Bachelor\u2019s degree required; Master\u2019s degree preferred with a strong academic record.",
+        "compensation": "The salary range for this role is $115,000-$140,000."
+      },
+      "neuberger:R0012592": {
+        "skills": "Maintain a high quality and consistent work product with respect to financial modeling, analysis of credit / industry trends, written credit reports and credit review presentations to Portfolio Managers",
+        "education": "Strong accounting and financial modeling experience required; CFA or MBA preferred",
+        "compensation": "The salary range for this role is $95,000-$135,000."
+      },
+      "neuberger:R0011818": {
+        "authorization": "Visa sponsorship may be available for qualified candidates.",
+        "compensation": "The salary range for this role is $100,000-$150,000."
+      },
+      "neuberger:R0012406-1": {
+        "skills": "Bloomberg, MarketAxess, Tradeweb, FXAll), in line with best execution and portfolio/regulatory guidelines",
+        "education": "Bachelor's degree required",
+        "authorization": "Visa sponsorship may be available for qualified candidates."
+      },
+      "oakmark:4702510006": {
+        "compensation": "$8,300\u2014$8,300 USD"
+      },
+      "point72:8811167002": {
+        "skills": "Our Investment Services colleagues are subject-matter experts who excel in their fields, comprise more than half our firm, and are critical to our success.",
+        "education": "Currently pursuing a bachelor's degree"
+      },
+      "point72:8876354002": {
+        "compensation": "The annual base salary is $120,000 - $140,000 (USD) which will be prorated based on internship start and end date."
+      },
+      "point72:7666631002": {
+        "education": "Bachelors degree or higher in mathematics, statistics, computer science, or other quantitative discipline.",
+        "skills": "Proficiency in Python."
+      },
+      "point72:7045936002": {
+        "education": "B.S., M.S. or PhD in finance, economics, mathematics, statistics, data science, computer science, or other quantitative discipline.",
+        "skills": "Programming in Python (or comparable language) and working knowledge of SQL"
+      },
+      "point72:7045980002": {
+        "education": "B.S., M.S. or PhD in finance, economics, mathematics, statistics, data science, computer science, or other quantitative discipline.",
+        "skills": "Programming in Python (or comparable language) and working knowledge of SQL"
+      },
+      "point72:7045987002": {
+        "education": "B.S., M.S. or PhD in finance, economics, mathematics, statistics, data science, computer science, or other quantitative discipline.",
+        "skills": "Programming in Python (or comparable language) and working knowledge of SQL"
+      },
+      "point72:7297561002": {
+        "education": "MS or PhD in physics, engineering, statistics, applied math, quantitative finance or other quantitative fields with a strong foundation in statistics",
+        "skills": "Demonstrated proficiency in R or Python"
+      },
+      "point72:6732930002": {
+        "skills": "Our Investment Services colleagues are subject-matter experts who excel in their fields, comprise more than half our firm, and are critical to our success.",
+        "education": "Individuals who have recently completed, or are in the process of completing, a bachelor\u2019s or master\u2019s degree, and are interested in internship and early-career opportunities"
+      },
+      "point72:7297622002": {
+        "education": "Master or PhD degree in math, physics, computer science, engineering, or other related discipline.",
+        "skills": "Proficiency in Python 3 and either C++ or Java."
+      },
+      "point72:7752293002": {
+        "education": "MS or PhD in a quantitative discipline",
+        "skills": "Proven expertise in Python and handling large datasets"
+      },
+      "point72:7586061002": {
+        "education": "Masters or PhD candidates in machine learning, computer science, finance, mathematics, or other quantitative disciplines.",
+        "skills": "Proficient in Python or C++, and Linux environment.",
+        "compensation": "The annual base salary range is $120000.00-$180000.00 (USD)."
+      },
+      "point72:7297657002": {
+        "education": "Undergraduate, MS, or PhD candidates in finance, computer science, mathematics, physics, or other quantitative discipline",
+        "skills": "Programming in any of the following: C++, Java, C#, MATLAB, R, Python, or Perl",
+        "compensation": "The annual base salary is $120,000-$180,000 (USD) which will be prorated based on internship start and end date."
+      },
+      "point72:8023550002": {
+        "education": "Master\u2019s or PhD in machine learning, computer science, statistics, or related fields.",
+        "skills": "Competence in Python, cluster environment, and general software engineering principles (source control, testing, collaborative workflow)."
+      },
+      "point72:7297513002": {
+        "education": "PhD or PhD candidate in machine learning, computer science, statistics, or a related field",
+        "skills": "Proficient in programming languages such as Python and R"
+      },
+      "point72:7297612002": {
+        "education": "Masters or PhD in mathematics, statistics, physics or other quantitative discipline.",
+        "skills": "Proficiency in Python using the machine learning stack\u2014numpy, pandas, scikit-learn, etc.",
+        "compensation": "The annual base salary range for this role is $150,000-$200,000 (USD) , which does not include discretionary bonus compensation or our comprehensive benefits package."
+      },
+      "point72:7297625002": {
+        "education": "PhD or Master\u2019s degree in Economics, Finance, Statistics, Mathematics, Physics, or other quantitative discipline",
+        "skills": "Proficiency in Python, including with packages used for data research, best practices of coding style, etc. \u00ad",
+        "compensation": "The annual base salary range for this role is $150,000-$200,000 (USD) , which does not include discretionary bonus compensation or our comprehensive benefits package."
+      },
+      "point72:7297643002": {
+        "education": "Master's degree or higher in a quantitative field such as Finance, Mathematics, Statistics, Computer Science, or a related discipline.",
+        "skills": "Proficiency in programming languages such as Python and C++."
+      },
+      "point72:7297667002": {
+        "education": "MS, or PhD candidates in finance, computer science, mathematics, physics, or other quantitative discipline",
+        "skills": "Programming in any of the following: C++, Java, C#, MATLAB, R, Python, or Perl"
+      },
+      "point72:8018862002": {
+        "education": "Bachelor\u2019s, Master\u2019s or PhD candidate in computer science or other quantitative discipline",
+        "skills": "Proficient in Python and general software engineering principles (github, testing, dev workflow)"
+      },
+      "point72:7297642002": {
+        "education": "Our typical intern candidates come from quantitative PhD programs of top US universities.",
+        "skills": "Strong programming skills in Python or C/C++",
+        "compensation": "The annual base salary is $240,000-$300,000 (USD) which will be prorated based on internship start and end date."
+      },
+      "statestreet:R-800658": {
+        "education": "Enrollment in (or recent completion of) an undergraduate or graduate program in Finance, Economics, Business, Mathematics, Statistics, or a related field",
+        "skills": "Experience with Microsoft Powerpoint and Excel",
+        "compensation": "$41,600 - $65,000 Annual"
+      },
+      "statestreet:R-800184": {
+        "skills": "Good Microsoft Excel skills."
+      },
+      "statestreet:R-796978": {
+        "education": "Bachelor\u2019s degree in computer science, engineering, data science, mathematics, or a related quantitative or technical discipline.",
+        "skills": "Programming experience in Python, SQL, or comparable languages, with the ability to develop prototypes, integrate data sources, test workflows, and collaborate with engineering teams.",
+        "compensation": "$70,000 - $118,750 Annual"
+      },
+      "statestreet:R-800165": {
+        "skills": "Good Microsoft Excel skills."
+      },
+      "statestreet:R-800003": {
+        "education": "Must have a College diploma or university degree with concentration in Accounting, Finance or Economics",
+        "skills": "Working knowledge of Microsoft Excel/Word (knowledge of Bloomberg a plus)",
+        "compensation": "$41,600 - $66,560 Annual"
+      },
+      "statestreet:R-799904": {
+        "education": "Bachelor's degree in Accounting, Finance, Business Administration, Economics, or a related discipline.",
+        "skills": "Proficiency in Microsoft Excel and other standard office applications; experience with fund accounting or custody platforms is an advantage.",
+        "schedule": "Hybrid work arrangement in accordance with State Street Taiwan policies and business requirements."
+      },
+      "statestreet:R-799452-1": {
+        "skills": "Demonstrate working ability on MS office apps including Excel etc."
+      },
+      "tpg:7804828003": {
+        "education": "Maintain master collateral registers and reconcile against custodian confirmations",
+        "skills": "Deep Excel proficiency including dynamic borrowing base models, multi-tab surveillance workbooks, financial models, sensitivity analyses, and covenant and reporting dashboards",
+        "compensation": "It is expected that the annual base salary for this role will range from $110,000 \u2013 $120,000."
+      },
+      "troweprice:81079": {
+        "skills": "Develop and maintain dashboards, visualizations, and automated reporting using Power BI, Tableau, and similar tools.",
+        "education": "Bachelor's degree or equivalent combination of education and experience.",
+        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
+        "compensation": "$77,000.00 - $131,000.00 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "troweprice:83553": {
+        "education": "Bachelor's degree or equivalent combination of education and relevant experience.",
+        "skills": "Advanced Excel skills; familiarity with Python, SQL, or other analytical tools.",
+        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
+        "compensation": "$69,500.00 - $118,000.00 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "vanguard:182782": {
+        "education": "Pursuing a bachelor\u2019s or master\u2019s degree in Computer Science, Information Technology, Engineering, or a related field (required)",
+        "authorization": "Vanguard does not offer visa sponsorship for this role"
+      },
+      "vanguard:182042": {
+        "education": "Complement your education with real-world experience in the summer of 2027 Vanguard\u2019s MBA Internship Program \u2013 Investment Management Track is an opportunity to use your real passion for investments to directly impact the financial future of our investors!",
+        "skills": "Familiarity with R, python, SQL preferred but not required",
+        "authorization": "Vanguard is not offering visa sponsorship for this position."
+      },
+      "fidelity:2137372": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "americancentury:R0005403": {
+        "authorization": "Applicants must be authorized to work in the U.S. without visa sponsorship, now or in the future.",
+        "schedule": "Upon the successful completion of the initial training period and showing proficiency, employees can look forward to a hybrid work schedule of up to 3 days in-office and 2 days from home (subject to change based on business needs)",
+        "education": "Bachelor\u2019s degree or an equivalent combination of education and work experience"
+      },
+      "ares:R8618": {
+        "skills": "Proven proficiency and advanced knowledge of Word, Excel, PowerPoint, Outlook, Adobe Acrobat, and the Internet required.",
+        "compensation": "$85,000.00 - $105,000.00"
+      },
+      "ares:R7979-1": {
+        "skills": "Demonstrated capability in financial modelling, performance analysis, and delivering high-quality reporting under tight timelines.",
+        "education": "Master\u2019s degree (or equivalent) in Finance, Economics, Business, Engineering or a related field."
+      },
+      "ares:R6539": {
+        "skills": "Maintain assumptions for in-house Excel and Python models, including market assumptions, reinvestment strategies, and portfolio constraints.",
+        "education": "Undergraduate and/or advanced degree in Finance, Accounting, Actuarial Science, Mathematics, Economics, Engineering, Computer Science, or a related quantitative field.",
+        "compensation": "$95,000 - $110,000"
+      },
+      "ares:R8478": {
+        "skills": "Fund-level financial modeling, updating investment projections to match realized and revised projected performance, and other quantitative analysis",
+        "education": "Bachelor's degree or international equivalent, along with relevant work experience",
+        "compensation": "$110,000.00 - $145,000.00"
+      },
+      "bmo:R260007313": {
+        "schedule": "Fully remote work environment",
+        "compensation": "$37,000.00 - $70,000.00"
+      },
+      "bmo:R260014642": {
+        "schedule": "Fully remote work environment",
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "bmo:R260024556": {
+        "skills": "Strong experience of Bloomberg-TOMS/E-TOMS",
+        "compensation": "$70,000.00 - $150,000.00"
+      },
+      "bmo:R260028499-2": {
+        "schedule": "As a fully remote role, you'll have the opportunity to build a meaningful career while helping clients make confident investment decisions and achieve their financial goals.",
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "bmo:R260026022": {
+        "schedule": "Fully remote work environment",
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "bmo:R260026347": {
+        "skills": "Solid technology skills with robust knowledge of Excel, Word, PowerPoint, Bloomberg and/or FactSet.",
+        "education": "Bachelor\u2019s degree is required."
+      },
+      "bmo:R260010184": {
+        "skills": "Delivers financial modeling to support strategic recommendations to clients.",
+        "education": "An undergraduate degree with academic coursework in finance, economics, or accounting and an outstanding academic achievement."
+      },
+      "bmo:R260026895-1": {
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "bmo:R260006652": {
+        "schedule": "Fully remote work environment",
+        "compensation": "$37,000.00 - $70,000.00"
+      },
+      "brookfield:R2053005": {
+        "skills": "Utilizing financial modeling and scenario analysis to identify potential risks and opportunities",
+        "compensation": "Compensation Range: $110,000 - $140,000 CAD"
+      },
+      "cambridgeassociates:JR0000455-1": {
+        "skills": "Familiarity with computer databases and spreadsheets, especially Microsoft Excel, Word, and PowerPoint",
+        "education": "Bachelor\u2019s degree (any major) with a record of high academic achievement"
+      },
+      "cambridgeassociates:JR0000415": {
+        "education": "\u00b7 Applicants for the working student position should be enrolled in a full time undergraduate (Finance, Business) or a master\u2019s program (Finance, Business)"
+      },
+      "capitalgroup:JR7436": {
+        "compensation": "Southern California Base Salary Range: $102,966-$164,746"
+      },
+      "capitalgroup:JR6899": {
+        "skills": "Strong numerical ability, high proficiency with Excel."
+      },
+      "cclquant:4226715009": {
+        "skills": "You proactively solicit and provide input and excel at communicating complex and technical concepts.",
+        "education": "Academic Training \u2013 At a minimum, an undergraduate degree in finance, mathematics, statistics, computer science, engineering, or related discipline.",
+        "compensation": "The annual base salary range is $155,000 \u2013 $350,000."
+      },
+      "cclquant:4227255009": {
+        "skills": "You proactively solicit and provide input and excel at communicating complex and technical concepts.",
+        "education": "Academic Training \u2013 At a minimum, you are working towards an undergraduate degree in finance, mathematics, statistics, computer science, engineering, or related discipline."
+      },
+      "cclquant:4227246009": {
+        "skills": "Strong communication skills \u2013 You excel at communicating complex and technical concepts and proactively solicit and provide feedback.",
+        "education": "Academic and work experience \u2013 At a minimum, an undergraduate degree in mathematics, optimization, statistics, physics, engineering, finance or a related field.",
+        "compensation": "The annual base salary range is $180,000 \u2013 $350,000."
+      },
+      "epwealth:4ff8a23b-b563-4564-9025-9f6cf3a2b80b": {
+        "education": "Education: Bachelor's degree"
+      },
+      "epwealth:4a75b5de-8e36-4147-8175-a5e55cbee593": {
+        "education": "Undergraduate degree required, preferably in business related major",
+        "skills": "Demonstrated knowledge of CRM software and Microsoft Office including Word, Excel, PowerPoint, Outlook"
+      },
+      "epwealth:acf84ffa-c053-4db7-b241-bad9e435de86": {
+        "education": "Undergraduate degree required, preferably in business related major",
+        "skills": "Demonstrated knowledge of CRM software and Microsoft Office including Word, Excel, PowerPoint, Outlook"
+      },
+      "epwealth:c646dd7b-7feb-45a1-b656-f38956d980ea": {
+        "education": "Undergraduate degree required, preferably in business related major",
+        "skills": "Demonstrated knowledge of CRM software and Microsoft Office including Word, Excel, PowerPoint, Outlook"
+      },
+      "epwealth:c8892e96-7b00-49c4-b8c2-923a41186fb2": {
+        "education": "Undergraduate degree required, preferably in business related major",
+        "skills": "Demonstrated knowledge of CRM software and Microsoft Office including Word, Excel, PowerPoint, Outlook"
+      },
+      "epwealth:ee94df29-2b8f-4bdd-92bb-c1a365407a5c": {
+        "education": "Undergraduate degree required, preferably in business related major",
+        "skills": "Demonstrated knowledge of CRM software and Microsoft Office including Word, Excel, PowerPoint, Outlook"
+      },
+      "galvanize:6208797004": {
+        "skills": "Advanced knowledge of Microsoft Excel",
+        "compensation": "Estimated base salary, depending on experience: $100,000 - $125,000 per annum"
+      },
+      "icapital:8235821002": {
+        "education": "Bachelor\u2019s degree is required",
+        "compensation": "The base salary range for this role is $70,000 to $85,000. iCapital offers a compensation package which includes salary, equity for all full-time employees, and an annual performance bonus."
+      },
+      "icapital:8766868002": {
+        "skills": "This individual will help to produce market commentary, supporting white papers and outlooks by building analytical models, and leveraging modern tools such as Python, AI-enabled research workflows, and financial datasets to enhance research efficiency and investment intelligence.",
+        "compensation": "The base salary range for this role is $90,000 to $130,000. iCapital offers a compensation package which includes salary, equity for all full-time employees, and an annual performance bonus."
+      },
+      "icapital:8659791002": {
+        "skills": "Intermediate to advanced Microsoft Excel skills, including pivot tables and data lookups, and familiarity with portfolio accounting systems",
+        "compensation": "The base salary range for this role is $85,000 to $110,000. iCapital offers a compensation package which includes salary, equity for all full-time employees, and an annual performance bonus."
+      },
+      "jupiteram:JR584": {
+        "skills": "Strong Microsoft Excel skills and good data analysis capabilities; experience with data automation, querying or scripting is essential"
+      },
+      "northerntrust:R163327": {
+        "skills": "\u00b7 Expertise in both voice and electronic fixed income trading, with advanced proficiency across platforms including MarketAxess, Tradeweb, Bloomberg, and other electronic execution venues.",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "northerntrust:R161828-1": {
+        "skills": "Strong Excel skills and usage of Microsoft Power suites is a plus.",
+        "education": "Bachelor\u2019s degree in Business preferred or relevant work experience in Fund Accounting or Mutual Fund Accounting.",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "northerntrust:R161009": {
+        "skills": "Experience with vendors an advantage (Bloomberg, Reuters etc)",
+        "authorization": "Work Authorization"
+      },
+      "northerntrust:R154983": {
+        "skills": "Strong Excel skills and usage of Microsoft Power suites is a plus.",
+        "education": "Bachelor\u2019s degree in Business preferred or relevant work experience in Fund Accounting or Mutual Fund Accounting.",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "northerntrust:R159227": {
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "northerntrust:R155832": {
+        "education": "\u00b7 College degree required, preferably in finance or economics.",
+        "skills": "\u00b7 Experience with Microsoft Office products (Word, Excel, and Teams)."
+      },
+      "ontarioteachers:7302": {
+        "education": "Undergraduate degree in a relevant area.",
+        "skills": "Proficiency in Microsoft Excel, PowerPoint and Word, with intermediate to advanced capability appropriate to analytical and presentation work."
+      },
+      "ontarioteachers:7300": {
+        "education": "Undergraduate or graduate degree in quantitative discipline such as Computer Engineering, Software Engineering or Computer Science.",
+        "skills": "Preferred knowledge in Python, MATLAB, and SQL."
+      },
+      "ontarioteachers:7296": {
+        "skills": "Build and employ financial modeling tools to analyze investment opportunities;",
+        "education": "Bachelor\u2019s degree required, with the pursuit of a CFA designation considered a plus"
+      },
+      "ontarioteachers:7248": {
+        "skills": "Build and employ financial modeling tools to analyze investment opportunities;",
+        "education": "Bachelor\u2019s degree required, with the pursuit of a CFA designation considered a plus"
+      },
+      "ontarioteachers:7188": {
+        "skills": "Build and employ financial modeling tools to analyze investment opportunities;",
+        "education": "Bachelor\u2019s degree required"
+      },
+      "pgim:R-125276-1": {
+        "education": "Bachelor\u2019s degree in Accounting, Economics, Finance or Business."
+      },
+      "pgim:R-125264": {
+        "schedule": "This position follows a hybrid work model, with working 3 days in the Newark, NJ office and 2 days remote.",
+        "education": "Bachelor\u2019s degree and 2+ years of relevant experience in investment management, financial services, portfolio or risk analytics, research, or a related analytical field.",
+        "skills": "Proficiency with Excel and familiarity with investment and data analytics tools such as Bloomberg, Aladdin, SQL, and Python preferred.",
+        "compensation": "The salary range for this role is from $90,000 to $100,000."
+      },
+      "pgim:R-125280-1": {
+        "skills": "Assist with reporting requests and ad hoc inquiries using tools such as iRisk, Excel, Tableau, Cognos and related systems",
+        "education": "Bachelor\u2019s degree in Finance, Business, Economics, Accounting, Information Systems or a related field"
+      },
+      "pgim:R-125279-1": {
+        "education": "Bachelor\u2019s degree in Accounting, Finance or related field.",
+        "skills": "Advanced proficiency with Microsoft Excel and Word."
+      },
+      "pimco:R106236": {
+        "education": "PhD in finance, economics or quantitative discipline from leading university highly desirable",
+        "skills": "Proficiency in programming; Python, MATLAB, C++, preferred",
+        "compensation": "Salary Range: $ 205,000.00 - $ 230,000.00"
+      },
+      "pimco:R106830": {
+        "education": "2027 PhD/MFE Summer Intern \u2013 Quantitative Portfolio Manager",
+        "skills": "Proficiency in programming, with a strong preference for Python.",
+        "compensation": "Salary Range: $ 165,000.00 - $ 205,000.00"
+      },
+      "pimco:R107070": {
+        "skills": "Identify opportunities to enhance efficiency, accuracy and controls through automation, data analytics (e.g., Python, SQL, VBA) and emerging technologies, including AI tools."
+      },
+      "pimco:R106757-1": {
+        "education": "Minimum of a bachelor\u2019s degree, preferably in Finance, Accounting or Economics.",
+        "skills": "Proven skills and experience in Microsoft computer applications; must be strong at Excel/Word/Outlook/PowerPoint/ Pivot table, and willing to learn Microsoft Power Platform.",
+        "compensation": "Salary Range: $ 87,000.00 - $ 93,000.00"
+      },
+      "pimco:R107058": {
+        "education": "Bachelor's degree or equivalent experience in human resources, business, information systems, analytics, operations, psychology or another relevant field."
+      },
+      "pimco:R107052": {
+        "education": "Bachelor's degree or equivalent experience in human resources, business, information systems, analytics, operations, psychology or another relevant field.",
+        "compensation": "Hourly Rate Range: $ 36.06 - $ 38.94"
+      },
+      "pimco:R105590": {
+        "skills": "Perform deep-dive research on industry sectors and individual companies, including detailed financial modeling and credit documentation review",
+        "compensation": "Salary Range: $ 135,000.00 - $ 240,000.00"
+      },
+      "pimco:R106805": {
+        "education": "2027 MBA Summer Intern \u2013 Credit Research Analyst, EMEA",
+        "skills": "Skills conducting research and basic financial modeling."
+      },
+      "pimco:R106835": {
+        "education": "On track to achieve a minimum bachelor\u2019s degree (or equivalent)",
+        "skills": "You\u2019ll excel as a Private Strategies Intern if you:"
+      },
+      "pimco:R106832": {
+        "education": "2027 MBA /MFE Summer Intern \u2013 Associate, Portfolio Management",
+        "skills": "Experience preparing and working with large data sets; familiarity with SQL and Python is highly valued."
+      },
+      "pimco:R106831-1": {
+        "education": "2027 MBA Summer Intern \u2013 Credit Research Analyst, US",
+        "skills": "Skills conducting research and basic financial modeling."
+      },
+      "pimco:R106749": {
+        "education": "2027 PhD Summer Internship \u2013 Portfolio Management, Quantitative Research Analyst",
+        "skills": "Proficiency in programming, with a strong preference for Python; knowledge of C++ is also beneficial."
+      },
+      "pimco:R106816": {
+        "education": "2027 Summer Internship \u2013 Masters Quant Research Analyst, Client Solutions & Analytics, US",
+        "skills": "You\u2019ll excel as a Quant Research Analyst if you have:"
+      },
+      "pimco:R106815": {
+        "education": "2027 Summer Internship \u2013 PhD Quant Research Analyst, Client Solutions & Analytics, US",
+        "skills": "Proficiency in programming; Python, MATLAB, C++, preferred"
+      },
+      "pimco:R106744": {
+        "education": "Pursuing an undergraduate degree",
+        "skills": "You\u2019ll excel as a Trade Support Analyst Intern if you:"
+      },
+      "pimco:R106562": {
+        "skills": "Develop pre-trade analytics and research tools within the team\u2019s Python ecosystem, with an emphasis on robust, scalable and reusable solutions",
+        "education": "Master\u2019s degree or PhD in mathematics, statistics, econometrics, financial economics, physics, engineering, computer science or another highly quantitative discipline; PhD preferred",
+        "compensation": "Salary Range: $ 165,000.00 - $ 240,000.00"
+      },
+      "range:6ed7e4d6-0c9e-4498-a199-c1f507ba53bc": {
+        "compensation": "Base salary range: $70,000 \u2013 $140,000"
+      },
+      "texaspsf:JR100116": {
+        "education": "Bachelor's degree in finance, Accounting, Economics, or a related field",
+        "skills": "Strong financial modeling and excel skills",
+        "schedule": "Hybrid office/telework schedule."
+      },
+      "wellington:R94529": {
+        "skills": "Exhibit strong proficiency in computer skills and digital literacy, particularly with Word, Excel, and similar software applications"
+      },
+      "wellington:R95074": {
+        "skills": "Comfortable with SDLC tools such as issue tracking (JIRA), source code management (Git), CI/CD (Jenkins / GitHub Actions), IDEs (VS Code / IntelliJ / Eclipse), AI tools (Claude Code / GitHub Copilot), cloud platforms (AWS / Azure), languages (Java / Python / TypeScript), and databases (Oracle / Postgres)"
+      },
+      "wellington:R94987": {
+        "skills": "If you believe that you could excel in this role, we encourage you to apply and welcome a chance to review your background."
+      },
+      "wellington:R94795": {
+        "skills": "Strong Excel and PowerPoint skills; comfort working with large datasets and improving recurring processes through technology or automation, including the use of AI tools.",
+        "education": "CFA, CMA, MBA, or progress toward relevant investment qualifications is desirable but not required."
+      },
+      "wellington:R94732": {
+        "education": "A bachelor\u2019s degree with very strong academic credentials and a record of achievement",
+        "skills": "Strong technical skills; mastery of MS Excel, familiarity with Factset, and comfort working with AI tools are a plus but not essential"
+      },
+      "wellington:R94647": {
+        "education": "A Bachelor\u2019s degree with very strong academic credentials and a record of achievement",
+        "skills": "Strong technical skills; mastery of MS Excel, familiarity with Factset, and comfort working with AI tools are a plus but not essential"
+      },
+      "fidelity:2134215": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "manulife:JR26101132": {
+        "skills": "Proficiency in Microsoft Excel, Word, Powerpoint, Power BI"
+      },
+      "manulife:JR26090679": {
+        "education": "Bachelor\u2019s degree in Finance, Economics, Accounting, or a related discipline.",
+        "skills": "Proficient in Excel and PowerPoint; experience with Bloomberg or similar market data systems preferred."
+      },
+      "russell:R-04179": {
+        "skills": "\u00b7 Support the design, development, testing, and maintenance of Python-based applications and automation solutions that simplify business processes and reduce manual work.",
+        "education": "\u00b7 Bachelor's degree or equivalent coursework in Finance, Mathematics, Statistics, Computer Science, Engineering, Data Science, or a related quantitative discipline."
+      },
+      "troweprice:84338": {
+        "education": "Progress towards an MBA, MS in Finance, or CFA designation.",
+        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
+        "compensation": "$80,000.00-$95,000.00 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "troweprice:83600-1": {
+        "education": "Bachelor's degree in Accounting, Finance, or related field",
+        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
+        "compensation": "$59,000.00 - $94,500.00 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "mangroup:5028267101": {
+        "skills": "Expertise using Excel and operational systems, with an interest in technology, automation and process improvement.",
+        "compensation": "$75,000\u2014$85,000 USD"
+      },
+      "bmo:R260020847": {
+        "education": "Bachelor's degree in Business, Marketing, Communications, Technology, Information Systems or a related field (or an equivalent combination of education and experience).",
+        "skills": "Experience with analytics and reporting tools such as Adobe Analytics, Google Analytics or Power BI.",
+        "compensation": "$70,000.00 - $150,000.00"
+      },
+      "epwealth:e935d393-f3f7-4094-9456-42871a6abe67": {
+        "education": "Undergraduate degree required, preferably in business related major",
+        "skills": "Demonstrated knowledge of CRM software and Microsoft Office including Word, Excel, PowerPoint, Outlook"
+      },
+      "fidelity:2136318": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "neuberger:R0012815": {
+        "education": "Bachelor\u2019s or master\u2019s Degree in a quantitative field like Financial Engineering, Econometrics, Computer Science, Applied Mathematics, Statistics, or similar",
+        "skills": "Required: Python programming and SQL experience",
+        "compensation": "The salary range for this role is $95,000-$110,000."
+      },
+      "neuberger:R0012814": {
+        "education": "Bachelor\u2019s degree required; strong academic credentials in Economics, Finance, Accounting, Engineering, Mathematics or a related field preferred.",
+        "compensation": "The salary range for this role is $90,000-$120,000."
+      },
+      "thrivent:REQ-49005-1": {
+        "compensation": "Compensation: $60K to $80K based on licensing and experience.",
+        "skills": "Maintain Excel-based team resources and support investment analysis, client review preparation, and other operational needs."
+      },
+      "bmo:R260024198": {
+        "schedule": "Fully remote work environment",
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "fidelity:2137891": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "statestreet:R-799881": {
+        "education": "\u00b7 Must have a College diploma or university degree with concentration in Accounting, Finance or Economics",
+        "skills": "\u00b7 Working knowledge of Microsoft Excel/Word (knowledge of Bloomberg a plus)",
+        "compensation": "$41,600 - $66,560 Annual"
+      },
+      "statestreet:R-800938": {
+        "education": "Bachelor\u2019s degree in Accounting/Mathematics/Finance/Economics or equivalent (post graduate degree and/or a CFA\u00ae, CIPM\u00ae or CAIA\u00ae would be an advantage).",
+        "skills": "Hands-on experience of compliance monitor systems (e.g., Charles River, AxiomSL, Bloomberg)."
+      },
+      "blackrock:R267090": {
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "bridgewater:8937950002": {
+        "education": "Bachelors or Masters degree, preferably in STEM, Economics or Finance (or related degrees), with a strong academic and extracurricular track record",
+        "authorization": "Please note that we do provide immigration sponsorship for this position.",
+        "compensation": "The wage range for this role is $130,000-$260,000 inclusive of base salary and discretionary target bonus."
+      },
+      "fidelity:2137679-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "alliancebernstein:R0020223-2": {
+        "education": "Bachelor\u2019s degree in business, finance, economics, mathematics, computer science, engineering, liberal arts, or a related field.",
+        "skills": "A technical background or experience working with data and analytical tools, such as AI Tools, SQL and Power BI, is helpful.",
+        "compensation": "Base Salary Range: $ 95,000 - $105,000."
+      },
+      "alliancebernstein:R0020224-3": {
+        "education": "Bachelor\u2019s degree in business, finance, economics, mathematics, computer science, engineering, liberal arts, or a related field.",
+        "skills": "A technical background or experience working with data and analytical tools, such as AI Tools, SQL and Power BI, is helpful."
+      },
+      "invesco:R-16126": {
+        "schedule": "Hybrid work schedule",
+        "skills": "Hands on experience with compliance modules in order management or compliance monitoring systems such as Aladdin, CRIMS (CRD), Charles River, Bloomberg, or equivalent platforms is beneficial"
+      },
+      "cambridgeassociates:JR0000469-1": {
+        "education": "Bachelor\u2019s degree with a record of achievement (any major; preference for finance, accounting, economics, or a related field).",
+        "skills": "Proficiency in Excel and experience building financial models."
+      },
+      "fidelity:2138144": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2138046": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "russell:R-04295": {
+        "education": "Bachelor's degree in Finance, Accounting, Economics, or a related field",
+        "skills": "Proven technical and system skills (e.g., solid knowledge of financial concepts and performance measurement standards and the mathematics behind them; knowledge of Morningstar Direct; strong proficiency with Excel, PowerPoint, Word, and related tools)",
+        "authorization": "Applicants must be legally authorized to work in the United States without employer sponsorship, now or in the future."
+      },
+      "troweprice:84430": {
+        "education": "Bachelor's degree or an equivalent combination of education and work experience",
+        "schedule": "This role is eligible for hybrid work, with up to one day per week from home, after the successful completion of a training program.",
+        "compensation": "$50,000 - $50,000 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "troweprice:84347-1": {
+        "education": "Bachelor's degree or an equivalent combination of education and work experience",
+        "schedule": "This role is eligible for hybrid work, with up to one day per week from home, after the successful completion of a training program.",
+        "compensation": "$50,000 - $50,000 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "vanguard:183916": {
+        "authorization": "Vanguard is not offering visa sponsorship for this position."
+      },
+      "bmo:R260030245": {
+        "education": "Bachelor\u2019s degree in Finance, Economics, Accounting, or a related field.",
+        "skills": "Exceptional analytical and financial modeling skills.",
+        "compensation": "$55,000.00 - $110,000.00"
+      },
+      "blackrock:R264014": {
+        "education": "Undergraduate degree in a quantitative discipline such as Physics, Mathematics, Finance, Economics, Computer Science, or equivalent professional experience demonstrating a strong interest in investing.",
+        "skills": "Proficiency in Python and Structured Query Language (SQL); experience with additional programming languages is beneficial.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "brookfield:R2053799": {
+        "skills": "High level of proficiency in PowerPoint and Excel and outstanding financial modeling skills"
+      },
+      "capitalgroup:JR7802": {
+        "skills": "Experience using market data platforms such as Bloomberg to gather information and support analysis."
+      },
+      "manulife:JR26110645": {
+        "skills": "The CPA must excel at working independently while collaborating with many groups across the organization.",
+        "education": "Bachelor\u2019s degree in Economics, Finance or a related field"
+      },
+      "bmo:R260031906-1": {
+        "schedule": "Fully remote work environment",
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "bmo:R260031514": {
+        "compensation": "$85,500.00 - $185,000.00"
+      },
+      "bmo:R260031281": {
+        "compensation": "$37,000.00 - $70,000.00"
+      },
+      "point72:8931689002": {
+        "skills": "Our Investment Services colleagues are subject-matter experts who excel in their fields, comprise more than half our firm, and are critical to our success.",
+        "education": "Currently pursuing a bachelor's degree"
+      },
+      "statestreet:R-794563": {
+        "education": "Bachelor\u2019s degree in computer science, engineering, data science, mathematics, or a related quantitative or technical discipline.",
+        "skills": "Programming experience in Python, SQL, or comparable languages, with the ability to develop prototypes, integrate data sources, test workflows, and collaborate with engineering teams.",
+        "compensation": "$70,000 - $118,750 Annual"
+      },
+      "tiaa:R260800557-1": {
+        "schedule": "Hybrid Flex"
+      },
+      "alliancebernstein:R0020289-1": {
+        "education": "Bachelor\u2019s degree, preferably in math, finance, or accounting, with academic excellence",
+        "skills": "Proficiency with Microsoft Applications (Excel, SharePoint, OneNote)"
+      },
+      "ares:R8766": {
+        "skills": "Strong working knowledge of Microsoft Excel and Outlook; advanced or expert-level skills are not required"
+      },
+      "capitalgroup:JR7724": {
+        "compensation": "New York Base Salary Range: $97,500 \u2013 $167,500"
+      },
+      "fidelity:2127978": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "skills": "Proficient with Microsoft excel and access",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "mangroup:5039963101": {
+        "education": "Undergraduate and/or graduate coursework in accounting, finance, statistics, computer science, economics, or mathematics",
+        "skills": "Coding experience necessary, Python or SAS preferred but not required (we will teach you)",
+        "compensation": "$130,000\u2014$150,000 USD"
+      },
+      "aqr:8161734": {
+        "education": "Pursuing either a Bachelor's or Master's degree",
+        "skills": "Strong technical aptitude, programming language fluency is not required, knowledge of Python, SQL, MS Excel is a plus",
+        "compensation": "The salary range for this role is expected to be $145,000 to $155,000."
+      },
+      "blackrock:R267217": {
+        "skills": "Analyze portfolios using Aladdin and python tools, after appropriate training.",
+        "education": "Four-year college degree",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "capitalgroup:JR7815": {
+        "education": "A bachelor\u2019s degree.",
+        "skills": "Proficiency with Word, PowerPoint, and Excel, plus the ability to learn content and reporting tools such as Qvidian and Tableau.",
+        "compensation": "Orange County Base Salary Range: $116,503-$186,405"
+      },
+      "fidelity:2138416": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "manulife:JR26110356": {
+        "skills": "\u00b7 Proficient in Microsoft Excel, PowerPoint and Word, with the ability to organize, analyze and present information clearly"
+      },
+      "blackrock:R266326": {
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "caat:JR100215": {
+        "education": "A university degree or college diploma in business, finance, accounting, economics, or a related field.",
+        "skills": "Experience with automation tools, performance dashboards, or data visualization software (e.g., Power BI, Tableau).",
+        "compensation": "The target hiring salary for this position is $77,490 - $94,710."
+      },
+      "epwealth:1a433b78-fd46-4acf-91c3-9363661dfc92": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:3b89bf77-8841-44ef-99f3-736b1bdde15f": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:8fd7eb78-cd90-4b8b-a8a2-8291af238b0b": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:90bf753d-f2ef-495a-9e5d-7ecc7ac277be": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:bbfc0d39-fa97-4014-8ecf-e370e7083f5a": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:c77ac1d0-fe2f-4d00-8324-2fbe6f303df6": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:d3b9db3d-2a26-4635-95be-bfbffbed0a06": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:e3f210b2-5dae-4a1e-b5d5-68985fb4a4a4": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:eb68f365-2d79-4c78-98fd-f62183c19255": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "epwealth:f73a2a50-c32d-4c43-8cbf-37667e546d28": {
+        "deadline": "Application Deadline: The deadline to apply is December 31, 2026.",
+        "education": "Must be enrolled in a Bachelor\u2019s program, rising Junior or Seniors preferred.",
+        "skills": "Proficiency in Microsoft Office Suite (Excel, Word, PowerPoint)."
+      },
+      "manulife:JR26110286": {
+        "skills": "Intermediate Microsoft Excel skills, including formulas and data analysis.",
+        "education": "Bachelor's degree in Finance, Accounting, Mathematics, Economics, Business Administration, or any related discipline."
+      },
+      "vanguard:183495": {
+        "education": "A bachelor\u2019s degree or equivalent experience that showcases your ability to learn and lead.",
+        "authorization": "Vanguard is not offering visa sponsorship for this position."
+      },
+      "aqr:7013706": {
+        "skills": "Programming skills with demonstrated experience; Python preferred but not required"
+      },
+      "mangroup:5034464101": {
+        "skills": "Strong Excel and Microsoft Office skills",
+        "compensation": "$80,000\u2014$100,000 USD"
+      },
+      "alliancebernstein:R0020064": {
+        "education": "Bachelor's degree and 1-3 years\u2019 work experience in responsible investing, sustainability or corporate governance; direct experience in in proxy voting, proxy advisory, or corporate governance advisory a plus.",
+        "compensation": "Base Salary Range: $90,000.00 to $110,000.00"
+      },
+      "icapital:8959236002": {
+        "skills": "Technologically proficient in Microsoft Office (Excel, PowerPoint)",
+        "education": "A rising junior (graduating 2029) or senior (graduating 2028) in a U.S. college/university bachelor\u2019s degree program",
+        "authorization": "Authorized to work in the United States*"
+      },
+      "pgim:R-125474-1": {
+        "skills": "Strong Microsoft Excel skills."
+      },
+      "statestreet:R-801459": {
+        "skills": "Build and maintain dashboards (e.g., Power BI) and recurring reporting, translating data into clear findings and recommendations for technical and senior non-technical audiences",
+        "compensation": "$70,000 - $118,750 Annual"
+      },
+      "troweprice:84641": {
+        "education": "The 2027 Summer MBA Intern, Fixed Income (Credit Research), will conduct an in-depth fundamental credit analysis of an assigned industry, sector, or group of issuers.",
+        "skills": "Proficiency with Microsoft Excel and PowerPoint.",
+        "authorization": "Applicants for employment in the US must have work authorization that does not now or in the future require sponsorship of a visa for employment authorization in the United States (e.g., H1-B visa, F-1 visa (OPT), TN visa or any other non-immigrant work status.",
+        "schedule": "This role is eligible for hybrid work, with up to one day a week from home.",
+        "compensation": "$180,000 - $180,000 for the location of: Maryland, Colorado, Washington and remote workers"
+      },
+      "bmo:R260032580-2": {
+        "schedule": "As a fully remote role, you'll have the opportunity to build a meaningful career while helping clients make confident investment decisions and achieve their financial goals.",
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "northerntrust:R164718": {
+        "education": "Bachelor\u2019s degree or equivalent experience; advanced degree preferred.",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "thrivent:REQ-48353": {
+        "education": "Bachelor's degree in Computer Science or other technical field or equivalent work experience",
+        "compensation": "The applicable salary or hourly wage range for this full-time role is $72,031.00 - $97,455.00 per year, which factors in various geographic regions."
+      },
+      "pimco:R107127": {
+        "education": "Master's degree in Financial Engineering, quantitative finance, statistics, applied mathematics, computer science or a related quantitative discipline.",
+        "skills": "Hands-on working knowledge of Python and SQL, with the ability to query data, develop analytical tools and automate repeatable processes.",
+        "compensation": "Salary Range: $ 205,000.00 - $ 240,000.00"
+      },
+      "manulife:JR26111684": {
+        "education": "Bachelor\u2019s degree and/or associate degree plus equivalent combination of education, additional certification and/or experience."
+      },
+      "manulife:JR26111613": {
+        "skills": "Advanced Microsoft Excel skills and proficiency with the Microsoft Office Suite."
+      },
+      "merceradvisors:5498927008": {
+        "education": "High School diploma with a Bachelor\u2019s degree highly preferred",
+        "skills": "Strong MS Word, Excel, and Outlook skills required; prior use of CRM system (Salesforce) a plus",
+        "compensation": "$29\u2014$33 USD"
+      },
+      "merceradvisors:5485544008": {
+        "education": "High School diploma with a Bachelor\u2019s degree highly preferred",
+        "skills": "Strong MS Word, Excel, and Outlook skills required; prior use of CRM system (Salesforce) a plus",
+        "compensation": "$27\u2014$31 USD"
+      },
+      "merceradvisors:5499932008": {
+        "education": "High School diploma with a Bachelor\u2019s degree highly preferred",
+        "skills": "Strong MS Word, Excel, and Outlook skills required; prior use of CRM system (Salesforce) a plus",
+        "compensation": "$31\u2014$36 USD"
+      },
+      "cambridgeassociates:JR0000483-1": {
+        "authorization": "Support and full sponsorship for professional designations such as CFA, CAIA, etc. (if not already obtained)",
+        "education": "Bachelor\u2019s degree (economics or business degree preferred but all courses of study accepted from motivated applicants) with a record of high academic achievement",
+        "skills": "Advanced skills in the MS Office suite programs (in particular PowerPoint, Excel and Word)"
+      },
+      "dimensional:2026-9132": {
+        "education": "Bachelor\u2019s degree, or equivalent, is preferred.",
+        "skills": "Strong Excel skills with the ability to manipulate large data sets."
+      },
+      "aqr:8373646": {
+        "education": "Bachelor's degree, with a preferred concentration in computer science, financial engineering or other related fields",
+        "compensation": "The salary range for this role is expected to be $225,000 to $245,000."
+      },
+      "oakmark:4735785006": {
+        "education": "2027 Summer - Investment Research MBA Internship",
+        "compensation": "$200,000\u2014$200,000 USD"
+      },
+      "ontarioteachers:7382": {
+        "education": "Bachelor's degree required or equivalent experience",
+        "skills": "Strong financial modelling and quantitative analysis skills, with advanced proficiency in Excel and PowerPoint",
+        "compensation": "The base salary range for this position ranges from USD $140,000 to $180,000.",
+        "schedule": "A flexible/hybrid work environment combining in-office collaboration and work from home."
+      },
+      "cambridgeassociates:JR0000508-1": {
+        "education": "Bachelor's or Master\u2019s degree (any major) with a record of high academic achievement from a reputable university in China or overseas",
+        "skills": "Proficient in Microsoft Word, Excel, and PowerPoint"
+      },
+      "fiera:JR-10994": {
+        "skills": "We are committed to building a purpose-driven, performance-oriented culture where our employees are supported to grow, contribute, and excel.",
+        "education": "Master\u2019s degree in finance, accounting, business, or a related field is an asset;",
+        "schedule": "Our workplace model includes 4 days a week in the office, Monday through Thursday.",
+        "compensation": "The salary range for this position is $75,000 - $125,000 and will vary based on the candidate experience."
+      },
+      "merceradvisors:5507990008": {
+        "education": "Bachelor\u2019s degree from an accredited institution strongly preferred (preferably Business, Economics, Accounting or Finance related)",
+        "skills": "Experience with Salesforce, Microsoft Excel, and Microsoft Access helpful",
+        "deadline": "Application Deadline: The initial deadline for applications is 01/15/2027.",
+        "compensation": "$25\u2014$29 USD"
+      },
+      "merceradvisors:5505316008": {
+        "education": "High School diploma with a Bachelor\u2019s degree highly preferred",
+        "skills": "Strong MS Word, Excel, and Outlook skills required; prior use of CRM system (Salesforce) a plus",
+        "compensation": "$25\u2014$29 USD"
+      },
+      "starmountain:4555469009": {
+        "education": "Currently pursuing a Bachelor\u2019s degree in Finance, Accounting, Quantitative Economics, Data Analytics, Business Analytics, Information Systems, or a related field.",
+        "skills": "Advanced proficiency in Microsoft Excel required."
+      },
+      "ares:R8811": {
+        "skills": "Supporting potential restructuring with detailed Excel financial models including cash flow analysis, and related capital structure re- structuring analysis",
+        "education": "Education: MBA or Equivalent degree"
+      },
+      "mangroup:5082551101": {
+        "education": "We welcome education levels from Bachelor\u2019s to PhD level.",
+        "skills": "Practical coding experience in a scripting language such as Python is preferred, though not essential"
+      },
+      "oakmark:4737230006": {
+        "compensation": "$100,000\u2014$100,000 USD"
+      },
+      "oakmark:4737464006": {
+        "education": "A current sophomore enrolled in a bachelor\u2019s with a focus on finance, economics, business, or a related field.",
+        "compensation": "$30\u2014$30 USD"
+      },
+      "alliancebernstein:R0020370-1": {
+        "skills": "Opportunity to use and develop diverse skill set including financial modeling, technology, writing, and presentations"
+      },
+      "alliancebernstein:R0018621": {
+        "skills": "The candidate should demonstrate proficiency in standard desktop applications (excel, word, outlook, etc.)."
+      },
+      "blackrock:R267431": {
+        "education": "A bachelor's degree or equivalent practical experience in finance, economics, computer science, engineering, mathematics, or a related discipline is preferred.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "blackrock:R267480": {
+        "skills": "Interest in automation, data and AI-enabled process improvement; SQL, Python or other analytical tooling is a plus rather than a requirement.",
+        "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "bmo:R260034407": {
+        "skills": "Advanced Microsoft Excel skills, including formulas, lookups, pivot tables, data comparisons and exception analysis.",
+        "compensation": "$45,000.00 - $100,000.00"
+      },
+      "bmo:R260034500": {
+        "compensation": "The expected base-pay range for this position is: $39,000.00 to $41,000.00."
+      },
+      "bmo:R260034235": {
+        "compensation": "$37,000.00 - $70,000.00"
+      },
+      "bmo:R260034362-1": {
+        "compensation": "$33,500.00 - $60,000.00"
+      },
+      "bmo:R260033189": {
+        "compensation": "$40,500.00 - $80,000.00"
+      },
+      "bmo:R260033067": {
+        "education": "The Summer Analyst program is designed for candidates between their third and fourth year of an undergraduate degree.",
+        "authorization": "You are a Canadian citizen, permanent resident of Canada, or an individual who is legally authorized to work in Canada and will not require sponsorship in the future"
+      },
+      "drweng:6821173": {
+        "education": "Bachelor\u2019s degree in Computer Science, Engineering, or related STEM field",
+        "skills": "Familiarity with scripting languages (e.g., Python, Bash, PowerShell) for basic automation tasks",
+        "compensation": "The annual base salary range for this position is $85,000 - $125,000, depending on the candidate\u2019s experience, qualifications, and relevant skill set."
+      },
+      "drweng:7650182": {
+        "skills": "Strong programming skills, with proficiency in Python for data analysis and machine learning.",
+        "education": "All levels welcome, from bachelor's to doctorate",
+        "compensation": "The annual base salary range for this position is $200,000 to $300,000 depending on the candidate\u2019s experience, qualifications, and relevant skill set."
+      },
+      "drweng:8030406": {
+        "education": "A degree in a technical discipline with a focus on statistics, machine learning, signal processing, optimization and control graduating between December 2026 and August 2027 (Bachelor\u2019s, Master\u2019s, PhD)",
+        "skills": "Expertise in programming using Python, R, MATLAB, or C++ for conducting research",
+        "compensation": "The annual base salary range for this position is $250,000 to $300,000 depending on the candidate\u2019s experience, qualifications, and relevant skill set."
+      },
+      "drweng:6362259": {
+        "education": "A bachelor\u2019s, master\u2019s, or PhD in mathematics, statistics, physics, engineering, computer science or related field"
+      },
+      "drweng:8258225": {
+        "skills": "Fluency in Python and experience working with large-scale financial datasets.",
+        "compensation": "The annual base salary range for this position is $150,000 to $250,000 depending on the candidate\u2019s experience, qualifications, and relevant skill set."
+      },
+      "drweng:7228276": {
+        "skills": "Strong programming skills in Python; experience with SQL and distributed data environments.",
+        "education": "Advanced degree (PhD/MSc) in Mathematics, Physics, Statistics, Computer Science, or related quantitative discipline."
+      },
+      "drweng:7276024": {
+        "education": "PhD (or exceptional MSc) in ML, Computer Science, or related field."
+      },
+      "drweng:8256366": {
+        "skills": "Strong programming skills, particularly in Python",
+        "compensation": "The annual base salary range for this position is $200,000 to $300,000 depending on the candidate\u2019s experience, qualifications, and relevant skill set."
+      },
+      "drweng:7957756": {
+        "education": "Are pursuing a Bachelor\u2019s, Master\u2019s or PhD in a technical discipline with a focus on Statistics, Optimisation, Machine Learning, Artificial Intelligence, Quantitative Finance or related fields graduating between December 2027 and October 2028",
+        "skills": "Proficiency in Python programming experience using the Python machine learning stack: numpy, pandas, scikit-learn, etc."
+      },
+      "drweng:7818540": {
+        "education": "Are pursuing a Bachelor\u2019s, Master\u2019s or PhD in a technical discipline with a focus on Statistics, Optimization, Machine Learning, Artificial Intelligence, Quantitative Finance or related fields graduating between December 2027 and August 2028",
+        "skills": "Proficiency in Python programming experience using the Python machine learning stack: numpy, pandas, scikit-learn, etc.",
+        "compensation": "The annual base salary range for this position is $250,000 to $300,000 depending on the candidate\u2019s experience, qualifications, and relevant skill set."
+      },
+      "drweng:8168988": {
+        "education": "Bachelor\u2019s Degree in Computer Science, Engineering, or related STEM field",
+        "skills": "Familiarity with scripting languages (e.g., Python, Bash, PowerShell) for basic automation tasks"
+      },
+      "fidelity:2137997": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "education": "Bachelor's degree in data analytics or equivalent experience",
+        "skills": "Experience with analytical and visualization tools such as Power BI or Tableau; experience with SQL and/or Snowflake is a plus.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2139828": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2139032-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2139311": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2139458": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2139605": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2139626": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2138893": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles."
+      },
+      "fidelity:2139169": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "fidelity:2138653-1": {
+        "education": "Bachelor's Degree preferred.",
+        "skills": "Tableau knowledge is an advantage but not required."
+      },
+      "fidelity:2139025-1": {
+        "authorization": "Fidelity will not provide immigration sponsorship for this position.",
+        "schedule": "This transition does not apply to fully remote roles.",
+        "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
+      },
+      "manulife:JR26120637": {
+        "skills": "Strong proficiency in Excel, PowerPoint."
+      },
+      "northerntrust:R164613": {
+        "skills": "Use provided applications (Salesforce, Outlook, Adobe, Excel, Word) effectively to support daily work",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "northerntrust:R164705": {
+        "education": "Expected to have or be pursuing professional designations including CFP\u00ae, CPA, JD, MBA and similar evidence of advanced learning and professional qualification.",
+        "skills": "Highly proficient in Excel and PowerPoint; Proficient in Outlook, Word, Adobe Acrobat, and Visio.",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "northerntrust:R162979-1": {
+        "authorization": "Work Authorization"
+      },
+      "northerntrust:R164676": {
+        "education": "College or university degree preferred and/or relevant work experience",
+        "authorization": "Applicants must be authorized to work in the U.S. without the need for employment-based visa sponsorship now or in the future."
+      },
+      "optiverus:8478446002": {
+        "skills": "Comfortable working with data; experience with Python or similar languages is beneficial",
+        "authorization": "Guided relocation, a competitive relocation package and visa sponsorship where necessary."
+      },
+      "optiverus:8450287002": {
+        "skills": "Possess programming experience in any language (C, C++, Python, Basic, JAVA, etc.)."
+      },
+      "optiverus:8901997002": {
+        "education": "Bachelor\u2019s or Master\u2019s university student, graduating in 2029.",
+        "skills": "Programming experience in any language (C, C++, Python, JAVA, etc.), ideally with a preference towards Python."
+      },
+      "optiverus:8901902002": {
+        "education": "PhD student, who will graduate during 2029.",
+        "skills": "Programming experience in any language (C, C++, Python, JAVA, etc.), ideally with a preference towards Python."
+      },
+      "optiverus:8451762002": {
+        "education": "Through hands-on workshops, technical discussions, and direct exposure to our researchers and traders, you\u2019ll gain insight into how research is applied at Optiver and how PhD students transition successfully into industry.",
+        "authorization": "Optiver is supportive of US immigration sponsorship for this role.",
+        "compensation": "$200,000\u2014$200,000 USD"
+      },
+      "optiverus:8451764002": {
+        "education": "Through hands-on workshops, technical discussions, and direct exposure to our researchers and traders, you\u2019ll gain insight into how research is applied at Optiver and how PhD students transition successfully into industry.",
+        "authorization": "Optiver is supportive of US immigration sponsorship for this role.",
+        "compensation": "$200,000\u2014$200,000 USD"
+      },
+      "optiverus:8451763002": {
+        "education": "Through hands-on workshops, technical discussions, and direct exposure to our researchers and traders, you\u2019ll gain insight into how research is applied at Optiver and how PhD students transition successfully into industry.",
+        "authorization": "Optiver is supportive of US immigration sponsorship for this role."
+      },
+      "optiverus:8938591002": {
+        "skills": "Python or similar tools to work with market data and can collaborate on production trading systems",
+        "education": "A postgraduate degree in mathematics, statistics, physics, computer science, engineering or a related quantitative field is preferred, particularly a PhD",
+        "compensation": "$200,000\u2014$200,000 USD"
+      },
+      "optiverus:8637635002": {
+        "education": "You hold a bachelor's or advanced degree in a quantitative discipline such as mathematics, statistics, physics, engineering, computer science, economics, or a related field",
+        "skills": "You are proficient in Python and comfortable using code to analyze data, automate processes, and develop analytical tools",
+        "compensation": "$97,500\u2014$121,500 USD"
+      },
+      "optiverus:8984785002": {
+        "skills": "Experience or strong interest with Python, SQL and AI"
+      },
+      "pdtpartners:82459": {
+        "education": "Experience Required: Entry-level (PhD Program) or Experienced (Postdoc, Faculty, Scientific Lab)",
+        "skills": "Individuals interested in conducting innovative research with real-world impact seem to enjoy and excel at the types of problems we like to solve."
+      },
+      "pdtpartners:8263031": {
+        "education": "Eligibility: Current PhD or Postdoc in Math, Science, Engineering and other relevant disciplines who are eligible for full-time roles starting in 2027 - 2029.",
+        "skills": "Technically strong, with programming experience in (Python, R, Matlab, C++) and a genuine interest and experience in working with technology and large data sets",
+        "authorization": "We welcome applications from all qualified candidates, including international students authorized to work under CPT or OPT."
+      },
+      "pgim:R-125586-2": {
+        "schedule": "This position is based in our office in Newark, NJ and will follow a hybrid schedule.",
+        "compensation": "The salary range for this role is from $65,000 to $70,000."
+      },
+      "pgim:R-125517-1": {
+        "schedule": "Associate Manager, Investment Operations | iRisk Data Integrity | PGIM Global Services (Letterkenny, Ireland / Hybrid 2 days a week in the office in Letterkenny)",
+        "skills": "Grow technical skills with reporting requests and ad hoc inquiries using tools such as iRisk, Excel, Tableau, Cognos and related systems",
+        "education": "Bachelor\u2019s degree in Finance, Business, Economics, Accounting, Information Systems or a related field"
+      },
+      "pgim:R-125527-1": {
+        "skills": "PC skills with strong knowledge of Excel and Outlook"
+      },
+      "pgim:R-125523-1": {
+        "schedule": "This role is a hybrid work arrangement requiring working in our Newark, NJ office 3 days a week.",
+        "education": "Bachelor\u2019s Degree Required: Majors include Finance, Accounting, and/or Economics, and a minimum GPA of 3.0",
+        "skills": "Proficient in MS Office applications (Excel, Word, PowerPoint)",
+        "compensation": "The salary range for this role is from $90,000 to $100,000."
+      },
+      "schonfeld:8485266": {
+        "skills": "Excellent Python programming skills"
+      },
+      "schonfeld:8498386": {
+        "education": "Pursuing a Bachelor\u2019s, Master's or PhD in a quantitative field."
+      },
+      "schonfeld:8244307": {
+        "skills": "Design and deploy AI-assisted data tools using agent skills and Python libraries that enable non-technical stakeholders to query complex data through natural language",
+        "education": "Currently pursuing a Bachelor\u2019s or Master\u2019s degree in Computer Science, Data Science, Engineering, Mathematics, Finance, or a related quantitative field (with \u2264 1 year left in your program)."
+      },
+      "schonfeld:7402926": {
+        "skills": "Strong coding skills in Python and databases"
+      },
+      "squarepointcapital:8209423": {
+        "skills": "Must have at least one (1) year of employment experience with each of the following required skills: Modeling using Python; Supply and Demand Modeling for Cushing, Canada, and USGC Crude; Curating, analyzing, transforming, storing, and documenting unique data sets for the purposes of supply and demand construction; and applying Quantitative standards to research and documenting results",
+        "education": "Requirements: Must have a minimum of a Master\u2019s degree or foreign equivalent in Financial Engineering and 1 year of experience as a Graduate Quantitative Researcher, Junior Fundamental Analyst, or related position for an investment/asset management organization."
+      },
+      "statestreet:R-801931": {
+        "skills": "Experience in writing SQL is desired"
+      },
+      "statestreet:R-802004": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-802323-2": {
+        "skills": "Investigate and resolve client data issues using Middle Office systems, including SQL for research, analysis, and data tracking.",
+        "education": "Graduate or Master\u2019s degree preferred"
+      },
+      "statestreet:R-802008": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-802007": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-795661-1": {
+        "education": "Bachelor's degree with emphasis in finance, accounting, or economics or equivalent work experience in finance or accounting",
+        "schedule": "Hybrid - 3 days a week in Office.",
+        "compensation": "$41,600 - $66,560 Annual"
+      },
+      "statestreet:R-795660-1": {
+        "education": "Bachelor's degree with emphasis in finance, accounting, or economics or equivalent work experience in finance or accounting",
+        "schedule": "Hybrid - 3 days a week in Office.",
+        "compensation": "$41,600 - $66,560 Annual"
+      },
+      "statestreet:R-802006": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-802005": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-802000": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-801993": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "statestreet:R-801991": {
+        "education": "Bachelor\u2019s degree.",
+        "skills": "Strong skills in MS excel and other Microsoft Office applications."
+      },
+      "tiaa:R261200130-1": {
+        "skills": "Microsoft Office - Excel, Word and PowerPoint proficiency required.",
+        "schedule": "Hybrid Flex"
+      },
+      "vanguard:184615": {
+        "authorization": "Vanguard is not offering visa sponsorship for this position."
+      },
+      "vanguard:184559": {
+        "education": "A bachelor\u2019s degree or equivalent experience that showcases your ability to learn and lead.",
+        "authorization": "Vanguard is not offering visa sponsorship for this position."
+      },
+      "vanguard:184496": {
+        "skills": "Software used throughout the working day and on ad hoc projects includes Microsoft Office (Excel, PowerPoint, Visio, Word, Power BI), Tableau, and trading and portfolio management systems.",
+        "education": "Applicants should be penultimate year undergraduate or graduate students.",
+        "authorization": "Applicants must have the right to work in the UK and not require visa sponsorship to be eligible for Vanguard\u2019s internship programme."
+      },
+      "vestwell:8211079003": {
+        "skills": "Strong technical proficiency using Excel and process management tools",
+        "compensation": "The expected base salary range for this position is $65K - $70K base.",
+        "schedule": "Our hybrid work model offers flexibility while providing access to our collaborative offices in Midtown Manhattan, Austin, King of Prussia, and Scottsdale."
+      },
+      "worldquant:4709490006": {
+        "skills": "Reasonable proficiency in SQL and UNIX will be desirable, but not mandatory."
+      },
+      "worldquant:4232927006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++"
+      },
+      "worldquant:4232921006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++"
+      },
+      "worldquant:4086725006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++",
+        "compensation": "The Base Pay Range For This Position Is $150,000 \u2013 $200,000 USD."
+      },
+      "worldquant:4232960006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++"
+      },
+      "worldquant:4077160006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++",
+        "compensation": "The Base Pay Range For This Position Is $150,000 \u2013 $200,000 USD."
+      },
+      "worldquant:4232956006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++"
+      },
+      "worldquant:4069499006": {
+        "skills": "Proficiency in C/C++ or Python or in other programming languages"
+      },
+      "worldquant:4069466006": {
+        "education": "Pursuing a B.S., M.S. or Ph.D. degree from a leading university in related fields (e.g.",
+        "skills": "C++, python, etc.; familiar with systems like Linux/Unix"
+      },
+      "worldquant:4069478006": {
+        "education": "PhD. or M.S. degree from a leading university in a quantitative or highly analytical field (e.g."
+      },
+      "worldquant:4673030006": {
+        "education": "Bachelor's (Hons), Master's or PhD degree in in a highly quantitative or highly analytical field e.g.",
+        "skills": "Be competent in a programming language (Python, Unix)"
+      },
+      "worldquant:4069484006": {
+        "education": "Degree (BEng, MSc and PhD) from a top university in a field, such as: Mathematics, Computer Science, Physics, Electrical engineering or equivalent",
+        "skills": "Programming skills \u2013 C++ and Python predominantly, but newer skills welcomed too"
+      },
+      "worldquant:4069492006": {
+        "skills": "Solid programming skills (C++ and/or Python);",
+        "education": "Strong record of academic achievement (PhD or equivalent experience, scientific publications, conference presentations, grants or awards);"
+      },
+      "worldquant:4715001006": {
+        "education": "Ph.D. or M.S. degree from a leading university in a quantitative or highly analytical field (e.g. \u2013 Electrical Engineering, Physics, Computer Science, Mathematics, Financial Engineering)",
+        "skills": "Demonstrated ability to program in Python and C/C++ on a Unix/Linux platform"
+      },
+      "worldquant:4372598006": {
+        "education": "Degree (BEng, MSc and PhD) from a top university in a field, such as: Mathematics, Computer Science, Physics, Electrical engineering, Financial Engineering that is highly analytical or equivalent",
+        "skills": "Expertise in the typical quantitative research toolkit: data processing, modeling, and visualization in python, R, or C++"
+      },
+      "worldquant:4084570006": {
+        "education": "Pursuing a B.S., M.S. or Ph.D. degree from a leading university in related fields (e.g.",
+        "skills": "C++, python, etc.; familiar with systems like Linux/Unix"
+      },
+      "worldquant:4697238006": {
+        "education": "The role: The Security Master supports research and collaborates with select front-office and execution teams across WorldQuant.",
+        "skills": "Experience with SQL (Joins across multiple tables, common table expressions, temporary tables, aggregate functions, case statements, ad-hoc loading of files into the database)."
+      },
+      "worldquant:4730267006": {
+        "education": "The role: The Security Master supports research and collaborates with select front-office and execution teams across WorldQuant.",
+        "skills": "Experience with SQL (Joins across multiple tables, common table expressions, temporary tables, aggregate functions, case statements, ad-hoc loading of files into the database)."
+      },
+      "worldquant:4411997006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++"
+      },
+      "worldquant:4373285006": {
+        "skills": "Strong programming skills in mainstream quant programming languages, such as Python and C++"
+      }
+    },
+    "locations": {
+      "alliancebernstein:R0020063-2": "texas",
+      "apollo:R255154-1": "texas",
+      "apollo:R255073-2": "texas",
+      "apollo:R255144": "texas",
+      "blackrock:R265846": "texas",
+      "dimensional:2026-9105-1": "texas",
+      "dimensional:2026-9088": "texas",
+      "dimensional:2026-9106-1": "texas",
+      "dimensional:2026-8645": "texas",
+      "dimensional:2026-8981": "texas",
+      "dimensional:2026-8906": "texas",
+      "dimensional:2026-8986-1": "texas",
+      "dimensional:2026-8875": "texas",
+      "dimensional:2026-9026": "texas",
+      "dimensional:2026-9032": "texas",
+      "dimensional:2026-9097": "texas",
+      "dimensional:2024-7861": "texas",
+      "dimensional:2026-8760": "texas",
+      "dimensional:2026-9044": "texas",
+      "dimensional:2026-9002": "texas",
+      "dimensional:2026-9003": "texas",
+      "dimensional:2026-8997": "texas",
+      "dimensional:2026-8999": "texas",
+      "dimensional:2026-8985-1": "texas",
+      "dimensional:2026-8957": "texas",
+      "dimensional:2026-8865": "texas",
+      "fidelity:2137058": "texas",
+      "fidelity:2135017": "texas",
+      "fidelity:2137632": "texas",
+      "fidelity:2136406": "texas",
+      "fidelity:2135064-1": "texas",
+      "fidelity:2137112": "texas",
+      "fidelity:2133843": "texas",
+      "fidelity:2137150-1": "texas",
+      "fidelity:2134787": "remote",
+      "fidelity:2137458": "texas",
+      "fidelity:2137144": "texas",
+      "fidelity:2132917": "texas",
+      "fidelity:2133444-1": "texas",
+      "fidelity:2135012": "texas",
+      "fidelity:2136594": "texas",
+      "fidelity:2134254-2": "texas",
+      "fidelity:2132692-1": "texas",
+      "fidelity:2135659": "texas",
+      "fidelity:2136037": "texas",
+      "fidelity:2136397": "texas",
+      "fidelity:2136461": "texas",
+      "fidelity:2134733": "texas",
+      "fidelity:2136596": "texas",
+      "fidelity:2132740-2": "texas",
+      "fidelity:2136788": "texas",
+      "fidelity:2136574": "texas",
+      "fidelity:2133429": "texas",
+      "fidelity:2132393": "texas",
+      "fidelity:2127652-1": "texas",
+      "fidelity:2069067-2": "texas",
+      "fidelity:2130907": "texas",
+      "fidelity:2116707": "texas",
+      "fidelity:2108390": "texas",
+      "fidelity:2127334": "texas",
+      "fidelity:2132155": "texas",
+      "fidelity:2131507": "texas",
+      "fidelity:2133913-1": "texas",
+      "fidelity:2134599": "texas",
+      "fidelity:2134662": "texas",
+      "fidelity:2135356": "texas",
+      "fidelity:2135367": "texas",
+      "fidelity:2135195": "texas",
+      "fidelity:2135120": "texas",
+      "hartford:R2627595": "remote",
+      "invesco:R-14755-1": "texas",
+      "invesco:R-10779": "texas",
+      "janestreet:8786447002": "texas",
+      "mangroup:4950564101": "texas",
+      "thrivent:REQ-42082": "texas",
+      "thrivent:REQ-42078": "texas",
+      "thrivent:REQ-48454-1": "texas",
+      "thrivent:REQ-42093": "texas",
+      "thrivent:REQ-42090": "texas",
+      "thrivent:REQ-47833": "texas",
+      "thrivent:REQ-42079": "texas",
+      "thrivent:REQ-46631": "texas",
+      "thrivent:REQ-46007": "texas",
+      "thrivent:REQ-42185": "texas",
+      "thrivent:REQ-42059": "texas",
+      "tiaa:R260900074-2": "texas",
+      "tiaa:R260800266-1": "texas",
+      "tiaa:R260200243-2": "texas",
+      "tpg:8008733003": "texas",
+      "vanguard:183506": "texas",
+      "vanguard:183505": "texas",
+      "vanguard:183500": "texas",
+      "vanguard:183289": "texas",
+      "vanguard:180947": "texas",
+      "vanguard:180949": "texas",
+      "vanguard:181846": "texas",
+      "vanguard:181851": "texas",
+      "vanguard:180882": "texas",
+      "alliancebernstein:R0020217-2": "texas",
+      "bmo:R260028611": "texas",
+      "compound:de2f93f8-83ad-488a-9dd5-c3ac366418fe": "remote",
+      "compound:1865cf9f-6b1c-46ad-a876-5359fea21fbf": "remote",
+      "compound:ea671c11-4246-422a-95d7-6b021f163dd0": "remote",
+      "compound:1caa5504-4ce0-4664-a626-3bd922663e08": "remote",
+      "dimensional:2026-9113": "texas",
+      "epwealth:c4442772-9ca0-4ed9-aa9e-6bdce8ecca4b": "remote",
+      "epwealth:480e381d-2d45-445f-88f8-7fe5f93f53f7": "remote",
+      "fidelity:2137341-1": "texas",
+      "fidelity:2135284-2": "texas",
+      "fidelity:2137731": "texas",
+      "fidelity:2137738": "texas",
+      "fidelity:2137712": "texas",
+      "fidelity:2137730": "texas",
+      "fidelity:2137728": "texas",
+      "fidelity:2137729": "texas",
+      "fidelity:2137708": "texas",
+      "fidelity:2137710-1": "texas",
+      "fidelity:2137707": "texas",
+      "fidelity:2137721": "texas",
+      "fidelity:2137711-1": "texas",
+      "fidelity:2137735": "texas",
+      "fidelity:2137724": "texas",
+      "fidelity:2137736": "texas",
+      "hartford:R2627627": "remote",
+      "icapital:8753584002": "remote",
+      "icapital:8532476002": "remote",
+      "icapital:8753622002": "remote",
+      "icapital:8753606002": "remote",
+      "merceradvisors:5442069008": "remote",
+      "merceradvisors:5379230008": "remote",
+      "merceradvisors:5213469008": "remote",
+      "merceradvisors:5379237008": "remote",
+      "merceradvisors:5452310008": "remote",
+      "merceradvisors:5468397008": "remote",
+      "merceradvisors:5044611008": "remote",
+      "merceradvisors:5323569008": "remote",
+      "northerntrust:R163596": "texas",
+      "northerntrust:R163183": "texas",
+      "northerntrust:R147303": "texas",
+      "northerntrust:R161331": "texas",
+      "northerntrust:R158576": "texas",
+      "northerntrust:R160740": "texas",
+      "northerntrust:R159049-1": "texas",
+      "northerntrust:R159227": "texas",
+      "pgim:R-125270-2": "texas",
+      "pimco:R107078": "texas",
+      "pimco:R107065": "texas",
+      "pimco:R107032-1": "texas",
+      "pimco:R106791": "texas",
+      "pimco:R106745": "texas",
+      "texaspsf:JR100119": "texas",
+      "texaspsf:JR100116": "texas",
+      "vanguard:183728": "texas",
+      "vanguard:183712": "texas",
+      "apollo:R255296-2": "texas",
+      "fidelity:2137162": "texas",
+      "fidelity:2137145": "texas",
+      "merceradvisors:5457435008": "remote",
+      "epwealth:948f442e-6847-4dd2-bfc8-29fc84402cdb": "remote",
+      "fidelity:2134545": "texas",
+      "fidelity:2136821": "texas",
+      "northerntrust:R161528-1": "texas",
+      "vanguard:183751": "texas",
+      "pimco:R107089": "texas",
+      "tiaa:R260300758-2": "texas",
+      "tiaa:R261000303-2": "texas",
+      "fidelity:2137394-1": "texas",
+      "fidelity:2137387-1": "texas",
+      "fidelity:2136101": "texas",
+      "fidelity:2137610": "texas",
+      "fidelity:2137611": "texas",
+      "dimensional:2026-9118": "texas",
+      "fidelity:2137950": "texas",
+      "fidelity:2137606": "texas",
+      "merceradvisors:5480433008": "remote",
+      "merceradvisors:5473222008": "remote",
+      "merceradvisors:5473250008": "remote",
+      "vanguard:183916": "texas",
+      "apollo:R255343-1": "texas",
+      "northerntrust:R164017": "texas",
+      "dimensional:2026-9120": "texas",
+      "fidelity:2138014-1": "texas",
+      "merceradvisors:5485646008": "remote",
+      "fidelity:2138300": "texas",
+      "fidelity:2138360": "texas",
+      "fidelity:2138289-1": "texas",
+      "fidelity:2138305": "texas",
+      "fidelity:2138307": "texas",
+      "fidelity:2138365": "texas",
+      "fidelity:2138273": "texas",
+      "fidelity:2138586": "texas",
+      "fidelity:2134205-1": "texas",
+      "fidelity:2138023": "remote",
+      "hartford:R2627786": "texas",
+      "pgim:R-125455-2": "texas",
+      "fidelity:2138623": "texas",
+      "fidelity:2137902-1": "texas",
+      "fidelity:2138432": "texas",
+      "fidelity:2137850": "remote",
+      "hartford:R2627868": "remote",
+      "vanguard:183827": "texas",
+      "merceradvisors:5491473008": "remote",
+      "merceradvisors:5180068008": "remote",
+      "merceradvisors:5491452008": "remote",
+      "merceradvisors:5491443008": "remote",
+      "merceradvisors:5491499008": "remote",
+      "merceradvisors:5491454008": "remote",
+      "alliancebernstein:R0020273-2": "texas",
+      "fidelity:2137989": "remote",
+      "merceradvisors:5485586008": "remote",
+      "merceradvisors:5499930008": "remote",
+      "merceradvisors:5497962008": "remote",
+      "merceradvisors:5504212008": "texas",
+      "merceradvisors:5501696008": "remote",
+      "merceradvisors:5499308008": "remote",
+      "merceradvisors:5501709008": "remote",
+      "merceradvisors:5501649008": "remote",
+      "dimensional:2026-8931-1": "texas",
+      "merceradvisors:5505303008": "texas",
+      "cais:8971009002": "texas",
+      "merceradvisors:5506851008": "texas",
+      "merceradvisors:5507320008": "remote",
+      "choreo:4764205005": "remote",
+      "choreo:4764204005": "remote",
+      "epwealth:3e65fd59-0081-4f24-860c-a307bbf560c1": "texas",
+      "merceradvisors:5508649008": "remote",
+      "merceradvisors:5507990008": "remote",
+      "merceradvisors:5464798008": "remote",
+      "merceradvisors:5509288008": "remote",
+      "merceradvisors:5505316008": "texas",
+      "merceradvisors:5509392008": "remote",
+      "alliancebernstein:R0020439-2": "texas",
+      "alliancebernstein:R0020498-2": "texas",
+      "apollo:R255406": "texas",
+      "bmo:R260034388": "texas",
+      "dimensional:2026-9136-1": "texas",
+      "drweng:8337809": "texas",
+      "drweng:8488507": "texas",
+      "drweng:8333973": "texas",
+      "fidelity:2139704": "texas",
+      "fidelity:2138457": "texas",
+      "fidelity:2139088-1": "texas",
+      "fidelity:2139261": "texas",
+      "fidelity:2138729": "texas",
+      "fidelity:2131735-2": "texas",
+      "fidelity:2139032-1": "texas",
+      "fidelity:2139464": "texas",
+      "fidelity:2137954": "texas",
+      "fidelity:2136589-4": "texas",
+      "fidelity:2138612-1": "texas",
+      "fidelity:2139615-1": "texas",
+      "fidelity:2139711": "texas",
+      "fidelity:2139694": "texas",
+      "fidelity:2139691": "texas",
+      "fidelity:2139622": "texas",
+      "fidelity:2139669": "texas",
+      "fidelity:2139702": "texas",
+      "fidelity:2139644": "texas",
+      "fidelity:2139703": "texas",
+      "fidelity:2139643": "texas",
+      "fidelity:2138646-1": "texas",
+      "fidelity:2139079": "texas",
+      "fidelity:2139446": "texas",
+      "fidelity:2139838-1": "texas",
+      "fidelity:2138971": "texas",
+      "fidelity:2138525": "texas",
+      "fidelity:2139084": "texas",
+      "fidelity:2139831": "texas",
+      "fidelity:2137898-2": "texas",
+      "fidelity:2139240": "texas",
+      "fidelity:2139236": "texas",
+      "fidelity:2135561": "texas",
+      "fidelity:2138794": "texas",
+      "fidelity:2138557-1": "texas",
+      "fidelity:2139038": "texas",
+      "fidelity:2131111-1": "texas",
+      "fidelity:2138508-1": "texas",
+      "fidelity:2138290-5": "texas",
+      "fidelity:2138382": "texas",
+      "fidelity:2134696-1": "texas",
+      "fidelity:2137903-1": "texas",
+      "fidelity:2137868": "texas",
+      "fidelity:2138793": "texas",
+      "fidelity:2138792": "texas",
+      "invesco:R-16399": "texas",
+      "invesco:R-16392": "texas",
+      "invesco:R-16145-1": "texas",
+      "invesco:R-16285": "texas",
+      "invesco:R-15938-2": "texas",
+      "invesco:R-16153-1": "texas",
+      "northerntrust:R164774": "texas",
+      "northerntrust:R164289": "texas",
+      "northerntrust:R164014": "texas",
+      "optiverus:8375550002": "texas",
+      "optiverus:8451763002": "texas",
+      "optiverus:8538808002": "texas",
+      "optiverus:8521309002": "texas",
+      "optiverus:8925970002": "texas",
+      "optiverus:8142708002": "texas",
+      "optiverus:8911705002": "texas",
+      "pimco:R107148": "texas",
+      "squarepointcapital:8209423": "texas",
+      "thrivent:REQ-49293": "texas",
+      "tiaa:R260400312-2": "texas",
+      "tiaa:R261200079-1": "texas",
+      "tiaa:R261200078-1": "texas",
+      "tiaa:R260700338-1": "texas",
+      "vestwell:8039992003": "texas",
+      "vestwell:8225680003": "texas",
+      "vestwell:8196645003": "texas",
+      "vestwell:8211079003": "texas",
+      "vestwell:7997292003": "texas",
+      "vestwell:7627350003": "texas",
+      "vestwell:7998579003": "texas",
+      "vestwell:7787416003": "texas",
+      "vestwell:8239078003": "texas",
+      "vestwell:8239044003": "texas",
+      "vestwell:8046106003": "texas",
+      "vestwell:8210979003": "texas",
+      "vestwell:6212756003": "texas",
+      "vestwell:8217068003": "texas",
+      "vestwell:8217070003": "texas",
+      "vestwell:7807481003": "texas",
+      "vestwell:8039396003": "texas",
+      "vestwell:8203901003": "texas",
+      "vestwell:8028005003": "texas",
+      "vestwell:7787114003": "texas",
+      "vestwell:7997331003": "texas",
+      "vestwell:8208700003": "texas",
+      "vestwell:8215501003": "texas",
+      "vestwell:8209319003": "texas",
+      "vestwell:8196625003": "texas",
+      "vestwell:8208657003": "texas",
+      "vestwell:8079065003": "texas"
+    }
+  }
 }
