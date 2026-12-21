@@ -14,7 +14,7 @@ import {
   number,
   showError,
   mount,
-} from "./common.js?v=20";
+} from "./common.js?v=21";
 
 const params = new URLSearchParams(location.search);
 const modes = ["role", "all", "shortlist", "matches"];

@@ -69,7 +69,9 @@ successfully on `main`. An hourly backup recovers delayed events and transient
 delivery failures. The script independently verifies the data timestamp falls
 within a completed successful daily run, reads status and history at one fixed
 commit, requires current successful source checks and rejects snapshots older
-than 36 hours.
+than 36 hours. It verifies the history checksum, counts and ranked matches
+against the public snapshot before preparing the email. The two additional
+daily recovery checks leave the one-digest-per-day rule in place.
 
 One digest is allowed per UTC **data-update date**, including when the backup
 collection succeeds the same day. Existing sent dates and posting IDs were
@@ -103,7 +105,13 @@ The exact outgoing request and a sending reservation are pushed to private
 history **before** the provider is called. After provider acceptance, its
 message ID is saved and pushed. A failed pre-send push prevents sending.
 
-Retries use an identical request and a stable per-day idempotency key. Resend
+Before contacting Resend, the worker checks the selected posting IDs, subject,
+HTML and plain text against the reservation. On retry it also reconstructs the
+expected idempotency key from the date, recipient and edition. A changed key
+or request stops delivery. A dry run for an unsent edition renders and checks
+the provider payload in a temporary directory without sending mail.
+
+Resend
 retains these keys for 24 hours, so automatic recovery is limited to 23 hours.
 If a response or receipt push is uncertain, the next workflow safely recovers
 the same provider ID inside that window. An older unresolved attempt stops

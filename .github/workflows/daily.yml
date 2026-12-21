@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '23 12 * * *'
     - cron: '23 20 * * *'
+    # Check only missing boards between and after the two complete scans.
+    - cron: '23 16,22 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,30 +22,63 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python watcher.py collect
-      - run: |
+      - name: Collect and verify the snapshot
+        id: snapshot
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          options=()
+          if [[ "$SCHEDULE" == "23 16,22 * * *" ]]; then
+            options+=(--repair)
+          fi
+          python watcher.py collect "${options[@]}"
+          python snapshot.py
+          if ! git diff --quiet -- data/status.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit the validated generation
+        if: steps.snapshot.outputs.changed == 'true'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/raw data/history.csv data/status.json data/feed.xml
-          git diff --cached --quiet || git commit -m "Daily snapshot $(date -u +%F)"
-          git pull --rebase origin main
-          git push
+          git commit -m "Daily snapshot $(date -u +%F)"
+          for delay in 0 10 30; do
+            sleep "$delay"
+            git pull --rebase origin main
+            python snapshot.py
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
       # Commits made with GITHUB_TOKEN do not trigger push workflows.
-      - name: Publish the snapshot
+      - name: Publish the snapshot or recover a missed deployment
+        continue-on-error: true
+        timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.snapshot.outputs.changed }}
         run: |
+          if [[ "$CHANGED" != "true" ]]; then
+            # A no-op repair is also a chance to catch up after a failed deploy.
+            if curl -fsS --max-time 15 "https://hutch2064.github.io/job-watcher/data/status.json?check=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/live.json" &&
+              cmp -s "$RUNNER_TEMP/live.json" data/status.json; then
+              exit 0
+            fi
+          fi
           for delay in 0 10 30; do
             sleep "$delay"
             if gh workflow run pages.yml --ref main; then exit 0; fi
           done
+          echo "::warning::Pages did not accept the update. The next check will retry."
           exit 1
       - name: Trigger browser checks
+        if: steps.snapshot.outputs.changed == 'true'
         continue-on-error: true
         run: gh workflow run test.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Update the separate issue report
+        if: steps.snapshot.outputs.changed == 'true'
         continue-on-error: true
         timeout-minutes: 4
         run: python issues.py

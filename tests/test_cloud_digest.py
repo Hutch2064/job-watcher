@@ -387,3 +387,33 @@ def test_a_later_day_still_includes_open_roles_after_all_were_emailed(outbox):
     assert execute(outbox, send=send)["job_count"] == 10
     assert captured[0]["html"].count("Previously emailed · Still open") == 10
     assert "No qualifying matches" not in captured[0]["text"]
+
+
+def test_retry_with_an_altered_provider_key_is_blocked(outbox):
+    def interrupted(*args):
+        raise RuntimeError("Uncertain delivery")
+
+    with pytest.raises(RuntimeError, match="Uncertain"):
+        execute(outbox, send=interrupted)
+    path = outbox / "provider.json"
+    envelope = json.loads(path.read_text())
+    envelope["idempotency_key"] += "/second"
+    path.write_text(json.dumps(envelope))
+    with pytest.raises(ValueError, match="Retry content changed"):
+        execute(outbox, send=lambda *args: pytest.fail("duplicate send"))
+
+
+@pytest.mark.parametrize("file", ["delivery.json", "state.json", "selection.json"])
+def test_delivery_requires_the_exact_reserved_message_and_job_ids(outbox, file):
+    digest.prepare(outbox, RECIPIENT, update())
+    path = outbox / file
+    data = json.loads(path.read_text())
+    if file == "delivery.json":
+        data["payload"]["parts"][1]["body"]["content"] += "unreserved"
+    elif file == "selection.json":
+        data["jobs"][0]["posting_id"] = "a:unreserved"
+    else:
+        data["pending"]["job_ids"].pop()
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="reservation"):
+        execute(outbox, send=lambda *args: pytest.fail("changed message"))

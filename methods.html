@@ -21,7 +21,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=20" />
+    <link rel="stylesheet" href="style.css?v=21" />
     <title>Methods | Fieldnote Jobs</title>
   </head>
   <body>
@@ -108,11 +108,23 @@
         <section>
           <h2>Freshness and coverage</h2>
           <p>
+            Full checks are scheduled for 12:23 and 20:23 UTC. At 16:23 and
+            22:23 UTC, Fieldnote retries boards that could not be verified.
+            A retry keeps the original check time for boards that already
+            succeeded. See <a href="index.html#coverage">board coverage</a>
+            for individual results.
+          </p>
+          <p>
             A failed or unusually small board check preserves the last
             observations. These are hidden by default and labeled with the last
             date seen in saved jobs and the unverified filter. Only a successful
             snapshot can mark a posting removed. A board may have a complete
             listing and partial details.
+          </p>
+          <p>
+            If the latest update is unavailable, Fieldnote shows the date and
+            time of the last verified copy on this device. A warning also
+            appears when the data is more than 36 hours old.
           </p>
           <p>
             All dates use UTC except personal follow-ups. First seen is when
@@ -153,7 +165,7 @@
       <a href="data/feed.xml">open the RSS feed</a>.</noscript
     >
     <script type="module">
-      import { mount } from "./common.js?v=20";
+      import { mount } from "./common.js?v=21";
       mount("methods");
     </script>
   </body>

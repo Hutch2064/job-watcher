@@ -105,19 +105,25 @@ See [SOURCE_REVIEW.md](SOURCE_REVIEW.md) for requested brands mapped to the watc
 
 ## How the pipeline works
 
-At 12:23 and 20:23 UTC daily, GitHub Actions requests every board independently, paginating Workday and UKG, validates completeness and unique IDs, makes up to three attempts on changing boards, writes each successful full JSON response to `data/raw/YYYY-MM-DD/<source>.json.gz`, and records each result. An incomplete, blocked or failed attempt writes no new raw file. On a same-day rerun, a successful raw file is replaced, while a failed retry preserves the earlier successful snapshot and reports the latest error. The program rebuilds `data/history.csv` entirely from raw files, in date order, then creates `data/status.json`. It commits the data and opens or updates the dated issue and closes older dated Job Watcher issues. The daily workflow explicitly dispatches the test workflow after its bot commit, because GitHub does not trigger push workflows for that commit. Initial observations per source are not counted as new. On successful later snapshots missing postings are marked removed; reappearing postings retain first seen and reopen. Each source's raw data is kept in the repository. Scheduled runs can be delayed by GitHub.
+GitHub Actions schedules full scans at 12:23 and 20:23 UTC. At 16:23 and 22:23 UTC the collector retries only unverified boards. If the first scan never completed, the recovery run checks every board. A successful repair keeps the original check times for boards that had already succeeded. If nothing recovers, the published timestamp stays put. GitHub may delay scheduled workflows.
+
+The collector paginates Workday and UKG, checks counts, posting IDs and application links, and stores each complete response in `data/raw/YYYY-MM-DD/<source>.json.gz`. A failed attempt leaves earlier observations intact, including a successful scan from earlier in the day. A later successful observation can close a missing posting or reopen a returning one with its original first-seen date.
+
+The collector rebuilds history in date order and stages the CSV, status and RSS together. Before publication, `snapshot.py` checks the history checksum, individual board totals, openings, additions, removals, briefing ranks and the exact RSS entries. The workflow retries publication and also checks for a missed deployment during a repair. Only the public site assets and three public data files go to Pages. The separate issue report and browser test dispatch cannot block email or publication.
 
 Workday requests are spaced at least a second apart across the watchlist. Throttled listing requests pause according to the provider cooldown and retry the interrupted page once. A second refusal defers that board. The collector validates listing counts and unique IDs before optional enrichment, prioritizes Texas, remote and multi-location investment titles for details and stops optional lookups on a refusal. It retains the complete listing even when details are missing. No successful board checks means no new public snapshot.
 
-Public status includes the history checksum and a briefing index keyed by employer posting IDs. The site checks the snapshot before replacing its offline copy. The default search, RSS feed and email exclude unverified sources. Historical rows remain available for review. Recovery can create a jump in first observations after a gap. A newly tracked board contributes no baseline listings to the new count.
+Public status includes the history checksum and a briefing index keyed by employer posting IDs. The site validates the CSV before updating its offline copy and checks the copy again before using it. An older server response cannot replace newer verified data. A corrupt local copy is downloaded again when online. The default search, RSS feed and email exclude unverified sources. Historical rows remain available for review. Recovery can create a jump in first observations after a gap. A newly tracked board contributes no baseline listings to the new count.
 
 Run from the repository directory:
 
 ```sh
 python -m pip install -r requirements.txt
 python -m pytest -q
+python snapshot.py        # validate the public data without fetching boards
 python watcher.py build   # reproduce history solely from committed raw files
 python watcher.py collect # fetch a new UTC-day snapshot and rebuild status/history
+python watcher.py collect --repair # retry missed boards for this UTC day
 ```
 
 The pipeline uses Python's standard library; pytest is the only test dependency. Employer dates come from public feed fields such as the Workday detail start date when available. Reposts can change this date. Days observed are measured from first sighting, not the employer's original posting date. The Market duration and seven-day share exclude initial-source snapshots; a first observation can still be later than the actual posting date. The removal chart reflects each currently removed posting's latest removal, as the specified one-row history does not retain earlier removal events after reopening. The site checks for a newer snapshot on return, reconnection and every five minutes while visible. It offers a refresh without interrupting a note edit. Data requests bypass the browser HTTP cache when online; offline access uses the last cached snapshot. The shortlist is local to the browser and device. The service worker caches the site and last loaded data, using the network first while online; visit the pages online before going offline.
@@ -145,6 +151,7 @@ Lever's public postings API does not expose custom application questions; the pu
 | `matching.py` | Shared coverage, geography, ranking and public match evidence. |
 | `watcher.py` | Fetch, validate, normalize, rebuild history, write status. |
 | `sources.json` | Employer board configuration. |
+| `snapshot.py`, `tests/test_resilience.py` | Publication checks and simulated recovery tests. |
 | `issues.py` | Create or update the daily change issue and close yesterday's issue. |
 | `data/raw/` | Compressed source responses, grouped by UTC date. |
 | `data/history.csv`, `data/status.json`, `data/feed.xml` | Rebuilt posting history, latest run status, and new-role RSS feed. |

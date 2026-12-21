@@ -7,11 +7,9 @@ Actions. Delivery receipts are retained in a separate private repository.
 from __future__ import annotations
 
 import argparse
-import csv
 import fcntl
 import hashlib
 from html import escape
-import io
 import json
 import os
 from pathlib import Path
@@ -20,6 +18,7 @@ import subprocess
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 
+from snapshot import validate_history
 from matching import (
     MAXIMUM_JOBS,
     location_eligibility,
@@ -285,7 +284,7 @@ Track in Fieldnote: {tracking}""")
             ("Scoring guide", "methods.html#scoring"),
         ]
     )
-    disclaimer = f"Checked {source_time[:10]} at {source_time[11:16]} UTC. Scores rank relevance only. Confirm eligibility, location and requirements with the employer."
+    disclaimer = f"Snapshot from {source_time[:10]} at {source_time[11:16]} UTC. Scores rank relevance only. Confirm eligibility, location and requirements with the employer."
     text.extend(["", *[f"{label}: {SITE}{path}" for label, path in links], disclaimer])
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -326,6 +325,8 @@ def remote_update(now=None, sent_dates=()):
         REPOSITORY,
         "--workflow",
         "daily.yml",
+        "--branch",
+        "main",
         "--limit",
         "30",
         "--json",
@@ -342,7 +343,6 @@ def remote_update(now=None, sent_dates=()):
                 "Accept: application/vnd.github.raw+json",
                 f"repos/{REPOSITORY}/contents/{name}?ref={commit}",
             ],
-            text=True,
         )
 
     status = json.loads(contents("data/status.json"))
@@ -364,12 +364,7 @@ def remote_update(now=None, sent_dates=()):
     if status["run_time"][:10] in sent_dates:
         return None, "This UTC update day has already been emailed"
     history = contents("data/history.csv")
-    if (
-        status.get("history_sha256")
-        and hashlib.sha256(history.encode()).hexdigest() != status["history_sha256"]
-    ):
-        return None, "Snapshot files do not match"
-    rows = list(csv.DictReader(io.StringIO(history)))
+    rows = validate_history(status, history)
     return {
         "status": status,
         "rows": rows,
@@ -432,6 +427,11 @@ def validate_empty_correction(directory, day):
         raise ValueError("Refusing to replace a digest that already contained jobs")
 
 
+def delivery_id(day, workflow_run_id, recipient, subject, html, plain):
+    message = day + str(workflow_run_id) + recipient + subject + html + plain
+    return hashlib.sha256(message.encode()).hexdigest()[:24]
+
+
 def prepare(directory, recipient, update, *, edition="daily"):
     state = read_state(directory)
     if state.get("pending"):
@@ -473,11 +473,9 @@ def prepare(directory, recipient, update, *, edition="daily"):
         edition=edition,
         context=report_context(update, state, jobs),
     )
-    digest_id = hashlib.sha256(
-        (
-            day + str(update["workflow_run_id"]) + recipient + subject + html + plain
-        ).encode()
-    ).hexdigest()[:24]
+    digest_id = delivery_id(
+        day, update["workflow_run_id"], recipient, subject, html, plain
+    )
     delivery = {
         "to": recipient,
         "subject": subject,

@@ -1,15 +1,15 @@
-const CACHE = "fieldnote-v20";
+const CACHE = "fieldnote-v21";
 const ASSETS = [
   "./",
   "index.html",
   "browse.html",
   "market.html",
   "methods.html",
-  "style.css?v=20",
-  "common.js?v=20",
-  "today.js?v=20",
-  "browse.js?v=20",
-  "market.js?v=20",
+  "style.css?v=21",
+  "common.js?v=21",
+  "today.js?v=21",
+  "browse.js?v=21",
+  "market.js?v=21",
   "manifest.webmanifest",
   "fonts/fonts.css",
   "fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
@@ -49,29 +49,29 @@ self.addEventListener("activate", (event) =>
       .then(() => self.clients.claim()),
   ),
 );
+// Only the install manifest belongs in this cache. Never store searches,
+// shortlist parameters, or an unchecked data response as an application asset.
+const files = new Set(
+  ASSETS.map((path) => new URL(path, self.registration.scope).href),
+);
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (
-    event.request.method !== "GET" ||
-    url.origin !== location.origin ||
-    /\/data\/(status\.json|history\.csv)$/.test(url.pathname)
-  )
-    return;
+  if (event.request.mode === "navigate") url.search = "";
+  if (!files.has(url.href)) return;
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches
-          .match(event.request, {
-            ignoreSearch: event.request.mode === "navigate",
-          })
-          .then((cached) => cached || Response.error()),
-      ),
+    (async () => {
+      let response;
+      try {
+        response = await fetch(event.request, {
+          signal: self.AbortSignal?.timeout?.(12000),
+        });
+        if (response.ok) return response;
+      } catch {
+        // Offline and timed-out requests use the installed application too.
+      }
+      const cached = await caches.match(url.href, { cacheName: CACHE });
+      return cached || response || Response.error();
+    })(),
   );
 });

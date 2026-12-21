@@ -12,7 +12,7 @@ import {
   shortDate,
   normalizeLocation,
   stat,
-} from "./common.js?v=20";
+} from "./common.js?v=21";
 
 mount("market");
 function table(labels, items) {

@@ -16,7 +16,7 @@ import {
   number,
   showError,
   mount,
-} from "./common.js?v=20";
+} from "./common.js?v=21";
 
 mount("today");
 try {
@@ -153,7 +153,7 @@ try {
         )
         .map(
           (s) => `<div class="source"><strong>${e(s.name)}</strong>
-      <span>${s.ok ? number(s.count) + " postings" + (s.warning ? " · Partial details" : "") : "Last checked successfully " + shortDate(s.last_success)}</span>
+      <span>${s.ok ? number(s.count) + " postings · " + e((s.checked_at || status.run_time).slice(11, 16)) + " UTC" + (s.warning ? " · Partial details" : "") : "Last checked successfully " + shortDate(s.last_success)}</span>
       <span class="strip" aria-label="Last 14 observation days">${status.successful_dates
         .slice(-14)
         .map(

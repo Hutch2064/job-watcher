@@ -9,6 +9,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - run: python snapshot.py
       - run: python -m pytest -q
       - run: node tests/frontend.mjs
       - name: Install browser test dependencies

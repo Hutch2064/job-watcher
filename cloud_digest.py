@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import urllib.error
 import urllib.request
 from uuid import UUID
@@ -128,6 +129,8 @@ def provider_payload(directory, recipient, sender):
         or selection.get("digest_id") != pending["digest_id"]
         or selection.get("version") != digest.VERSION
         or selection.get("day") != pending["day"]
+        or selection.get("workflow_run_id") != pending["workflow_run_id"]
+        or delivery.get("subject") != pending["subject"]
         or selection.get("edition", "daily") != pending.get("edition", "daily")
         or delivery.get("subject")
         != digest.digest_subject(
@@ -157,6 +160,21 @@ def provider_payload(directory, recipient, sender):
     content = {part["mime_type"]: part["body"]["content"] for part in parts}
     if not all(isinstance(value, str) and value for value in content.values()):
         raise ValueError("Email alternatives must both contain text")
+    ids = [job["posting_id"] for job in jobs]
+    if (
+        ids != pending["job_ids"]
+        or len(set(ids)) != len(ids)
+        or digest.delivery_id(
+            pending["day"],
+            pending["workflow_run_id"],
+            recipient,
+            delivery["subject"],
+            content["text/html"],
+            content["text/plain"],
+        )
+        != pending["digest_id"]
+    ):
+        raise ValueError("Email or job list differs from the private reservation")
     return {
         "from": sender,
         "to": [recipient],
@@ -235,17 +253,26 @@ def run(
                 directory, update["status"]["run_time"][:10]
             )
         if dry_run:
-            jobs = digest.select_jobs(
-                update["rows"],
-                update["status"],
-                state["sent_job_ids"],
-                include_previous=True,
-            )
-            return {
-                "action": "dry-run",
-                "day": update["status"]["run_time"][:10],
-                "job_count": len(jobs),
-            }
+            # Exercise the actual rendering and payload checks without touching
+            # the private checkout or making a provider request.
+            with TemporaryDirectory() as temporary:
+                scratch = Path(temporary)
+                digest.write_state(scratch, state)
+                if correct_empty and (directory / "selection.json").exists():
+                    digest.write_private(
+                        scratch / "selection.json",
+                        (directory / "selection.json").read_text(),
+                    )
+                prepared = digest.prepare(scratch, recipient, update, edition=edition)
+                if prepared["action"] == "skip":
+                    return prepared
+                provider_payload(scratch, recipient, sender)
+                pending = load_delivery_state(scratch)["pending"]
+                return {
+                    "action": "dry-run",
+                    "day": pending["day"],
+                    "job_count": len(pending["job_ids"]),
+                }
         prepared = digest.prepare(directory, recipient, update, edition=edition)
         if prepared["action"] == "skip":
             return {"action": "skip", "reason": prepared["reason"]}
@@ -261,6 +288,10 @@ def run(
             "day": pending["day"],
             "job_count": len(pending["job_ids"]),
         }
+    recipient_hash = hashlib.sha256(recipient.casefold().encode()).hexdigest()[:16]
+    idempotency_key = f"fieldnote/{pending['day']}/{recipient_hash}"
+    if edition == "correction":
+        idempotency_key += "/correction"
     if pending["status"] == "reserved":
         digest.claim(directory, pending["digest_id"])
         state = load_delivery_state(directory)
@@ -268,10 +299,6 @@ def run(
         pending["provider"] = "resend"
         pending["first_attempt_at"] = now.isoformat()
         digest.write_state(directory, state)
-        recipient_hash = hashlib.sha256(recipient.casefold().encode()).hexdigest()[:16]
-        idempotency_key = f"fieldnote/{pending['day']}/{recipient_hash}"
-        if edition == "correction":
-            idempotency_key += "/correction"
         envelope = {
             "digest_id": pending["digest_id"],
             "idempotency_key": idempotency_key,
@@ -293,6 +320,7 @@ def run(
     envelope = json.loads((directory / "provider.json").read_text())
     if (
         envelope.get("digest_id") != pending["digest_id"]
+        or envelope.get("idempotency_key") != idempotency_key
         or envelope.get("request") != payload
     ):
         raise ValueError("Retry content changed; refusing to send a second version")

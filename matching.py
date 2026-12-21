@@ -65,7 +65,15 @@ NON_INVESTMENT = re.compile(
 
 
 def safe_url(value):
-    parsed = urlparse(value or "")
+    if not isinstance(value, str) or not value or any(c.isspace() for c in value):
+        return False
+    try:
+        parsed = urlparse(value)
+        # Read the port too, as urlparse validates its range on access.
+        if parsed.port == 0:
+            return False
+    except ValueError:
+        return False
     return (
         parsed.scheme == "https"
         and bool(parsed.hostname)

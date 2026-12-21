@@ -266,84 +266,141 @@ export function decorate(status, rows) {
   }
   return { status, rows, date };
 }
-export async function load() {
-  // Cache the pair under the run time, then move the pointer after both
-  // responses are available. Storage may be disabled in a private browser.
-  const cache = await globalThis.caches
-    ?.open("fieldnote-snapshots")
-    .catch(() => null);
-  const prior = await cache?.match("data/status.json").catch(() => null);
-  const old = prior && (await prior.json());
-  const key = (status) =>
-    "data/history.csv?run=" + encodeURIComponent(status.run_time);
-  const copy = old && (await cache.match(key(old)));
-  let status,
-    rows,
-    offline = false;
+const statusURL = "data/status.json";
+const historyURL = (status) =>
+  "data/history.csv?run=" + encodeURIComponent(status.run_time);
+
+async function download(url) {
+  const response = await fetch(url, {
+    cache: "no-store",
+    signal: globalThis.AbortSignal?.timeout?.(20000),
+  });
+  if (!response.ok) throw Error("Snapshot temporarily unavailable");
+  return response;
+}
+
+async function readStatus(response) {
+  const status = await response.json();
+  if (
+    typeof status?.run_time !== "string" ||
+    !Number.isFinite(Date.parse(status.run_time)) ||
+    !Array.isArray(status.sources) ||
+    !Array.isArray(status.successful_dates) ||
+    !Array.isArray(status.briefing?.matches) ||
+    !/^[a-f0-9]{64}$/.test(status.history_sha256)
+  )
+    throw Error("Incomplete snapshot");
+  return status;
+}
+
+async function readHistory(status, response) {
+  const buffer = await response.arrayBuffer();
+  if (globalThis.crypto?.subtle) {
+    const hash = await crypto.subtle.digest("SHA-256", buffer);
+    const hex = Array.from(new Uint8Array(hash), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+    if (hex !== status.history_sha256)
+      throw Error("Snapshot update in progress");
+  }
+  const rows = parseCSV(new TextDecoder().decode(buffer));
+  if (
+    !rows.length ||
+    rows.filter((r) => r.status === "open").length !== status.open
+  )
+    throw Error("Incomplete history");
+  return rows;
+}
+
+async function getSnapshot() {
+  let cache, prior;
   try {
-    const response = await fetch("data/status.json", { cache: "no-cache" });
-    if (!response.ok) throw Error("Status unavailable");
-    status = await response.clone().json();
-    const reused = copy && old.run_time === status.run_time;
-    const csv = reused
-      ? copy.clone()
-      : await fetch(key(status), { cache: "no-cache" });
-    if (!csv.ok) throw Error("History unavailable");
-    const buffer = await csv.clone().arrayBuffer();
-    if (status.history_sha256 && globalThis.crypto?.subtle) {
-      const hash = await crypto.subtle.digest("SHA-256", buffer);
-      const hex = Array.from(new Uint8Array(hash), (n) =>
-        n.toString(16).padStart(2, "0"),
-      ).join("");
-      if (hex !== status.history_sha256)
-        throw Error("Snapshot update in progress");
+    cache = await caches.open("fieldnote-snapshots");
+    const saved = await cache.match(statusURL);
+    if (saved) prior = await readStatus(saved);
+  } catch {
+    // A broken pointer or disabled browser storage must not block a fresh load.
+  }
+
+  const cachedRows = async (status) => {
+    if (!cache) return null;
+    try {
+      const saved = await cache.match(historyURL(status));
+      if (saved) return await readHistory(status, saved);
+    } catch {
+      // Corrupt, evicted, or from a different generation. Fetch a clean copy.
     }
-    rows = parseCSV(new TextDecoder().decode(buffer));
-    if (rows.filter((r) => r.status === "open").length !== status.open)
-      throw Error("Data update in progress");
-    if (cache && !reused) {
+    return null;
+  };
+  try {
+    const status = await readStatus(await download(statusURL));
+    // A CDN edge can briefly lag behind the last verified local snapshot.
+    if (prior && Date.parse(prior.run_time) > Date.parse(status.run_time)) {
+      const rows = await cachedRows(prior);
+      if (rows) return { status: prior, rows, offline: true };
+    }
+    let rows = await cachedRows(status);
+    let csv;
+    if (!rows) {
+      csv = await download(historyURL(status));
+      rows = await readHistory(status, csv.clone());
+    }
+    if (cache) {
       try {
-        await cache.put(key(status), csv);
-        await cache.put("data/status.json", response);
-        if (old && key(old) !== key(status)) await cache.delete(key(old));
+        // Update the pointer only after validating and storing its history.
+        if (csv) await cache.put(historyURL(status), csv);
+        await cache.put(statusURL, new Response(JSON.stringify(status)));
+        if (prior && historyURL(prior) !== historyURL(status))
+          await cache.delete(historyURL(prior));
       } catch {
-        /* A full cache shouldn't prevent online use. */
+        // Online browsing still works when storage is full.
       }
     }
+    return { status, rows, offline: false };
   } catch (error) {
-    if (!old || !copy) throw error;
-    offline = true;
-    status = old;
-    rows = parseCSV(await copy.text());
+    const rows = prior && (await cachedRows(prior));
+    if (!rows) throw error;
+    return { status: prior, rows, offline: true };
   }
+}
+
+export async function load() {
+  const { status, rows, offline } = await getSnapshot();
   const notice = $("#offline");
-  const stamp = new Date(status.run_time).toLocaleString();
-  const overdue = Date.now() - Date.parse(status.run_time) > 36 * 3600e3;
-  if (overdue) document.body.classList.add("overdue");
-  if (offline || !navigator.onLine || overdue) {
-    notice.hidden = false;
+  const current = Date.parse(status.run_time);
+  const stamp = new Date(current).toLocaleString();
+  function showAge(unavailable) {
+    const overdue = Date.now() - current > 36 * 3600e3;
+    document.body.classList.toggle("overdue", overdue);
+    notice.hidden = !unavailable && !overdue;
     notice.textContent =
-      (offline || !navigator.onLine
-        ? "Offline or unavailable."
-        : "Update overdue.") +
+      (unavailable ? "Offline or unavailable." : "Update overdue.") +
       ` Showing the snapshot from ${stamp}. Check openings with employers.`;
   }
+  showAge(offline || !navigator.onLine);
   async function check() {
-    if (document.hidden || !navigator.onLine) return;
+    if (document.hidden) return;
+    if (!navigator.onLine) return showAge(true);
     try {
-      const res = await fetch("data/status.json", { cache: "no-cache" });
-      if (res.ok && (await res.json()).run_time !== status.run_time) {
+      const latest = await readStatus(await download(statusURL));
+      const updated = Date.parse(latest.run_time);
+      showAge(updated < current);
+      if (
+        updated > current ||
+        (updated === current && latest.history_sha256 !== status.history_sha256)
+      ) {
         notice.hidden = false;
         notice.innerHTML =
           'A newer briefing is ready. <button class="text-button">Refresh now</button>';
         $("button", notice).onclick = () => location.reload();
       }
     } catch {
-      /* Preserve the open view when the network is intermittent. */
+      showAge(true);
     }
   }
   document.addEventListener("visibilitychange", check);
   window.addEventListener("online", check);
+  window.addEventListener("offline", () => showAge(true));
   setInterval(check, 300000);
   return decorate(status, rows);
 }

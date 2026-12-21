@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import gzip
 import hashlib
+import http.client
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -16,12 +17,14 @@ import threading
 import urllib.request
 import urllib.error
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 
-from matching import EXCLUDE, INTERNSHIP, SENIOR, public_briefing
+from matching import EXCLUDE, INTERNSHIP, SENIOR, public_briefing, safe_url
+from snapshot import verify
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = json.loads((ROOT / "sources.json").read_text())
@@ -408,8 +411,55 @@ def experience_level(title, description=""):
     return ("unknown", "Experience not determined")
 
 
-_workday_lock = threading.Lock()
-_workday_next_request = 0.0
+class CheckDeferred(RuntimeError):
+    """The provider or our collection deadline precludes another request."""
+
+
+class RequestSchedule:
+    """Pace each API independently across worker threads.
+
+    A waiting thread never owns the lock. This lets a 429 immediately update
+    the shared deadline before any queued request leaves the process.
+    """
+
+    def __init__(self, deadline=None):
+        self.deadline = deadline
+        self.lock = threading.Lock()
+        self.next_request = {}
+        self.pause_until = {}
+
+    @staticmethod
+    def service(url):
+        host = urlsplit(url).hostname or ""
+        if host.endswith(".myworkdayjobs.com"):
+            return "workday"
+        return host
+
+    def pause(self, url, seconds):
+        key = self.service(url)
+        with self.lock:
+            self.pause_until[key] = max(
+                self.pause_until.get(key, 0), time.monotonic() + seconds
+            )
+
+    def wait(self, url):
+        key = self.service(url)
+        interval = 1.0 if key == "workday" else 0.25
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                ready = max(self.next_request.get(key, 0), self.pause_until.get(key, 0))
+                if self.deadline is not None and max(now, ready) >= self.deadline:
+                    raise CheckDeferred("Collection window ended")
+                if ready - now > 120:
+                    raise CheckDeferred("Board check deferred")
+                if ready <= now:
+                    self.next_request[key] = now + interval
+                    return
+            time.sleep(ready - now)
+
+
+_schedule = RequestSchedule()
 
 
 def retry_after_seconds(error, fallback=20):
@@ -431,24 +481,13 @@ def retry_after_seconds(error, fallback=20):
 
 
 def request(url, payload=None):
-    global _workday_next_request
-    is_workday = ".myworkdayjobs.com/" in url.lower()
-    if is_workday:
-        with _workday_lock:
-            wait = max(0, _workday_next_request - time.monotonic())
-            if wait > 120:
-                raise RuntimeError(
-                    "Workday requested a retry delay longer than this run permits"
-                )
-            time.sleep(wait)
-            # Space listings and optional enrichment across all Workday boards.
-            _workday_next_request = time.monotonic() + 1.0
+    _schedule.wait(url)
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(
         url,
         data=data,
         headers={
-            "User-Agent": "JobWatcher academic project/1.0",
+            "User-Agent": "FieldnoteJobs/2.0 (+https://github.com/Hutch2064/job-watcher)",
             "Accept": "application/json",
             "Content-Type": "application/json",
         },
@@ -457,26 +496,33 @@ def request(url, payload=None):
         with urllib.request.urlopen(req, timeout=35) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
-        if is_workday and error.code == 429:
-            with _workday_lock:
-                _workday_next_request = max(
-                    _workday_next_request, time.monotonic() + retry_after_seconds(error)
-                )
+        if error.code in (429, 503):
+            _schedule.pause(url, retry_after_seconds(error))
         raise
 
 
-def workday_page(url, payload):
-    """Retry the interrupted page once, without replaying prior requests.
+def retryable(error):
+    if isinstance(error, CheckDeferred):
+        return False
+    if isinstance(error, urllib.error.HTTPError):
+        return (
+            error.code in (408, 425, 429, 500, 502, 503, 504)
+            and retry_after_seconds(error) <= 120
+        )
+    return isinstance(error, (OSError, ValueError, http.client.IncompleteRead))
 
-    request() enforces Workday's shared cooldown, including Retry-After.
-    A second refusal defers the board until the next scheduled collection.
-    """
-    try:
-        return request(url, payload)
-    except urllib.error.HTTPError as error:
-        if error.code != 429 or retry_after_seconds(error) > 120:
-            raise
-    return request(url, payload)
+
+def workday_page(url, payload):
+    """Retry only an interrupted page. Do not replay an entire paginated feed."""
+    for attempt in range(3):
+        try:
+            return request(url, payload)
+        except (OSError, json.JSONDecodeError, http.client.IncompleteRead) as exc:
+            limited = isinstance(exc, urllib.error.HTTPError) and exc.code == 429
+            if not retryable(exc) or attempt >= (1 if limited else 2):
+                raise
+            # The request scheduler also enforces provider Retry-After.
+            time.sleep(2**attempt)
 
 
 def fetch(source):
@@ -492,7 +538,11 @@ def fetch(source):
 
         # Greenhouse's public job-detail JSON includes the actual application questions.
         # A failed form lookup must not fail the board or imply a missing posting.
+        stop_forms = threading.Event()
+
         def form(job):
+            if stop_forms.is_set():
+                return str(job["id"]), None
             try:
                 info = request(
                     f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job['id']}?questions=true"
@@ -502,18 +552,23 @@ def fetch(source):
                 ):
                     return str(job["id"]), None
                 return str(job["id"]), info
-            except Exception:
+            except Exception as error:
+                if isinstance(error, CheckDeferred) or (
+                    isinstance(error, urllib.error.HTTPError) and error.code == 429
+                ):
+                    stop_forms.set()
                 return str(job["id"]), None
 
         relevant = [
             job for job in data["jobs"] if job.get("title") and in_role(job["title"])
         ]
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=2) as pool:
             data["form_details"] = {
                 key: value
                 for key, value in pool.map(form, relevant)
                 if value is not None
             }
+        data["forms_missing"] = len(relevant) - len(data["form_details"])
         return data
     if kind == "ukg":
         base = f"https://{source['host']}/{source['tenant']}/JobBoard/{board}"
@@ -669,6 +724,8 @@ def enrich_workday(base, pages):
             if error.code == 429:
                 limited = True
                 break
+        except CheckDeferred:
+            break
         except Exception:
             continue
     return {
@@ -878,8 +935,9 @@ def normalize(source, data):
     return rows
 
 
-def build():
+def build(directory=None):
     history = {}
+    open_by_source = {}
     seen_sources = set()
     dates = set()
     by_id = {s["id"]: s for s in SOURCES}
@@ -911,14 +969,11 @@ def build():
                 else:
                     history[key].update(row)
                     history[key].update(last_seen=date, status="open", removed_date="")
-            for key, row in history.items():
-                if (
-                    row["source"] == source["id"]
-                    and key not in ids
-                    and row["status"] == "open"
-                ):
-                    row.update(status="removed", removed_date=date)
-    target = ROOT / "data/history.csv"
+            # Only this board can close its own previously open listings.
+            for key in open_by_source.get(source["id"], set()) - ids:
+                history[key].update(status="removed", removed_date=date)
+            open_by_source[source["id"]] = ids
+    target = (directory or ROOT / "data") / "history.csv"
     target.parent.mkdir(exist_ok=True)
     with target.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
@@ -935,11 +990,13 @@ def suspect_count(current, previous):
     return previous is not None and previous > 0 and current < previous / 2
 
 
-def last_good(source_id, before_date):
+def last_good(source_id, before_date, *, include_today=False):
     for path in sorted(
         (ROOT / "data/raw").glob("????-??-??/" + source_id + ".json.gz"), reverse=True
     ):
-        if path.parent.name >= before_date:
+        if path.parent.name > before_date or (
+            path.parent.name == before_date and not include_today
+        ):
             continue
         source = next((item for item in SOURCES if item["id"] == source_id), None)
         if source:
@@ -957,38 +1014,24 @@ def fetch_validated(source, attempts=3):
             data = fetch(source)
             return data, normalize(source, data)
         except Exception as exc:
+            # Workday retries transient transport errors within the page loop.
+            # Re-scan an entire board only on changing or duplicate listings.
             if (
-                isinstance(exc, urllib.error.HTTPError)
-                and exc.code == 429
-                and source.get("type") == "workday"
+                (source.get("type") == "workday" and not isinstance(exc, ValueError))
+                or not retryable(exc)
+                or attempt == attempts - 1
             ):
                 raise
-            if attempt == attempts - 1:
-                raise
-            delay = attempt + 1
-            if isinstance(exc, urllib.error.HTTPError) and exc.headers.get(
-                "Retry-After"
-            ):
-                value = exc.headers["Retry-After"]
-                try:
-                    delay = max(delay, int(value))
-                except ValueError:
-                    try:
-                        delay = max(
-                            delay,
-                            (
-                                parsedate_to_datetime(value)
-                                - datetime.now(timezone.utc)
-                            ).total_seconds(),
-                        )
-                    except (ValueError, TypeError):
-                        pass
-            if delay > 120:
-                raise  # Do not retry earlier than the server requested.
+            delay = 2**attempt
+            if isinstance(exc, urllib.error.HTTPError):
+                delay = max(
+                    delay,
+                    retry_after_seconds(exc, fallback=20 if exc.code == 429 else delay),
+                )
             time.sleep(delay)
 
 
-def write_feed(rows, run_time, *, verified_sources=None):
+def write_feed(rows, run_time, *, verified_sources=None, directory=None):
     """Write a feed of recently observed matching positions, excluding baselines."""
     rss = Element("rss", version="2.0")
     channel = SubElement(rss, "channel")
@@ -1029,16 +1072,28 @@ def write_feed(rows, run_time, *, verified_sources=None):
                 element.set("isPermaLink", "false")
             element.text = value
     ElementTree(rss).write(
-        ROOT / "data/feed.xml", encoding="utf-8", xml_declaration=True
+        (directory or ROOT / "data") / "feed.xml",
+        encoding="utf-8",
+        xml_declaration=True,
     )
 
 
-def collect():
+def collect(*, repair=False):
+    global _schedule
+    # Leave time for rebuilding history, validation and publication before
+    # the 45-minute workflow deadline even during a prolonged outage.
+    _schedule = RequestSchedule(deadline=time.monotonic() + 30 * 60)
+    try:
+        return _collect(repair)
+    finally:
+        _schedule = RequestSchedule()
+
+
+def _collect(repair):
     now = datetime.now(timezone.utc)
     date = now.date().isoformat()
     folder = ROOT / "data/raw" / date
     folder.mkdir(parents=True, exist_ok=True)
-    results = []
     try:
         previous = json.loads((ROOT / "data/status.json").read_text())
     except (OSError, ValueError):
@@ -1047,11 +1102,39 @@ def collect():
         item.get("id") or item.get("name"): item for item in previous.get("sources", [])
     }
 
+    # A repair only carries forward already verified, same-day raw files.
+    # If the first scheduled run never completed, perform a full collection.
+    same_day = previous.get("run_time", "")[:10] == date
+    repair = repair and same_day
+    active = [s for s in SOURCES if s.get("active", True)]
+    reuse = {}
+    if repair:
+        for s in active:
+            prior = previous_sources.get(s["id"], {})
+            if (
+                prior.get("ok")
+                and prior.get("last_success") == date
+                and not prior.get("inactive")
+                and (folder / (s["id"] + ".json.gz")).is_file()
+            ):
+                reuse[s["id"]] = {
+                    **prior,
+                    "checked_at": prior.get("checked_at", previous["run_time"]),
+                }
+        if len(reuse) == len(active):
+            print("All active boards already verified today")
+            return
+
     def collect_one(s):
         path = folder / (s["id"] + ".json.gz")
-        last_date, last_count = last_good(s["id"], date)
+        # Compare against the most recent good observation, even on a rerun.
+        last_date, last_count = last_good(s["id"], date, include_today=True)
         try:
             data, rows = fetch_validated(s)
+            if any(not row["source_id"] or not row["title"].strip() for row in rows):
+                raise ValueError("Missing job title or identifier")
+            if any(not safe_url(row["url"]) for row in rows):
+                raise ValueError("Missing or malformed application link")
             if suspect_count(len(rows), last_count) and not s.get(
                 "accept_count_drop", False
             ):
@@ -1068,17 +1151,23 @@ def collect():
                         ).encode()
                     )
             temp.replace(path)
+            checked = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
             print(s["name"], len(rows), flush=True)
             return {
                 "id": s["id"],
                 "name": s["name"],
                 "ok": True,
                 "count": len(rows),
+                "checked_at": checked,
                 "last_success": date,
                 "warning": (
                     "Some location or description details were unavailable"
                     if isinstance(data, dict) and data.get("details_missing")
-                    else ""
+                    else (
+                        "Some application questions were unavailable"
+                        if isinstance(data, dict) and data.get("forms_missing")
+                        else ""
+                    )
                 ),
             }
         except Exception as exc:
@@ -1088,31 +1177,32 @@ def collect():
                 "name": s["name"],
                 "ok": False,
                 "count": 0,
+                # Provider responses and diagnostics belong in the workflow log only.
                 "error": (
-                    "Board check deferred"
-                    if isinstance(exc, urllib.error.HTTPError) and exc.code == 429
-                    else str(exc)
+                    "Unexpected posting count"
+                    if str(exc).startswith("Suspect count:")
+                    else "Board check deferred"
                 ),
                 "suspect": str(exc).startswith("Suspect count:"),
                 "last_success": date if path.exists() else last_date,
             }
 
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        results = list(
-            pool.map(
-                collect_one,
-                [
-                    s
-                    for s in SOURCES
-                    if s.get("active", True) and s["id"] != "northerntrust"
-                ],
-            )
-        )
-    results.extend(
-        collect_one(s)
-        for s in SOURCES
-        if s.get("active", True) and s["id"] == "northerntrust"
-    )
+    # A slow Workday listing must not occupy every available worker and
+    # prevent independent ATS APIs from even starting.
+    targets = [s for s in active if s["id"] not in reuse]
+    with ThreadPoolExecutor(max_workers=4) as workday, ThreadPoolExecutor(
+        max_workers=3
+    ) as other:
+        tasks = [
+            (workday if s["type"] == "workday" else other).submit(collect_one, s)
+            for s in targets
+        ]
+        attempted = [task.result() for task in tasks]
+    if repair and not any(s["ok"] for s in attempted):
+        print("No additional boards recovered. Preserving the previous update.")
+        return
+    by_id = {**reuse, **{s["id"]: s for s in attempted}}
+    results = [by_id[s["id"]] for s in active]
     for source in (item for item in SOURCES if not item.get("active", True)):
         last_date, _ = last_good(source["id"], date)
         results.append(
@@ -1126,18 +1216,35 @@ def collect():
                 "error": "Inactive: public feed not verified",
             }
         )
-    publish_snapshot(now, results, previous_sources)
+    completed = datetime.now(timezone.utc)
+    # If a delayed run crosses midnight, keep the observation date of its raw files.
+    stamp = completed if completed.date() == now.date() else now
+    publish_snapshot(stamp, results, previous_sources, repair=repair)
 
 
-def publish_snapshot(now, results, previous_sources):
+def publish_snapshot(now, results, previous_sources, *, repair=False):
     """Rebuild the public data together using the collection's actual UTC date."""
-    date = now.date().isoformat()
     if not any(item["ok"] for item in results):
         raise RuntimeError("No successful board checks in this run")
-    history, dates = build()
+    public = ROOT / "data"
+    with TemporaryDirectory(dir=public) as temporary:
+        stage = Path(temporary)
+        stage_snapshot(stage, now, results, previous_sources, repair)
+        verify(stage)
+        # Readers use status as the commit marker and check the history digest.
+        for filename in ("history.csv", "feed.xml", "status.json"):
+            (stage / filename).replace(public / filename)
+
+
+def stage_snapshot(stage, now, results, previous_sources, repair):
+    date = now.date().isoformat()
+    history, dates = build(stage)
     rows = list(history.values())
     write_feed(
-        rows, now.isoformat(), verified_sources={r["id"] for r in results if r["ok"]}
+        rows,
+        now.isoformat(),
+        verified_sources={r["id"] for r in results if r["ok"]},
+        directory=stage,
     )
     for result in results:
         source_id = result.get("id")
@@ -1171,16 +1278,22 @@ def publish_snapshot(now, results, previous_sources):
         ),
         "removed_today": sum(r["removed_date"] == date for r in rows),
         "sources": results,
+        "repair": repair,
         "history_sha256": hashlib.sha256(
-            (ROOT / "data/history.csv").read_bytes()
+            (stage / "history.csv").read_bytes()
         ).hexdigest(),
     }
     status["briefing"] = public_briefing(rows, status)
-    (ROOT / "data/status.json").write_text(json.dumps(status, indent=2) + "\n")
+    (stage / "status.json").write_text(json.dumps(status, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["collect", "build"])
+    parser.add_argument(
+        "--repair",
+        action="store_true",
+        help="Recheck missing boards for the current UTC date",
+    )
     args = parser.parse_args()
-    collect() if args.command == "collect" else build()
+    collect(repair=args.repair) if args.command == "collect" else build()
