@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-23T19:27:22.993114Z",
+  "run_time": "2026-12-23T21:41:41.660389Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 52,
   "successful_dates": [
@@ -56,9 +56,9 @@
     "2026-12-22",
     "2026-12-23"
   ],
-  "open": 8562,
-  "new_today": 22,
-  "removed_today": 46,
+  "open": 8582,
+  "new_today": 44,
+  "removed_today": 49,
   "sources": [
     {
       "id": "blackrock",
@@ -68,7 +68,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -94,7 +94,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -120,7 +120,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -146,7 +146,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -172,7 +172,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -198,7 +198,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -224,7 +224,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -250,7 +250,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -510,7 +510,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -536,7 +536,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -562,7 +562,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -588,7 +588,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -614,7 +614,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -640,7 +640,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -718,7 +718,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-06",
         "2026-12-08",
@@ -744,7 +744,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -770,7 +770,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -796,7 +796,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -843,14 +843,13 @@
     {
       "id": "fiera",
       "name": "Fiera Capital",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "ok": true,
+      "count": 11,
+      "checked_at": "2026-12-23T21:36:44.172006Z",
+      "last_success": "2026-12-23",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-30",
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
@@ -863,20 +862,20 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-19",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ]
     },
     {
       "id": "pgim",
       "name": "PGIM / Prudential",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "ok": true,
+      "count": 182,
+      "checked_at": "2026-12-23T21:41:41.644032Z",
+      "last_success": "2026-12-23",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-19",
         "2026-11-20",
         "2026-11-21",
         "2026-11-22",
@@ -889,7 +888,8 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ]
     },
     {
@@ -900,7 +900,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-22",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-12-09",
         "2026-12-10",
@@ -926,7 +926,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -952,7 +952,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -978,7 +978,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1030,7 +1030,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1051,14 +1051,13 @@
     {
       "id": "athora",
       "name": "Athora",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-22",
-      "consecutive_failures": 4,
+      "ok": true,
+      "count": 7,
+      "checked_at": "2026-12-23T21:39:48.373407Z",
+      "last_success": "2026-12-23",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-28",
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
@@ -1071,7 +1070,8 @@
         "2026-12-18",
         "2026-12-19",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1082,7 +1082,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-11-29",
         "2026-11-30",
@@ -1108,7 +1108,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-20",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1160,7 +1160,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -1841,8 +1841,8 @@
       ]
     }
   ],
-  "repair": false,
-  "history_sha256": "d52bf6ea3ced6bbe5c7bfbb0d223535d34d75c615ab33037c0e5974a9ba3a50f",
+  "repair": true,
+  "history_sha256": "ffff3626063ff0a24dfa3b57c5388888c174778cc3421e06b630a8b252ff5910",
   "briefing": {
     "matches": [
       {
@@ -2424,23 +2424,6 @@
         "education": "\u00b7 College degree required, preferably in finance or economics.",
         "skills": "\u00b7 Experience with Microsoft Office products (Word, Excel, and Teams)."
       },
-      "pgim:R-125276-1": {
-        "education": "Bachelor\u2019s degree in Accounting, Economics, Finance or Business."
-      },
-      "pgim:R-125264": {
-        "schedule": "This position follows a hybrid work model, with working 3 days in the Newark, NJ office and 2 days remote.",
-        "education": "Bachelor\u2019s degree and 2+ years of relevant experience in investment management, financial services, portfolio or risk analytics, research, or a related analytical field.",
-        "skills": "Proficiency with Excel and familiarity with investment and data analytics tools such as Bloomberg, Aladdin, SQL, and Python preferred.",
-        "compensation": "The salary range for this role is from $90,000 to $100,000."
-      },
-      "pgim:R-125280-1": {
-        "skills": "Assist with reporting requests and ad hoc inquiries using tools such as iRisk, Excel, Tableau, Cognos and related systems",
-        "education": "Bachelor\u2019s degree in Finance, Business, Economics, Accounting, Information Systems or a related field"
-      },
-      "pgim:R-125279-1": {
-        "education": "Bachelor\u2019s degree in Accounting, Finance or related field.",
-        "skills": "Advanced proficiency with Microsoft Excel and Word."
-      },
       "pimco:R106236": {
         "education": "PhD in finance, economics or quantitative discipline from leading university highly desirable",
         "skills": "Proficiency in programming; Python, MATLAB, C++, preferred",
@@ -2801,9 +2784,6 @@
         "education": "A rising junior (graduating 2029) or senior (graduating 2028) in a U.S. college/university bachelor\u2019s degree program",
         "authorization": "Authorized to work in the United States*"
       },
-      "pgim:R-125474-1": {
-        "skills": "Strong Microsoft Excel skills."
-      },
       "statestreet:R-801459": {
         "skills": "Build and maintain dashboards (e.g., Power BI) and recurring reporting, translating data into clear findings and recommendations for technical and senior non-technical audiences",
         "compensation": "$70,000 - $118,750 Annual"
@@ -2862,12 +2842,6 @@
       "cambridgeassociates:JR0000508-1": {
         "education": "Bachelor's or Master\u2019s degree (any major) with a record of high academic achievement from a reputable university in China or overseas",
         "skills": "Proficient in Microsoft Word, Excel, and PowerPoint"
-      },
-      "fiera:JR-10994": {
-        "skills": "We are committed to building a purpose-driven, performance-oriented culture where our employees are supported to grow, contribute, and excel.",
-        "education": "Master\u2019s degree in finance, accounting, business, or a related field is an asset;",
-        "schedule": "Our workplace model includes 4 days a week in the office, Monday through Thursday.",
-        "compensation": "The salary range for this position is $75,000 - $125,000 and will vary based on the candidate experience."
       },
       "merceradvisors:5507990008": {
         "education": "Bachelor\u2019s degree from an accredited institution strongly preferred (preferably Business, Economics, Accounting or Finance related)",
@@ -3111,20 +3085,6 @@
         "schedule": "This position is based in our office in Newark, NJ and will follow a hybrid schedule.",
         "compensation": "The salary range for this role is from $65,000 to $70,000."
       },
-      "pgim:R-125517-1": {
-        "schedule": "Associate Manager, Investment Operations | iRisk Data Integrity | PGIM Global Services (Letterkenny, Ireland / Hybrid 2 days a week in the office in Letterkenny)",
-        "skills": "Grow technical skills with reporting requests and ad hoc inquiries using tools such as iRisk, Excel, Tableau, Cognos and related systems",
-        "education": "Bachelor\u2019s degree in Finance, Business, Economics, Accounting, Information Systems or a related field"
-      },
-      "pgim:R-125527-1": {
-        "skills": "PC skills with strong knowledge of Excel and Outlook"
-      },
-      "pgim:R-125523-1": {
-        "schedule": "This role is a hybrid work arrangement requiring working in our Newark, NJ office 3 days a week.",
-        "education": "Bachelor\u2019s Degree Required: Majors include Finance, Accounting, and/or Economics, and a minimum GPA of 3.0",
-        "skills": "Proficient in MS Office applications (Excel, Word, PowerPoint)",
-        "compensation": "The salary range for this role is from $90,000 to $100,000."
-      },
       "schonfeld:8485266": {
         "skills": "Excellent Python programming skills"
       },
@@ -3290,6 +3250,16 @@
       },
       "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": {
         "education": "Bachelor's degree in finance, business or a related field preferred."
+      },
+      "pgim:R-125688-2": {
+        "schedule": "This position follows a hybrid work model, with working 3 days in the Newark, NJ office and 2 days remote.",
+        "education": "Bachelor\u2019s degree and 1-2 years of relevant experience in investment management, financial services, portfolio or risk analytics, research, or a related analytical field is required.",
+        "skills": "Proficiency with Excel and familiarity with investment and data analytics tools such as Bloomberg, Aladdin, SQL, and Python preferred.",
+        "compensation": "The salary range for this role is from $90,000 to $100,000."
+      },
+      "pgim:R-125687-2": {
+        "skills": "Preparing investment committee proposals that includes performing company analysis, industry research and financial modeling that form the basis for decisions on new investments of the firm",
+        "education": "Bachelor / Master degree with focus on Economics, Accounting or Finance"
       }
     },
     "locations": {
@@ -3622,7 +3592,8 @@
       "mangroup:5079774101": "texas",
       "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": "remote",
       "dimensional:2026-9144": "texas",
-      "merceradvisors:5519265008": "remote"
+      "merceradvisors:5519265008": "remote",
+      "pgim:R-125658-3": "texas"
     }
   }
 }
