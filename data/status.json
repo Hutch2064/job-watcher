@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-23T00:55:34.581778Z",
+  "run_time": "2026-12-23T02:57:54.666897Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 52,
   "successful_dates": [
@@ -56,9 +56,9 @@
     "2026-12-22",
     "2026-12-23"
   ],
-  "open": 8582,
-  "new_today": 6,
-  "removed_today": 10,
+  "open": 8575,
+  "new_today": 10,
+  "removed_today": 21,
   "sources": [
     {
       "id": "blackrock",
@@ -68,7 +68,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -94,7 +94,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -120,7 +120,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -141,14 +141,13 @@
     {
       "id": "dimensional",
       "name": "Dimensional",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "ok": true,
+      "count": 66,
+      "checked_at": "2026-12-23T02:41:31.374675Z",
+      "last_success": "2026-12-23",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-22",
         "2026-11-23",
         "2026-11-24",
         "2026-11-25",
@@ -161,20 +160,20 @@
         "2026-12-09",
         "2026-12-14",
         "2026-12-15",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ]
     },
     {
       "id": "troweprice",
       "name": "T. Rowe Price",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "ok": true,
+      "count": 124,
+      "checked_at": "2026-12-23T02:42:36.524472Z",
+      "last_success": "2026-12-23",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-19",
         "2026-11-20",
         "2026-11-21",
         "2026-11-22",
@@ -187,7 +186,8 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ]
     },
     {
@@ -198,7 +198,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -224,7 +224,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -250,7 +250,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -510,7 +510,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -536,7 +536,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -562,7 +562,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -588,7 +588,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -614,7 +614,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -640,7 +640,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -713,14 +713,13 @@
     {
       "id": "avantis",
       "name": "Avantis Investors",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-22",
-      "consecutive_failures": 1,
+      "ok": true,
+      "count": 3,
+      "checked_at": "2026-12-23T02:48:44.968182Z",
+      "last_success": "2026-12-23",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-08",
         "2026-12-09",
@@ -733,7 +732,8 @@
         "2026-12-18",
         "2026-12-19",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -744,7 +744,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -770,7 +770,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -796,7 +796,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -822,7 +822,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-11-24",
         "2026-11-25",
@@ -848,7 +848,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-30",
         "2026-12-01",
@@ -874,7 +874,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -900,7 +900,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-22",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "observed_dates": [
         "2026-12-09",
         "2026-12-10",
@@ -952,7 +952,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -978,7 +978,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1004,7 +1004,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-11-25",
         "2026-11-26",
@@ -1030,7 +1030,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1056,7 +1056,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "observed_dates": [
         "2026-11-28",
         "2026-11-29",
@@ -1082,7 +1082,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-29",
         "2026-11-30",
@@ -1108,7 +1108,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-20",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1160,7 +1160,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -1841,8 +1841,8 @@
       ]
     }
   ],
-  "repair": false,
-  "history_sha256": "3ea4255f9a7131df7d66a9d32b199b75bb5b36b63d7c669f3ce9e76d94fa01fb",
+  "repair": true,
+  "history_sha256": "35492c68e1a24a7a85603e145133d5f81a3bb5a44b55851824cc4919573bdaba",
   "briefing": {
     "matches": [
       {
@@ -1909,24 +1909,6 @@
         "education": "4-year degree from an accredited undergraduate institution with an anticipated graduation date in Spring/Summer 2027",
         "authorization": "Please note that we do not provide immigration sponsorship for this position.",
         "compensation": "The wage range for this role is $150,000 - $200,000inclusive of base salary and discretionary target bonus."
-      },
-      "dimensional:2026-8986-1": {
-        "education": "Bachelor\u2019s degree.",
-        "authorization": "This role is not eligible for immigration sponsorship."
-      },
-      "dimensional:2026-9077": {
-        "compensation": "$57,000 - $73,000",
-        "education": "Bachelor\u2019s degree, or equivalent, in a relevant discipline is preferred.",
-        "skills": "Strong computer skills (Excel and Access) with the ability to learn additional technical applications as needed"
-      },
-      "dimensional:2026-9078": {
-        "compensation": "$57,000 - $73,000",
-        "education": "Bachelor\u2019s degree, or equivalent, in a relevant discipline is preferred.",
-        "skills": "Strong computer skills (Excel and Access) with the ability to learn additional technical applications as needed"
-      },
-      "dimensional:2026-8760": {
-        "education": "Bachelor\u2019s degree in Finance/Economics, Mathematics, Statistics, Computer Science, Engineering, or a related field.",
-        "skills": "Proficiency in Python programming is required."
       },
       "dimensional:2026-9044": {
         "education": "Our team is seeking an PhD Researcher in Austin, Texas to help deliver these key services.",
@@ -2276,17 +2258,11 @@
         "skills": "Deep Excel proficiency including dynamic borrowing base models, multi-tab surveillance workbooks, financial models, sensitivity analyses, and covenant and reporting dashboards",
         "compensation": "It is expected that the annual base salary for this role will range from $110,000 \u2013 $120,000."
       },
-      "troweprice:81079": {
-        "skills": "Develop and maintain dashboards, visualizations, and automated reporting using Power BI, Tableau, and similar tools.",
-        "education": "Bachelor's degree or equivalent combination of education and experience.",
-        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
-        "compensation": "$77,000.00 - $131,000.00 for the location of: Maryland, Colorado, Washington and remote workers"
+      "troweprice:83219-2": {
+        "schedule": "US Remote Location"
       },
-      "troweprice:83553": {
-        "education": "Bachelor's degree or equivalent combination of education and relevant experience.",
-        "skills": "Advanced Excel skills; familiarity with Python, SQL, or other analytical tools.",
-        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
-        "compensation": "$69,500.00 - $118,000.00 for the location of: Maryland, Colorado, Washington and remote workers"
+      "troweprice:83216": {
+        "schedule": "US Remote Location"
       },
       "vanguard:182782": {
         "education": "Pursuing a bachelor\u2019s or master\u2019s degree in Computer Science, Information Technology, Engineering, or a related field (required)",
@@ -2561,16 +2537,6 @@
         "education": "Bachelor\u2019s degree in Finance, Economics, Accounting, or a related discipline.",
         "skills": "Proficient in Excel and PowerPoint; experience with Bloomberg or similar market data systems preferred."
       },
-      "troweprice:84338": {
-        "education": "Progress towards an MBA, MS in Finance, or CFA designation.",
-        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
-        "compensation": "$80,000.00-$95,000.00 for the location of: Maryland, Colorado, Washington and remote workers"
-      },
-      "troweprice:83600-1": {
-        "education": "Bachelor's degree in Accounting, Finance, or related field",
-        "schedule": "This role is eligible for hybrid work, with up to one day per week from home.",
-        "compensation": "$59,000.00 - $94,500.00 for the location of: Maryland, Colorado, Washington and remote workers"
-      },
       "mangroup:5028267101": {
         "skills": "Expertise using Excel and operational systems, with an interest in technology, automation and process improvement.",
         "compensation": "$75,000\u2014$85,000 USD"
@@ -2648,16 +2614,6 @@
       "fidelity:2138046": {
         "authorization": "Fidelity will not provide immigration sponsorship for this position.",
         "schedule": "This transition does not apply to fully remote roles."
-      },
-      "troweprice:84430": {
-        "education": "Bachelor's degree or an equivalent combination of education and work experience",
-        "schedule": "This role is eligible for hybrid work, with up to one day per week from home, after the successful completion of a training program.",
-        "compensation": "$50,000 - $50,000 for the location of: Maryland, Colorado, Washington and remote workers"
-      },
-      "troweprice:84347-1": {
-        "education": "Bachelor's degree or an equivalent combination of education and work experience",
-        "schedule": "This role is eligible for hybrid work, with up to one day per week from home, after the successful completion of a training program.",
-        "compensation": "$50,000 - $50,000 for the location of: Maryland, Colorado, Washington and remote workers"
       },
       "vanguard:183916": {
         "authorization": "Vanguard is not offering visa sponsorship for this position."
@@ -2815,6 +2771,18 @@
       "aqr:7013706": {
         "skills": "Programming skills with demonstrated experience; Python preferred but not required"
       },
+      "troweprice:83227-1": {
+        "schedule": "US Remote Location"
+      },
+      "troweprice:83225": {
+        "schedule": "US Remote Location"
+      },
+      "troweprice:83228": {
+        "schedule": "US Remote Location"
+      },
+      "troweprice:83229": {
+        "schedule": "US Remote Location"
+      },
       "mangroup:5034464101": {
         "skills": "Strong Excel and Microsoft Office skills",
         "compensation": "$80,000\u2014$100,000 USD"
@@ -2834,13 +2802,6 @@
       "statestreet:R-801459": {
         "skills": "Build and maintain dashboards (e.g., Power BI) and recurring reporting, translating data into clear findings and recommendations for technical and senior non-technical audiences",
         "compensation": "$70,000 - $118,750 Annual"
-      },
-      "troweprice:84641": {
-        "education": "The 2027 Summer MBA Intern, Fixed Income (Credit Research), will conduct an in-depth fundamental credit analysis of an assigned industry, sector, or group of issuers.",
-        "skills": "Proficiency with Microsoft Excel and PowerPoint.",
-        "authorization": "Applicants for employment in the US must have work authorization that does not now or in the future require sponsorship of a visa for employment authorization in the United States (e.g., H1-B visa, F-1 visa (OPT), TN visa or any other non-immigrant work status.",
-        "schedule": "This role is eligible for hybrid work, with up to one day a week from home.",
-        "compensation": "$180,000 - $180,000 for the location of: Maryland, Colorado, Washington and remote workers"
       },
       "bmo:R260032580-2": {
         "schedule": "As a fully remote role, you'll have the opportunity to build a meaningful career while helping clients make confident investment decisions and achieve their financial goals.",
@@ -2879,10 +2840,6 @@
         "education": "High School diploma with a Bachelor\u2019s degree highly preferred",
         "skills": "Strong MS Word, Excel, and Outlook skills required; prior use of CRM system (Salesforce) a plus",
         "compensation": "$31\u2014$36 USD"
-      },
-      "dimensional:2026-9132": {
-        "education": "Bachelor\u2019s degree, or equivalent, is preferred.",
-        "skills": "Strong Excel skills with the ability to manipulate large data sets."
       },
       "aqr:8373646": {
         "education": "Bachelor's degree, with a preferred concentration in computer science, financial engineering or other related fields",
@@ -3337,7 +3294,6 @@
       "dimensional:2026-8645": "texas",
       "dimensional:2026-8981": "texas",
       "dimensional:2026-8906": "texas",
-      "dimensional:2026-8986-1": "texas",
       "dimensional:2026-8875": "texas",
       "dimensional:2026-9026": "texas",
       "dimensional:2026-9032": "texas",
@@ -3348,7 +3304,6 @@
       "dimensional:2026-9002": "texas",
       "dimensional:2026-9003": "texas",
       "dimensional:2026-8997": "texas",
-      "dimensional:2026-8999": "texas",
       "dimensional:2026-8985-1": "texas",
       "dimensional:2026-8957": "texas",
       "dimensional:2026-8865": "texas",
@@ -3657,7 +3612,8 @@
       "vestwell:8079065003": "texas",
       "epwealth:e5402e2e-32e1-4f54-aed1-3cfe87de842e": "remote",
       "mangroup:5079774101": "texas",
-      "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": "remote"
+      "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": "remote",
+      "dimensional:2026-9144": "texas"
     }
   }
 }
