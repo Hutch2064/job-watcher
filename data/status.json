@@ -1,7 +1,7 @@
 {
-  "run_time": "2026-12-22T19:45:09.563025Z",
+  "run_time": "2026-12-23T00:55:34.581778Z",
   "first_run_date": "2026-11-02",
-  "days_with_success": 51,
+  "days_with_success": 52,
   "successful_dates": [
     "2026-11-02",
     "2026-11-03",
@@ -53,11 +53,12 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "open": 8585,
-  "new_today": 13,
-  "removed_today": 23,
+  "open": 8582,
+  "new_today": 6,
+  "removed_today": 10,
   "sources": [
     {
       "id": "blackrock",
@@ -67,7 +68,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -93,7 +94,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -119,7 +120,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -145,7 +146,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -171,7 +172,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -197,7 +198,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -223,7 +224,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -249,7 +250,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -272,12 +273,11 @@
       "name": "Point72",
       "ok": true,
       "count": 197,
-      "checked_at": "2026-12-22T19:26:25.369149Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:03.297386Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -290,20 +290,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "bridgewater",
       "name": "Bridgewater Associates",
       "ok": true,
-      "count": 15,
-      "checked_at": "2026-12-22T19:25:59.309284Z",
-      "last_success": "2026-12-22",
+      "count": 13,
+      "checked_at": "2026-12-23T00:34:35.706420Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -316,7 +316,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -324,12 +325,11 @@
       "name": "Connor, Clark & Lunn",
       "ok": true,
       "count": 7,
-      "checked_at": "2026-12-22T19:25:56.468408Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:36.106711Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -342,7 +342,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -350,12 +351,11 @@
       "name": "TPG",
       "ok": true,
       "count": 9,
-      "checked_at": "2026-12-22T19:25:58.500752Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:41.364222Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -368,7 +368,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -376,12 +377,11 @@
       "name": "Jane Street",
       "ok": true,
       "count": 214,
-      "checked_at": "2026-12-22T19:26:05.084983Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:43.677305Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -394,20 +394,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "betterment",
       "name": "Betterment",
       "ok": true,
-      "count": 16,
-      "checked_at": "2026-12-22T19:26:00.965507Z",
-      "last_success": "2026-12-22",
+      "count": 15,
+      "checked_at": "2026-12-23T00:34:42.918232Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -420,7 +420,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -428,12 +429,11 @@
       "name": "Man Group",
       "ok": true,
       "count": 55,
-      "checked_at": "2026-12-22T19:26:10.224797Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:55.412970Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -446,20 +446,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "aqr",
       "name": "AQR",
       "ok": true,
-      "count": 44,
-      "checked_at": "2026-12-22T19:26:15.461931Z",
-      "last_success": "2026-12-22",
+      "count": 43,
+      "checked_at": "2026-12-23T00:34:52.038705Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -472,7 +472,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -480,12 +481,11 @@
       "name": "WisdomTree UK",
       "ok": true,
       "count": 4,
-      "checked_at": "2026-12-22T19:26:10.849779Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:52.410505Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -498,7 +498,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -509,7 +510,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -535,7 +536,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -561,7 +562,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -587,7 +588,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -613,7 +614,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -639,7 +640,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -661,13 +662,12 @@
       "id": "gmo",
       "name": "GMO",
       "ok": true,
-      "count": 5,
-      "checked_at": "2026-12-22T19:26:11.454804Z",
-      "last_success": "2026-12-22",
+      "count": 4,
+      "checked_at": "2026-12-23T00:34:52.791017Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -680,7 +680,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -688,12 +689,11 @@
       "name": "Harris | Oakmark",
       "ok": true,
       "count": 6,
-      "checked_at": "2026-12-22T19:26:15.056070Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:56.725045Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -706,18 +706,19 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "avantis",
       "name": "Avantis Investors",
-      "ok": true,
-      "count": 3,
-      "checked_at": "2026-12-22T19:36:58.200294Z",
+      "ok": false,
+      "count": 0,
+      "error": "Board check deferred",
+      "suspect": false,
       "last_success": "2026-12-22",
-      "warning": "",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-12-05",
         "2026-12-06",
@@ -743,7 +744,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -769,7 +770,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -795,7 +796,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -821,7 +822,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "observed_dates": [
         "2026-11-24",
         "2026-11-25",
@@ -847,7 +848,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-30",
         "2026-12-01",
@@ -873,7 +874,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -899,7 +900,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-22",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-09",
         "2026-12-10",
@@ -920,14 +921,13 @@
     {
       "id": "ontarioteachers",
       "name": "Ontario Teachers Pension Plan",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "ok": true,
+      "count": 26,
+      "checked_at": "2026-12-23T00:54:51.343674Z",
+      "last_success": "2026-12-23",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-21",
         "2026-11-22",
         "2026-11-23",
         "2026-11-24",
@@ -940,7 +940,8 @@
         "2026-12-01",
         "2026-12-12",
         "2026-12-14",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-23"
       ]
     },
     {
@@ -951,7 +952,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -977,7 +978,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1003,7 +1004,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "observed_dates": [
         "2026-11-25",
         "2026-11-26",
@@ -1029,7 +1030,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1055,7 +1056,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-22",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-28",
         "2026-11-29",
@@ -1076,12 +1077,12 @@
     {
       "id": "jupiteram",
       "name": "Jupiter Asset Management",
-      "ok": true,
-      "count": 11,
-      "checked_at": "2026-12-22T19:43:05.618456Z",
+      "ok": false,
+      "count": 0,
+      "error": "Board check deferred",
+      "suspect": false,
       "last_success": "2026-12-22",
-      "warning": "Some location or description details were unavailable",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "observed_dates": [
         "2026-11-29",
         "2026-11-30",
@@ -1107,7 +1108,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-20",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1130,12 +1131,11 @@
       "name": "CAAT Pension Plan",
       "ok": true,
       "count": 11,
-      "checked_at": "2026-12-22T19:43:48.518980Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:55:12.719256Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1148,7 +1148,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1159,7 +1160,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -1182,12 +1183,11 @@
       "name": "ICONIQ",
       "ok": true,
       "count": 14,
-      "checked_at": "2026-12-22T19:26:15.729550Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:56.907519Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1200,7 +1200,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1208,12 +1209,11 @@
       "name": "Forteus / Numeus",
       "ok": true,
       "count": 1,
-      "checked_at": "2026-12-22T19:26:18.260041Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:34:59.400554Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1226,7 +1226,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1234,12 +1235,11 @@
       "name": "Choreo",
       "ok": true,
       "count": 3,
-      "checked_at": "2026-12-22T19:26:16.968991Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:00.138789Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1252,7 +1252,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1260,12 +1261,11 @@
       "name": "Star Mountain Capital",
       "ok": true,
       "count": 9,
-      "checked_at": "2026-12-22T19:26:27.035141Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:04.427161Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1278,7 +1278,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1286,12 +1287,11 @@
       "name": "CAIS",
       "ok": true,
       "count": 18,
-      "checked_at": "2026-12-22T19:26:18.731408Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:00.423409Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1304,7 +1304,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1312,12 +1313,11 @@
       "name": "CC&L Quantitative",
       "ok": true,
       "count": 8,
-      "checked_at": "2026-12-22T19:26:25.032843Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:02.944367Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1330,7 +1330,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1338,12 +1339,11 @@
       "name": "Galvanize",
       "ok": true,
       "count": 4,
-      "checked_at": "2026-12-22T19:26:25.971788Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:05.639241Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1356,20 +1356,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "merceradvisors",
       "name": "Mercer Advisors",
       "ok": true,
-      "count": 101,
-      "checked_at": "2026-12-22T19:26:41.600315Z",
-      "last_success": "2026-12-22",
+      "count": 103,
+      "checked_at": "2026-12-23T00:35:21.277344Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1382,20 +1382,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "icapital",
       "name": "iCapital",
       "ok": true,
-      "count": 214,
-      "checked_at": "2026-12-22T19:26:31.118659Z",
-      "last_success": "2026-12-22",
+      "count": 215,
+      "checked_at": "2026-12-23T00:35:12.502561Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1408,7 +1408,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1416,12 +1417,11 @@
       "name": "WisdomTree US",
       "ok": true,
       "count": 5,
-      "checked_at": "2026-12-22T19:26:27.532565Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:05.984272Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1434,7 +1434,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1442,12 +1443,11 @@
       "name": "EP Wealth Advisors",
       "ok": true,
       "count": 49,
-      "checked_at": "2026-12-22T19:26:28.409823Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:06.543846Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1460,7 +1460,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1468,12 +1469,11 @@
       "name": "Wealthfront",
       "ok": true,
       "count": 12,
-      "checked_at": "2026-12-22T19:26:29.131292Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:07.473293Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1486,7 +1486,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1494,12 +1495,11 @@
       "name": "Global X ETFs",
       "ok": true,
       "count": 2,
-      "checked_at": "2026-12-22T19:26:29.283562Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:07.589111Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1512,7 +1512,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1520,12 +1521,11 @@
       "name": "Range",
       "ok": true,
       "count": 52,
-      "checked_at": "2026-12-22T19:26:29.479122Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:07.811836Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1538,20 +1538,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "compound",
       "name": "Compound Planning",
       "ok": true,
-      "count": 4,
-      "checked_at": "2026-12-22T19:26:29.689156Z",
-      "last_success": "2026-12-22",
+      "count": 5,
+      "checked_at": "2026-12-23T00:35:08.091983Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1564,7 +1564,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1572,12 +1573,11 @@
       "name": "Calamos Investments",
       "ok": true,
       "count": 40,
-      "checked_at": "2026-12-22T19:26:30.086793Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:08.479546Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1590,7 +1590,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1598,12 +1599,11 @@
       "name": "VanEck",
       "ok": true,
       "count": 34,
-      "checked_at": "2026-12-22T19:26:30.531707Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:09.267403Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1616,20 +1616,20 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "americancentury",
       "name": "American Century Investments",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-22",
-      "consecutive_failures": 1,
+      "ok": true,
+      "count": 16,
+      "checked_at": "2026-12-23T00:55:14.453901Z",
+      "last_success": "2026-12-23",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-01",
         "2026-12-05",
         "2026-12-06",
         "2026-12-08",
@@ -1642,7 +1642,8 @@
         "2026-12-18",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1650,12 +1651,11 @@
       "name": "Vise",
       "ok": true,
       "count": 14,
-      "checked_at": "2026-12-22T19:26:30.601699Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:09.377971Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1668,7 +1668,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1676,13 +1677,14 @@
       "name": "Vestwell",
       "ok": true,
       "count": 31,
-      "checked_at": "2026-12-22T19:26:37.979303Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:13.413784Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1690,27 +1692,29 @@
       "name": "Optiver",
       "ok": true,
       "count": 131,
-      "checked_at": "2026-12-22T19:26:40.620509Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:22.847410Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
       "id": "drweng",
       "name": "DRW",
       "ok": true,
-      "count": 140,
-      "checked_at": "2026-12-22T19:26:47.103304Z",
-      "last_success": "2026-12-22",
+      "count": 138,
+      "checked_at": "2026-12-23T00:35:26.258669Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1718,13 +1722,14 @@
       "name": "WorldQuant",
       "ok": true,
       "count": 80,
-      "checked_at": "2026-12-22T19:26:56.091697Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:34.529719Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1732,13 +1737,14 @@
       "name": "Schonfeld",
       "ok": true,
       "count": 63,
-      "checked_at": "2026-12-22T19:26:47.250506Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:27.194208Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1746,13 +1752,14 @@
       "name": "Squarepoint Capital",
       "ok": true,
       "count": 84,
-      "checked_at": "2026-12-22T19:26:50.602361Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:31.692624Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1760,13 +1767,14 @@
       "name": "PDT Partners",
       "ok": true,
       "count": 16,
-      "checked_at": "2026-12-22T19:26:50.101480Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:29.942448Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1774,13 +1782,14 @@
       "name": "General Atlantic",
       "ok": true,
       "count": 12,
-      "checked_at": "2026-12-22T19:26:50.752584Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:31.235546Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1788,13 +1797,14 @@
       "name": "Capstone Investment Advisors",
       "ok": true,
       "count": 6,
-      "checked_at": "2026-12-22T19:26:52.246064Z",
-      "last_success": "2026-12-22",
+      "checked_at": "2026-12-23T00:35:32.180589Z",
+      "last_success": "2026-12-23",
       "warning": "",
       "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ]
     },
     {
@@ -1832,29 +1842,29 @@
     }
   ],
   "repair": false,
-  "history_sha256": "24b9734dae8fd72fad9c1b5e343ab1a1a9a78542834fc2d59a6da2e039dfba1e",
+  "history_sha256": "3ea4255f9a7131df7d66a9d32b199b75bb5b36b63d7c669f3ce9e76d94fa01fb",
   "briefing": {
     "matches": [
       {
         "posting_id": "squarepointcapital:8209423",
-        "score": 85,
+        "score": 83,
         "route": "Investment research and selection",
         "breakdown": {
           "role": 45,
           "experience": 35,
           "duties": 0,
-          "recency": 5
+          "recency": 3
         }
       },
       {
         "posting_id": "vestwell:8211079003",
-        "score": 75,
+        "score": 73,
         "route": "Analytical investment operations",
         "breakdown": {
           "role": 25,
           "experience": 35,
           "duties": 10,
-          "recency": 5
+          "recency": 3
         }
       }
     ],
@@ -1894,11 +1904,6 @@
         "skills": "Coding & programming skills (Python or similar)",
         "compensation": "Investments:$6,500 \u2013 $8,500",
         "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
-      },
-      "bridgewater:8294673002": {
-        "education": "Bachelor\u2019s or Master\u2019s degree with a strong academic and extracurricular track record",
-        "authorization": "Please note that we do provide immigration sponsorship for this position.",
-        "compensation": "The wage range for this role is $130,000 \u2013 $260,000 inclusive of base salary and discretionary target bonus."
       },
       "bridgewater:8811654002": {
         "education": "4-year degree from an accredited undergraduate institution with an anticipated graduation date in Spring/Summer 2027",
@@ -2297,11 +2302,6 @@
         "schedule": "This transition does not apply to fully remote roles.",
         "compensation": "The base salary range for this position is $59,000 - $74,000 per year."
       },
-      "americancentury:R0005403": {
-        "authorization": "Applicants must be authorized to work in the U.S. without visa sponsorship, now or in the future.",
-        "schedule": "Upon the successful completion of the initial training period and showing proficiency, employees can look forward to a hybrid work schedule of up to 3 days in-office and 2 days from home (subject to change based on business needs)",
-        "education": "Bachelor\u2019s degree or an equivalent combination of education and work experience"
-      },
       "ares:R8618": {
         "skills": "Proven proficiency and advanced knowledge of Word, Excel, PowerPoint, Outlook, Adobe Acrobat, and the Internet required.",
         "compensation": "$85,000.00 - $105,000.00"
@@ -2442,26 +2442,6 @@
       "northerntrust:R155832": {
         "education": "\u00b7 College degree required, preferably in finance or economics.",
         "skills": "\u00b7 Experience with Microsoft Office products (Word, Excel, and Teams)."
-      },
-      "ontarioteachers:7302": {
-        "education": "Undergraduate degree in a relevant area.",
-        "skills": "Proficiency in Microsoft Excel, PowerPoint and Word, with intermediate to advanced capability appropriate to analytical and presentation work."
-      },
-      "ontarioteachers:7300": {
-        "education": "Undergraduate or graduate degree in quantitative discipline such as Computer Engineering, Software Engineering or Computer Science.",
-        "skills": "Preferred knowledge in Python, MATLAB, and SQL."
-      },
-      "ontarioteachers:7296": {
-        "skills": "Build and employ financial modeling tools to analyze investment opportunities;",
-        "education": "Bachelor\u2019s degree required, with the pursuit of a CFA designation considered a plus"
-      },
-      "ontarioteachers:7248": {
-        "skills": "Build and employ financial modeling tools to analyze investment opportunities;",
-        "education": "Bachelor\u2019s degree required, with the pursuit of a CFA designation considered a plus"
-      },
-      "ontarioteachers:7188": {
-        "skills": "Build and employ financial modeling tools to analyze investment opportunities;",
-        "education": "Bachelor\u2019s degree required"
       },
       "pgim:R-125276-1": {
         "education": "Bachelor\u2019s degree in Accounting, Economics, Finance or Business."
@@ -2641,11 +2621,6 @@
       },
       "blackrock:R267090": {
         "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
-      },
-      "bridgewater:8937950002": {
-        "education": "Bachelors or Masters degree, preferably in STEM, Economics or Finance (or related degrees), with a strong academic and extracurricular track record",
-        "authorization": "Please note that we do provide immigration sponsorship for this position.",
-        "compensation": "The wage range for this role is $130,000-$260,000 inclusive of base salary and discretionary target bonus."
       },
       "fidelity:2137679-1": {
         "authorization": "Fidelity will not provide immigration sponsorship for this position.",
@@ -2916,12 +2891,6 @@
       "oakmark:4735785006": {
         "education": "2027 Summer - Investment Research MBA Internship",
         "compensation": "$200,000\u2014$200,000 USD"
-      },
-      "ontarioteachers:7382": {
-        "education": "Bachelor's degree required or equivalent experience",
-        "skills": "Strong financial modelling and quantitative analysis skills, with advanced proficiency in Excel and PowerPoint",
-        "compensation": "The base salary range for this position ranges from USD $140,000 to $180,000.",
-        "schedule": "A flexible/hybrid work environment combining in-office collaboration and work from home."
       },
       "cambridgeassociates:JR0000508-1": {
         "education": "Bachelor's or Master\u2019s degree (any major) with a record of high academic achievement from a reputable university in China or overseas",
@@ -3351,6 +3320,9 @@
         "education": "Bachelor\u2019s degree in accounting",
         "skills": "Strong Excel skills",
         "compensation": "$80,000\u2014$90,000 USD"
+      },
+      "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": {
+        "education": "Bachelor's degree in finance, business or a related field preferred."
       }
     },
     "locations": {
@@ -3684,7 +3656,8 @@
       "vestwell:8208657003": "texas",
       "vestwell:8079065003": "texas",
       "epwealth:e5402e2e-32e1-4f54-aed1-3cfe87de842e": "remote",
-      "mangroup:5079774101": "texas"
+      "mangroup:5079774101": "texas",
+      "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": "remote"
     }
   }
 }
