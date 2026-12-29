@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-29T20:26:26.249171Z",
+  "run_time": "2026-12-29T22:36:14.819862Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 58,
   "successful_dates": [
@@ -62,9 +62,9 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "open": 8555,
-  "new_today": 3,
-  "removed_today": 15,
+  "open": 8553,
+  "new_today": 7,
+  "removed_today": 21,
   "sources": [
     {
       "id": "blackrock",
@@ -74,7 +74,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -100,7 +100,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -126,7 +126,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -147,14 +147,13 @@
     {
       "id": "dimensional",
       "name": "Dimensional",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-25",
-      "consecutive_failures": 16,
+      "ok": true,
+      "count": 64,
+      "checked_at": "2026-12-29T22:18:29.002342Z",
+      "last_success": "2026-12-29",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-24",
         "2026-11-25",
         "2026-11-26",
         "2026-11-27",
@@ -167,7 +166,8 @@
         "2026-12-15",
         "2026-12-21",
         "2026-12-23",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-29"
       ]
     },
     {
@@ -178,7 +178,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -204,7 +204,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -230,7 +230,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -251,14 +251,13 @@
     {
       "id": "apollo",
       "name": "Apollo",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-26",
-      "consecutive_failures": 12,
+      "ok": true,
+      "count": 48,
+      "checked_at": "2026-12-29T22:22:20.938222Z",
+      "last_success": "2026-12-29",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-25",
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
@@ -271,7 +270,8 @@
         "2026-12-22",
         "2026-12-24",
         "2026-12-25",
-        "2026-12-26"
+        "2026-12-26",
+        "2026-12-29"
       ]
     },
     {
@@ -516,7 +516,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -542,7 +542,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -568,7 +568,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -594,7 +594,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-28",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -620,7 +620,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -646,7 +646,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -719,12 +719,12 @@
     {
       "id": "avantis",
       "name": "Avantis Investors",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
+      "ok": true,
+      "count": 3,
+      "checked_at": "2026-12-29T22:25:28.161126Z",
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-15",
         "2026-12-16",
@@ -750,7 +750,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-24",
-      "consecutive_failures": 18,
+      "consecutive_failures": 19,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -776,7 +776,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -797,14 +797,13 @@
     {
       "id": "wellington",
       "name": "Wellington Management",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-28",
-      "consecutive_failures": 4,
+      "ok": true,
+      "count": 120,
+      "checked_at": "2026-12-29T22:32:28.723519Z",
+      "last_success": "2026-12-29",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-25",
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
@@ -817,20 +816,20 @@
         "2026-12-24",
         "2026-12-25",
         "2026-12-27",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29"
       ]
     },
     {
       "id": "russell",
       "name": "Russell Investments",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-28",
-      "consecutive_failures": 4,
+      "ok": true,
+      "count": 29,
+      "checked_at": "2026-12-29T22:29:24.478250Z",
+      "last_success": "2026-12-29",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-30",
         "2026-12-01",
         "2026-12-08",
         "2026-12-12",
@@ -843,18 +842,19 @@
         "2026-12-25",
         "2026-12-26",
         "2026-12-27",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29"
       ]
     },
     {
       "id": "fiera",
       "name": "Fiera Capital",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
+      "ok": true,
+      "count": 10,
+      "checked_at": "2026-12-29T22:29:49.251050Z",
       "last_success": "2026-12-29",
-      "consecutive_failures": 2,
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
         "2026-12-10",
         "2026-12-11",
@@ -880,7 +880,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -927,14 +927,13 @@
     {
       "id": "ontarioteachers",
       "name": "Ontario Teachers Pension Plan",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-23",
-      "consecutive_failures": 24,
+      "ok": true,
+      "count": 26,
+      "checked_at": "2026-12-29T22:30:40.088926Z",
+      "last_success": "2026-12-29",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-22",
         "2026-11-23",
         "2026-11-24",
         "2026-11-25",
@@ -947,7 +946,8 @@
         "2026-12-12",
         "2026-12-14",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-29"
       ]
     },
     {
@@ -958,7 +958,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -984,7 +984,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1036,7 +1036,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1088,7 +1088,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-11",
         "2026-12-12",
@@ -1114,7 +1114,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-20",
-      "consecutive_failures": 31,
+      "consecutive_failures": 32,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1166,7 +1166,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-24",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -1901,8 +1901,8 @@
       ]
     }
   ],
-  "repair": false,
-  "history_sha256": "4b7067389948745afa3ecf2150ae46b4023d3d46bcbdbe2de738882b0901e484",
+  "repair": true,
+  "history_sha256": "7aa95799cb3ba06bb8e84604eb83d87cfd7e72bc05d53ef9851310025f9a48d4",
   "briefing": {
     "matches": [
       {
@@ -1957,21 +1957,6 @@
         "education": "4-year degree from an accredited undergraduate institution with an anticipated graduation date in Spring/Summer 2027",
         "authorization": "Please note that we do not provide immigration sponsorship for this position.",
         "compensation": "The wage range for this role is $150,000 - $200,000inclusive of base salary and discretionary target bonus."
-      },
-      "dimensional:2026-8986-1": {
-        "education": "Bachelor\u2019s degree.",
-        "authorization": "This role is not eligible for immigration sponsorship."
-      },
-      "dimensional:2026-8760": {
-        "education": "Bachelor\u2019s degree in Finance/Economics, Mathematics, Statistics, Computer Science, Engineering, or a related field.",
-        "skills": "Proficiency in Python programming is required."
-      },
-      "dimensional:2026-9044": {
-        "education": "Our team is seeking an PhD Researcher in Austin, Texas to help deliver these key services.",
-        "skills": "Proficiency in Python programming is required."
-      },
-      "dimensional:2026-8865": {
-        "authorization": "This role is not eligible for immigration sponsorship."
       },
       "fidelity:2137058": {
         "authorization": "Fidelity will not provide immigration sponsorship for this position.",
@@ -2423,6 +2408,9 @@
       "wellington:R94529": {
         "skills": "Exhibit strong proficiency in computer skills and digital literacy, particularly with Word, Excel, and similar software applications"
       },
+      "wellington:R95074": {
+        "skills": "Comfortable with SDLC tools such as issue tracking (JIRA), source code management (Git), CI/CD (Jenkins / GitHub Actions), IDEs (VS Code / IntelliJ / Eclipse), AI tools (Claude Code / GitHub Copilot), cloud platforms (AWS / Azure), languages (Java / Python / TypeScript), and databases (Oracle / Postgres)"
+      },
       "fidelity:2134215": {
         "authorization": "Fidelity will not provide immigration sponsorship for this position.",
         "schedule": "This transition does not apply to fully remote roles."
@@ -2693,9 +2681,21 @@
         "education": "2027 Summer - Investment Research MBA Internship",
         "compensation": "$200,000\u2014$200,000 USD"
       },
+      "ontarioteachers:7382": {
+        "education": "Bachelor's degree required or equivalent experience",
+        "skills": "Strong financial modelling and quantitative analysis skills, with advanced proficiency in Excel and PowerPoint",
+        "compensation": "The base salary range for this position ranges from USD $140,000 to $180,000.",
+        "schedule": "A flexible/hybrid work environment combining in-office collaboration and work from home."
+      },
       "cambridgeassociates:JR0000508-1": {
         "education": "Bachelor's or Master\u2019s degree (any major) with a record of high academic achievement from a reputable university in China or overseas",
         "skills": "Proficient in Microsoft Word, Excel, and PowerPoint"
+      },
+      "fiera:JR-10994": {
+        "skills": "We are committed to building a purpose-driven, performance-oriented culture where our employees are supported to grow, contribute, and excel.",
+        "education": "Master\u2019s degree in finance, accounting, business, or a related field is an asset;",
+        "schedule": "Our workplace model includes 4 days a week in the office, Monday through Thursday.",
+        "compensation": "The salary range for this position is $75,000 - $125,000 and will vary based on the candidate experience."
       },
       "merceradvisors:5507990008": {
         "education": "Bachelor\u2019s degree from an accredited institution strongly preferred (preferably Business, Economics, Accounting or Finance related)",
@@ -3136,7 +3136,6 @@
       "dimensional:2026-8645": "texas",
       "dimensional:2026-8981": "texas",
       "dimensional:2026-8906": "texas",
-      "dimensional:2026-8986-1": "texas",
       "dimensional:2026-8875": "texas",
       "dimensional:2026-9026": "texas",
       "dimensional:2026-9032": "texas",
@@ -3144,12 +3143,9 @@
       "dimensional:2024-7861": "texas",
       "dimensional:2026-8760": "texas",
       "dimensional:2026-9044": "texas",
-      "dimensional:2026-9002": "texas",
       "dimensional:2026-9003": "texas",
-      "dimensional:2026-8997": "texas",
       "dimensional:2026-8985-1": "texas",
       "dimensional:2026-8957": "texas",
-      "dimensional:2026-8865": "texas",
       "fidelity:2137058": "texas",
       "fidelity:2135017": "texas",
       "fidelity:2137632": "texas",
@@ -3446,7 +3442,6 @@
       "epwealth:e5402e2e-32e1-4f54-aed1-3cfe87de842e": "remote",
       "mangroup:5079774101": "texas",
       "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": "remote",
-      "dimensional:2026-9144": "texas",
       "merceradvisors:5519265008": "remote",
       "pgim:R-125658-3": "texas"
     }
