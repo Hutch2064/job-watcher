@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-30T01:45:50.596868Z",
+  "run_time": "2026-12-30T03:08:29.811758Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 59,
   "successful_dates": [
@@ -75,7 +75,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -101,7 +101,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -127,7 +127,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -153,7 +153,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-25",
         "2026-11-26",
@@ -179,7 +179,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -205,7 +205,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -231,7 +231,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -257,7 +257,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-26",
         "2026-11-27",
@@ -517,7 +517,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -543,7 +543,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -569,7 +569,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -595,7 +595,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-28",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -621,7 +621,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -647,7 +647,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -751,7 +751,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-24",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -777,7 +777,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -803,7 +803,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-26",
         "2026-11-27",
@@ -824,14 +824,13 @@
     {
       "id": "russell",
       "name": "Russell Investments",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "ok": true,
+      "count": 29,
+      "checked_at": "2026-12-30T02:59:30.635688Z",
+      "last_success": "2026-12-30",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-01",
         "2026-12-08",
         "2026-12-12",
         "2026-12-15",
@@ -844,20 +843,20 @@
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ]
     },
     {
       "id": "fiera",
       "name": "Fiera Capital",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "ok": true,
+      "count": 10,
+      "checked_at": "2026-12-30T03:01:41.286675Z",
+      "last_success": "2026-12-30",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-10",
         "2026-12-11",
         "2026-12-12",
         "2026-12-14",
@@ -870,7 +869,8 @@
         "2026-12-25",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ]
     },
     {
@@ -881,7 +881,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -933,7 +933,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -959,7 +959,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -985,7 +985,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1011,7 +1011,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-01",
         "2026-12-08",
@@ -1037,7 +1037,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1063,7 +1063,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-12",
         "2026-12-14",
@@ -1089,7 +1089,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-12-11",
         "2026-12-12",
@@ -1115,7 +1115,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-20",
-      "consecutive_failures": 33,
+      "consecutive_failures": 34,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1167,7 +1167,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-24",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -1604,14 +1604,13 @@
     {
       "id": "vaneck",
       "name": "VanEck",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-29",
-      "consecutive_failures": 1,
+      "ok": true,
+      "count": 36,
+      "checked_at": "2026-12-30T02:47:53.933901Z",
+      "last_success": "2026-12-30",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-16",
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
@@ -1624,7 +1623,8 @@
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ]
     },
     {
@@ -1911,8 +1911,8 @@
       ]
     }
   ],
-  "repair": false,
-  "history_sha256": "141d0571b9ce973f98e0a9f68e6a939bf0953f97c9a622ca43c97fb5393d32a3",
+  "repair": true,
+  "history_sha256": "e683cd0b1f0ce58db297fff1eba26cc4ec21b8be9133fbec2e4c775f7c76352b",
   "briefing": {
     "matches": [
       {
