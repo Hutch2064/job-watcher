@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-31T01:30:24.026224Z",
+  "run_time": "2026-12-31T03:10:10.446159Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 60,
   "successful_dates": [
@@ -64,9 +64,9 @@
     "2026-12-30",
     "2026-12-31"
   ],
-  "open": 8542,
-  "new_today": 19,
-  "removed_today": 37,
+  "open": 8535,
+  "new_today": 21,
+  "removed_today": 46,
   "sources": [
     {
       "id": "blackrock",
@@ -76,7 +76,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -102,7 +102,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -128,7 +128,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -154,7 +154,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-26",
         "2026-11-27",
@@ -180,7 +180,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -206,7 +206,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -232,7 +232,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -258,7 +258,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-27",
         "2026-11-28",
@@ -518,7 +518,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -544,7 +544,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -570,7 +570,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -596,7 +596,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-28",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -622,7 +622,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -721,14 +721,13 @@
     {
       "id": "avantis",
       "name": "Avantis Investors",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-30",
-      "consecutive_failures": 3,
+      "ok": true,
+      "count": 3,
+      "checked_at": "2026-12-31T02:59:26.435856Z",
+      "last_success": "2026-12-31",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-16",
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
@@ -741,20 +740,20 @@
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ]
     },
     {
       "id": "capitalgroup",
       "name": "Capital Group",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-24",
-      "consecutive_failures": 24,
+      "ok": true,
+      "count": 146,
+      "checked_at": "2026-12-31T03:01:42.103321Z",
+      "last_success": "2026-12-31",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-20",
         "2026-11-21",
         "2026-11-22",
         "2026-11-23",
@@ -767,7 +766,8 @@
         "2026-11-30",
         "2026-12-01",
         "2026-12-21",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-31"
       ]
     },
     {
@@ -778,7 +778,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -804,7 +804,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-26",
         "2026-11-27",
@@ -830,7 +830,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-08",
         "2026-12-12",
@@ -856,7 +856,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-12-11",
         "2026-12-12",
@@ -882,7 +882,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -934,7 +934,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-24",
         "2026-11-25",
@@ -960,7 +960,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -986,7 +986,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1038,7 +1038,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 36,
+      "consecutive_failures": 37,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1064,7 +1064,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-14",
         "2026-12-15",
@@ -1085,14 +1085,13 @@
     {
       "id": "jupiteram",
       "name": "Jupiter Asset Management",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-29",
-      "consecutive_failures": 7,
+      "ok": true,
+      "count": 10,
+      "checked_at": "2026-12-31T03:09:30.376656Z",
+      "last_success": "2026-12-31",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-11",
         "2026-12-12",
         "2026-12-14",
         "2026-12-18",
@@ -1105,7 +1104,8 @@
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-31"
       ]
     },
     {
@@ -1116,7 +1116,7 @@
       "error": "Unexpected posting count",
       "suspect": true,
       "last_success": "2026-12-20",
-      "consecutive_failures": 37,
+      "consecutive_failures": 38,
       "observed_dates": [
         "2026-12-07",
         "2026-12-08",
@@ -1168,7 +1168,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-24",
-      "consecutive_failures": 26,
+      "consecutive_failures": 27,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -1636,7 +1636,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-30",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-12-15",
         "2026-12-17",
@@ -1921,8 +1921,8 @@
       ]
     }
   ],
-  "repair": false,
-  "history_sha256": "8ceb4fc600fde272bf0a9d5aa761dfab351648ed4c1cdc19362a421f6bf19da9",
+  "repair": true,
+  "history_sha256": "6141f5db9efdcecddaed5c79d44431b7896812a1372497634aff925112368270",
   "briefing": {
     "matches": [
       {
@@ -2581,6 +2581,11 @@
         "skills": "Analyze portfolios using Aladdin and python tools, after appropriate training.",
         "education": "Four-year college degree",
         "schedule": "Employees are currently required to work at least 4 days in the office per week, with the flexibility to work from home 1 day a week."
+      },
+      "capitalgroup:JR7815": {
+        "education": "A bachelor\u2019s degree.",
+        "skills": "Proficiency with Word, PowerPoint, and Excel, plus the ability to learn content and reporting tools such as Qvidian and Tableau.",
+        "compensation": "Orange County Base Salary Range: $116,503-$186,405"
       },
       "fidelity:2138416": {
         "authorization": "Fidelity will not provide immigration sponsorship for this position.",
