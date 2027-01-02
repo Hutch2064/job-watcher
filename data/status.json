@@ -1,5 +1,5 @@
 {
-  "run_time": "2027-01-02T01:40:40.489647Z",
+  "run_time": "2027-01-02T03:09:21.139382Z",
   "first_run_date": "2026-11-02",
   "days_with_success": 62,
   "successful_dates": [
@@ -66,9 +66,9 @@
     "2027-01-01",
     "2027-01-02"
   ],
-  "open": 8477,
-  "new_today": 0,
-  "removed_today": 0,
+  "open": 8460,
+  "new_today": 6,
+  "removed_today": 23,
   "sources": [
     {
       "id": "blackrock",
@@ -78,7 +78,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -99,14 +99,13 @@
     {
       "id": "invesco",
       "name": "Invesco",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-27",
-      "consecutive_failures": 20,
+      "ok": true,
+      "count": 197,
+      "checked_at": "2027-01-02T02:51:15.468266Z",
+      "last_success": "2027-01-02",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-21",
         "2026-11-22",
         "2026-11-23",
         "2026-11-24",
@@ -119,7 +118,8 @@
         "2026-12-01",
         "2026-12-21",
         "2026-12-25",
-        "2026-12-27"
+        "2026-12-27",
+        "2027-01-02"
       ]
     },
     {
@@ -130,7 +130,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -151,14 +151,13 @@
     {
       "id": "dimensional",
       "name": "Dimensional",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-31",
-      "consecutive_failures": 5,
+      "ok": true,
+      "count": 64,
+      "checked_at": "2027-01-02T02:47:34.092430Z",
+      "last_success": "2027-01-02",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
@@ -171,7 +170,8 @@
         "2026-12-25",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-02"
       ]
     },
     {
@@ -182,7 +182,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -208,7 +208,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -234,7 +234,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -255,14 +255,13 @@
     {
       "id": "apollo",
       "name": "Apollo",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-31",
-      "consecutive_failures": 5,
+      "ok": true,
+      "count": 48,
+      "checked_at": "2027-01-02T02:54:40.231352Z",
+      "last_success": "2027-01-02",
+      "warning": "",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-11-28",
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
@@ -275,7 +274,8 @@
         "2026-12-26",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-02"
       ]
     },
     {
@@ -520,7 +520,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -546,7 +546,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-31",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -572,7 +572,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-29",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -598,7 +598,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-28",
-      "consecutive_failures": 18,
+      "consecutive_failures": 19,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -624,7 +624,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -650,7 +650,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-21",
         "2026-11-22",
@@ -728,7 +728,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-18",
         "2026-12-19",
@@ -754,7 +754,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -780,7 +780,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-27",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -806,7 +806,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-28",
         "2026-11-29",
@@ -832,7 +832,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-15",
         "2026-12-19",
@@ -858,7 +858,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-12-14",
         "2026-12-16",
@@ -884,7 +884,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-11-23",
         "2026-11-24",
@@ -936,7 +936,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-31",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "observed_dates": [
         "2026-11-25",
         "2026-11-26",
@@ -962,7 +962,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-20",
         "2026-11-21",
@@ -988,7 +988,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1014,7 +1014,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-12",
         "2026-12-15",
@@ -1040,7 +1040,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-21",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "observed_dates": [
         "2026-11-19",
         "2026-11-20",
@@ -1066,7 +1066,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "observed_dates": [
         "2026-12-17",
         "2026-12-18",
@@ -1087,14 +1087,13 @@
     {
       "id": "jupiteram",
       "name": "Jupiter Asset Management",
-      "ok": false,
-      "count": 0,
-      "error": "Board check deferred",
-      "suspect": false,
-      "last_success": "2026-12-31",
-      "consecutive_failures": 5,
+      "ok": true,
+      "count": 10,
+      "checked_at": "2027-01-02T03:08:20.883746Z",
+      "last_success": "2027-01-02",
+      "warning": "Some location or description details were unavailable",
+      "consecutive_failures": 0,
       "observed_dates": [
-        "2026-12-12",
         "2026-12-14",
         "2026-12-18",
         "2026-12-19",
@@ -1107,7 +1106,8 @@
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-02"
       ]
     },
     {
@@ -1170,7 +1170,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2026-12-24",
-      "consecutive_failures": 34,
+      "consecutive_failures": 35,
       "observed_dates": [
         "2026-11-22",
         "2026-11-23",
@@ -1638,7 +1638,7 @@
       "error": "Board check deferred",
       "suspect": false,
       "last_success": "2027-01-01",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "observed_dates": [
         "2026-12-18",
         "2026-12-20",
@@ -1941,8 +1941,8 @@
       ]
     }
   ],
-  "repair": false,
-  "history_sha256": "843f250687fa94d1b707c57a01a1bb60b74f10f29ea5572f070b1d0289a4f4de",
+  "repair": true,
+  "history_sha256": "2646c54fc494e263c1ecd1f05ca32cc891bc99873d2172ecbd7bc38667c2855e",
   "briefing": {
     "matches": [
       {
@@ -3428,7 +3428,6 @@
       "epwealth:e5402e2e-32e1-4f54-aed1-3cfe87de842e": "remote",
       "mangroup:5079774101": "texas",
       "compound:6b416cc2-be53-42e2-a9aa-fd3b7036e1c1": "remote",
-      "dimensional:2026-9144": "texas",
       "merceradvisors:5519265008": "remote",
       "pgim:R-125658-3": "texas",
       "pgim:R-125482-2": "texas",
